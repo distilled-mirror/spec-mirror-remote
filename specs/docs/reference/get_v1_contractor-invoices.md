@@ -1003,7 +1003,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           },
           {
             "description": "Filters contractor invoices by invoice schedule ID matching the value.",
-            "example": "b0b696e1-1504-4a87-840f-f26bd66a87e2",
+            "example": "e30f7f55-518a-4b83-8c92-60f14fc67396",
             "in": "query",
             "name": "contractor_invoice_schedule_id",
             "required": false,
@@ -1013,7 +1013,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           },
           {
             "description": "Filters contractor invoices by the employment ID matching the value. Returns 404 when the employment does not exist or belongs to another company.",
-            "example": "70ce0d2b-d799-40ee-a5cc-1d4717c768e3",
+            "example": "414f4219-69e5-4967-8401-3d490fa9f39d",
             "in": "query",
             "name": "employment_id",
             "required": false,

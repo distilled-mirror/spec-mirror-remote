@@ -744,7 +744,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           },
           {
             "description": "Filters contractor invoice schedules by employment id matching the value.",
-            "example": "a6f97fc7-ba17-40ed-8d07-66c6287265d4",
+            "example": "a9ba1a95-c048-4035-b86f-70be595e5acc",
             "in": "query",
             "name": "employment_id",
             "required": false,

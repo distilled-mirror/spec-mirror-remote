@@ -670,7 +670,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "parameters": [
           {
             "description": "Employment identifier",
-            "example": "951dff35-9d15-4769-91b7-17a4ed4aa74a",
+            "example": "b2a1614f-0ffa-490d-b936-396dbb491f84",
             "in": "path",
             "name": "employment_id",
             "required": true,

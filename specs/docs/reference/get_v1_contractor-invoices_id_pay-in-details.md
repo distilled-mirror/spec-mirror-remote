@@ -1014,7 +1014,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "parameters": [
           {
             "description": "Contractor invoice identifier",
-            "example": "18221ed2-b69c-4d85-86f9-4f5d308deda8",
+            "example": "2328ee89-6b4b-4be8-b198-cc6a28dabe7d",
             "in": "path",
             "name": "id",
             "required": true,

@@ -976,7 +976,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "f7904859-f30c-4921-a2b9-e2d39ae8501e",
+            "example": "c7bc8df9-1d42-468d-8aa6-112d741c9469",
             "in": "path",
             "name": "id",
             "required": true,

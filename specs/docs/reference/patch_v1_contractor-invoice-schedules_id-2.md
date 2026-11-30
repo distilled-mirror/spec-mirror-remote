@@ -855,7 +855,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "547bd734-644c-4242-a32b-53fae341bf51",
+            "example": "64b126c5-49ad-4540-9bd6-3386992fe4be",
             "in": "path",
             "name": "id",
             "required": true,
