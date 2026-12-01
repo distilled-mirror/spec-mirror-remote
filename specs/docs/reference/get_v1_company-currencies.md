@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-05-27T21:23:52.000Z
+updatedAt: 2026-11-30T23:35:33.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -82,7 +82,6 @@ This endpoint accepts any one of the following token types:
         "properties": {
           "message": {
             "description": "A message indicating which resource was not found.",
-            "pattern": "Not Found",
             "type": "string"
           }
         },

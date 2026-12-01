@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-05-27T21:24:38.000Z
+updatedAt: 2026-12-01T12:37:04.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -72,7 +72,6 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "properties": {
           "message": {
             "description": "A message indicating which resource was not found.",
-            "pattern": "Not Found",
             "type": "string"
           }
         },
@@ -832,7 +831,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "a63e9a4d-f3c4-4c30-9148-76d0138dabfd",
+            "example": "2eda940a-b81a-493f-a606-0a64bdba7bab",
             "in": "path",
             "name": "id",
             "required": true,

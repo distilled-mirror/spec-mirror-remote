@@ -1,6 +1,6 @@
 {
   "source": "https://developer.remote.com/llms.txt",
-  "count": 430,
+  "count": 432,
   "pages": [
     {
       "page": "https://developer.remote.com/reference/background_checkstatusupdated",
@@ -936,6 +936,16 @@
       "page": "https://developer.remote.com/reference/get_v1_employments_employment_id_onboarding-steps",
       "markdown": "https://developer.remote.com/reference/get_v1_employments_employment_id_onboarding-steps.md",
       "file": "reference/get_v1_employments_employment_id_onboarding-steps.md"
+    },
+    {
+      "page": "https://developer.remote.com/reference/get_v1_employments_employment_id_per-diem-expense-cities",
+      "markdown": "https://developer.remote.com/reference/get_v1_employments_employment_id_per-diem-expense-cities.md",
+      "file": "reference/get_v1_employments_employment_id_per-diem-expense-cities.md"
+    },
+    {
+      "page": "https://developer.remote.com/reference/get_v1_employments_employment_id_per-diem-expense-claim-types",
+      "markdown": "https://developer.remote.com/reference/get_v1_employments_employment_id_per-diem-expense-claim-types.md",
+      "file": "reference/get_v1_employments_employment_id_per-diem-expense-claim-types.md"
     },
     {
       "page": "https://developer.remote.com/reference/get_v1_expenses",

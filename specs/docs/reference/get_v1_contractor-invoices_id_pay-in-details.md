@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-10-01T08:53:12.000Z
+updatedAt: 2026-12-01T12:37:04.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -169,7 +169,6 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "properties": {
           "message": {
             "description": "A message indicating which resource was not found.",
-            "pattern": "Not Found",
             "type": "string"
           }
         },
@@ -1014,7 +1013,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "parameters": [
           {
             "description": "Contractor invoice identifier",
-            "example": "2328ee89-6b4b-4be8-b198-cc6a28dabe7d",
+            "example": "0256598e-e0b6-4e62-8eb3-5c4ef95c0fcc",
             "in": "path",
             "name": "id",
             "required": true,

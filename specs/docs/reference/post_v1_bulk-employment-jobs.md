@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-05-27T21:16:20.000Z
+updatedAt: 2026-12-01T12:37:39.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -189,10 +189,10 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                 "secondary_reports",
                 "direct_reports",
                 "employment_countries",
-                "employment_departments",
-                "direct_and_indirect_reports",
                 "assigned_billing_legal_entities",
+                "employment_departments",
                 "employment_company_structure_nodes",
+                "direct_and_indirect_reports",
                 "onboarding_reports"
               ],
               "example": "all",
@@ -389,6 +389,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           "metadata": {
             "extra_metadata": "extra_metadata"
           },
+          "money_currency_digits": null,
           "name": "import-foobars",
           "pending_reupload_mode": null,
           "processed_count": 0,
@@ -397,12 +398,18 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "replace",
             "append"
           ],
+          "reupload_unmatched_identifiers": [],
           "stage": "submission",
           "status": "finished",
           "total_count": 100,
           "updated_at": "2021-07-15T18:18:17"
         },
         "properties": {
+          "agent_conversation_id": {
+            "description": "The Remote Agent chat linked to the job, or null. Returned only to the creator.",
+            "nullable": true,
+            "type": "string"
+          },
           "can_cancel_reupload": {
             "description": "True while a merge or append file uploaded from review waits for its columns to be matched, outside an upload session. `cancel-reupload` then takes the job back to review with its rows, status, column mapping and `last_reupload_summary` as they were (it is refused while the job is `in_progress`).",
             "type": "boolean"
@@ -785,6 +792,15 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "description": "The metadata for the import job",
             "type": "object"
           },
+          "money_currency_digits": {
+            "additionalProperties": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "description": "For a job that keeps money fields exact (`metadata.money_decimal_fields`), each currency's number of decimals by ISO 4217 code, such as `{\"TND\": 3, \"EUR\": 2, \"JPY\": 0}`. An opted-in field holds its amount in that currency's smallest unit: `12345` in TND is 12.345. Null for a job that keeps every amount in cents.",
+            "nullable": true,
+            "type": "object"
+          },
           "name": {
             "type": "string"
           },
@@ -818,6 +834,13 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                 "merge_only",
                 "append"
               ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reupload_unmatched_identifiers": {
+            "description": "Lists the identifiers of the file rows that don't match any existing row, exactly as the file wrote them. `last_reupload_summary.skipped` also counts rows that match an imported row, so it can be larger. Only the response to a `merge_only` re-upload, or to its Map fields confirm, fills this list. Every other single-job response sends an empty list, and job lists leave the field out. Tiger doesn't store the identifiers, because they can hold emails from the user's file and only describe that one upload.",
+            "items": {
               "type": "string"
             },
             "type": "array"
@@ -1248,6 +1271,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "metadata": {
               "extra_metadata": "extra_metadata"
             },
+            "money_currency_digits": null,
             "name": "import-foobars",
             "pending_reupload_mode": null,
             "processed_count": 0,
@@ -1256,6 +1280,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
               "replace",
               "append"
             ],
+            "reupload_unmatched_identifiers": [],
             "stage": "submission",
             "status": "finished",
             "total_count": 100,

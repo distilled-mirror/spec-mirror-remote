@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-25T05:07:22.000Z
+updatedAt: 2026-11-30T23:36:59.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -41,7 +41,6 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "properties": {
           "message": {
             "description": "A message indicating which resource was not found.",
-            "pattern": "Not Found",
             "type": "string"
           }
         },

@@ -1179,21 +1179,21 @@
             "required": false,
             "schema": {
               "enum": [
-                "remote_plan_invoice",
-                "eor_reserve_credit_note",
-                "prefunding_credit_note",
-                "credit_note",
-                "reconciliation_invoice",
-                "payroll_service_invoice",
-                "supplemental_service_credit_note",
                 "reconciliation_credit_note",
+                "supplemental_service_credit_note",
+                "payroll_service_invoice",
+                "eor_reserve_credit_note",
+                "credit_note",
+                "prefunding_credit_note",
+                "cor_service_invoice",
+                "reconciliation_invoice",
+                "prefunding_invoice",
+                "supplemental_service_invoice",
                 "contractor_management_invoice",
                 "peo_payroll_invoice",
-                "prefunding_invoice",
                 "eor_reserve_invoice",
-                "peo_service_invoice",
-                "cor_service_invoice",
-                "supplemental_service_invoice"
+                "remote_plan_invoice",
+                "peo_service_invoice"
               ],
               "type": "string"
             }
@@ -4954,7 +4954,7 @@
           },
           {
             "description": "Filters contractor invoice schedules by employment id matching the value.",
-            "example": "a9ba1a95-c048-4035-b86f-70be595e5acc",
+            "example": "735d71c8-ea87-4015-a5a3-557aa56c1710",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -5260,7 +5260,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "a63e9a4d-f3c4-4c30-9148-76d0138dabfd",
+            "example": "2eda940a-b81a-493f-a606-0a64bdba7bab",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5354,7 +5354,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "85333eba-b2ea-4d46-9060-9bc627b1ea7e",
+            "example": "125ce0db-f41b-4529-bd85-3b4a50f19c30",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5439,7 +5439,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "64b126c5-49ad-4540-9bd6-3386992fe4be",
+            "example": "c6653744-9bd4-487e-b38d-5bbac61330e4",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5589,7 +5589,7 @@
           },
           {
             "description": "Filters contractor invoices by invoice schedule ID matching the value.",
-            "example": "e30f7f55-518a-4b83-8c92-60f14fc67396",
+            "example": "cae91265-2cc4-4572-a4a7-aa3db9ee2bce",
             "in": "query",
             "name": "contractor_invoice_schedule_id",
             "required": false,
@@ -5599,7 +5599,7 @@
           },
           {
             "description": "Filters contractor invoices by the employment ID matching the value. Returns 404 when the employment does not exist or belongs to another company.",
-            "example": "414f4219-69e5-4967-8401-3d490fa9f39d",
+            "example": "4d3c314d-6bb4-4611-8db6-f04c16bf123e",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -5808,7 +5808,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "c7bc8df9-1d42-468d-8aa6-112d741c9469",
+            "example": "273e3162-5da0-4435-a80f-03b88757e39d",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5884,7 +5884,7 @@
         "parameters": [
           {
             "description": "Contractor invoice identifier",
-            "example": "2328ee89-6b4b-4be8-b198-cc6a28dabe7d",
+            "example": "0256598e-e0b6-4e62-8eb3-5c4ef95c0fcc",
             "in": "path",
             "name": "id",
             "required": true,
@@ -8112,7 +8112,7 @@
     "/v1/countries/{country_code}/{form}": {
       "get": {
         "deprecated": false,
-        "description": "Returns the json schema of a supported form. Possible form names are:\n```\n- address_details \n- administrative_details \n- bank_account_details \n- employment_basic_information \n- contractor_basic_information \n- contractor_contract_details \n- billing_address_details \n- contract_details \n- emergency_contact \n- emergency_contact_details \n- employment_document_details \n- engagement_agreement_details \n- personal_details \n- pricing_plan_details \n- company_basic_information \n- global_payroll_administrative_details \n- global_payroll_bank_account_details \n- global_payroll_basic_information \n- global_payroll_contract_details \n- global_payroll_federal_taxes \n- global_payroll_state_taxes \n- global_payroll_personal_details \n- benefit_renewal_request \n- hris_personal_details \n\n```\n\nMost forms require a company access token, as they are dependent on certain\nproperties of companies and their current employments. However, the `address_details`\nand `company_basic_information` forms can be accessed using client_credentials\nauthentication (without a company).\n\nThe `global_payroll_contract_details` form requires the `employment_id` query parameter,\nbecause its fields depend on the employment. For example, `overtime_eligible` is shown and\nrequired only when the employment's legal entity is not on Time & Attendance 2.0. A request\nwithout `employment_id` returns 400.\n\nThe `engagement_agreement_details` form takes an optional `employment_id`. With it, the schema\nis returned only when that employment's contract takes engagement agreement details (in the\nCzech Republic and Germany this depends on its hiring model); otherwise the response is 404. A\ncountry without this form still returns 422, as for other forms.\n\nThe `administrative_details` form takes an optional `employment_id`. With it, the schema is\ntailored to that employment: its legal entity, its status, its contract details and the\nadministrative details already saved for it. For example, in the United Kingdom stored values\nsuch as the P45 figures are returned as hidden constants; in France and Italy some Remote legal\nentities get extra fields; fields that can no longer change for an active employment are\nreturned read-only. The\nemployment must be a full-time EOR employment with an active contract in the requested country,\nthe employments that `PUT /v1/employments/{employment_id}/administrative-details` saves against\nthis form (otherwise 400). Because the schema\ncarries saved values, the caller needs a role with both the `people-employment` and the\n`people-sensitive-details` read permissions (otherwise 403) whose data scope covers the\nemployment (otherwise 404). Saving the details takes `employee-administrative-details` update\ninstead, so a role may save them without being able to read this tailored schema.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Client credentials access token** (`OAuth2ClientCredentials`) — obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:read` and `all:write` work too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage company resources (`company_admin`) | View forms (`form:read`) | - |\n| Company-scoped access token (assertion) | Manage company resources (`company_admin`) | View forms (`form:read`) | - |\n| Client credentials access token | Manage company resources (`company_admin`) | - | - |\n| Customer API token | Manage company resources (`company_admin`) | View forms (`form:read`) | - |",
+        "description": "Returns the json schema of a supported form. Possible form names are:\n```\n- address_details \n- administrative_details \n- bank_account_details \n- employment_basic_information \n- contractor_basic_information \n- contractor_contract_details \n- billing_address_details \n- contract_details \n- emergency_contact \n- emergency_contact_details \n- employment_document_details \n- engagement_agreement_details \n- personal_details \n- pricing_plan_details \n- company_basic_information \n- global_payroll_administrative_details \n- global_payroll_bank_account_details \n- global_payroll_basic_information \n- global_payroll_contract_details \n- global_payroll_federal_taxes \n- global_payroll_state_taxes \n- global_payroll_offboarding_country_details \n- global_payroll_personal_details \n- benefit_renewal_request \n- hris_personal_details \n\n```\n\nMost forms require a company access token, as they are dependent on certain\nproperties of companies and their current employments. However, the `address_details`\nand `company_basic_information` forms can be accessed using client_credentials\nauthentication (without a company).\n\nThe `global_payroll_contract_details` form requires the `employment_id` query parameter,\nbecause its fields depend on the employment. For example, `overtime_eligible` is shown and\nrequired only when the employment's legal entity is not on Time & Attendance 2.0. A request\nwithout `employment_id` returns 400.\n\nThe `engagement_agreement_details` form takes an optional `employment_id`. With it, the schema\nis returned only when that employment's contract takes engagement agreement details (in the\nCzech Republic and Germany this depends on its hiring model); otherwise the response is 404. A\ncountry without this form still returns 422, as for other forms.\n\nThe `administrative_details` form takes an optional `employment_id`. With it, the schema is\ntailored to that employment: its legal entity, its status, its contract details and the\nadministrative details already saved for it. For example, in the United Kingdom stored values\nsuch as the P45 figures are returned as hidden constants; in France and Italy some Remote legal\nentities get extra fields; fields that can no longer change for an active employment are\nreturned read-only. The\nemployment must be a full-time EOR employment with an active contract in the requested country,\nthe employments that `PUT /v1/employments/{employment_id}/administrative-details` saves against\nthis form (otherwise 400). Because the schema\ncarries saved values, the caller needs a role with both the `people-employment` and the\n`people-sensitive-details` read permissions (otherwise 403) whose data scope covers the\nemployment (otherwise 404). Saving the details takes `employee-administrative-details` update\ninstead, so a role may save them without being able to read this tailored schema.\n\nThe `global_payroll_offboarding_country_details` form returns the country-specific questions\nfor offboarding a Global Payroll employee: the same questions the Remote employer offboarding\nform asks in its \"Country-specific details\" step. It requires the `offboarding_type` query\nparameter (`resignation`, `termination` or `mutual_agreement`), because some questions apply to\none type only; a request without it, or with another value, returns 400. Most countries have no\ncountry-specific offboarding questions: for those the response is 422, as for other forms a\ncountry doesn't have.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Client credentials access token** (`OAuth2ClientCredentials`) — obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:read` and `all:write` work too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage company resources (`company_admin`) | View forms (`form:read`) | - |\n| Company-scoped access token (assertion) | Manage company resources (`company_admin`) | View forms (`form:read`) | - |\n| Client credentials access token | Manage company resources (`company_admin`) | - | - |\n| Customer API token | Manage company resources (`company_admin`) | View forms (`form:read`) | - |",
         "operationId": "get_v1_countries_country_code_form",
         "parameters": [
           {
@@ -8152,6 +8152,16 @@
             "example": "NY",
             "in": "query",
             "name": "jurisdiction",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Required for `global_payroll_offboarding_country_details`. One of `resignation`, `termination` or `mutual_agreement`.",
+            "example": "termination",
+            "in": "query",
+            "name": "offboarding_type",
             "required": false,
             "schema": {
               "type": "string"
@@ -14095,7 +14105,7 @@
         "parameters": [
           {
             "description": "Employment identifier",
-            "example": "b2a1614f-0ffa-490d-b936-396dbb491f84",
+            "example": "09b54a18-4d58-4a97-8375-2e71d8439140",
             "in": "path",
             "name": "employment_id",
             "required": true,
@@ -15111,6 +15121,240 @@
         "summary": "Show onboarding steps for an employment",
         "tags": [
           "Onboarding"
+        ]
+      }
+    },
+    "/v1/employments/{employment_id}/per-diem-expense-cities": {
+      "get": {
+        "deprecated": false,
+        "description": "Lists cities with per diem expense rates for the employment's country and the requested destination.\nUse the returned codes as `city` in `per-diem-expense-claim-types` and `per-diem-expense-daily-limits`.\n`city` is required (in `per-diem-expense-claim-types` and `per-diem-expense-daily-limits`) only when both\n`country_wide_rate` and `all_destinations_rate` are false. These flags describe the rates in effect today;\nan expense uses the rates in effect on its start date.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:read` and `all:write` work too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage expenses (`employment_payments`) | View expenses (`expense:read`) | Manage expenses (`expense:write`) |\n| Company-scoped access token (assertion) | Manage expenses (`employment_payments`) | View expenses (`expense:read`) | Manage expenses (`expense:write`) |\n| Customer API token | Manage expenses (`employment_payments`) | View expenses (`expense:read`) | Manage expenses (`expense:write`) |",
+        "operationId": "get_v1_employments_employment_id_per-diem-expense-cities",
+        "parameters": [
+          {
+            "description": "Employment ID",
+            "example": "31b8e49b-aa1c-47af-849c-3d0a53e20e0d",
+            "in": "path",
+            "name": "employment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-resource-type": "employment"
+          },
+          {
+            "description": "Destination country as an upper-case ISO 3166-1 alpha-3 code",
+            "example": "USA",
+            "in": "query",
+            "name": "destination_country",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerDiemExpenseCitiesResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerDiemExpenseCitiesNotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "summary": "List per diem expense cities for an employment",
+        "tags": [
+          "Expenses"
+        ]
+      }
+    },
+    "/v1/employments/{employment_id}/per-diem-expense-claim-types": {
+      "get": {
+        "deprecated": false,
+        "description": "Lists the optional per diem claims (such as breakfast, lunch, or accommodation) that can be selected per day\nfor an employment and travel destination.\n\nClaim codes vary by employment country and destination (domestic vs international) and by the trip start\n`date`. Only optional claims are returned; standard claims always apply automatically and are not listed.\n\nPass the returned `code` values in `daily_claims[].claims` of `per-diem-expense-daily-limits`.\nWhen a destination only has city-specific rates, pass a `city` code obtained from `per-diem-expense-cities`.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:read` and `all:write` work too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage expenses (`employment_payments`) | View expenses (`expense:read`) | Manage expenses (`expense:write`) |\n| Company-scoped access token (assertion) | Manage expenses (`employment_payments`) | View expenses (`expense:read`) | Manage expenses (`expense:write`) |\n| Customer API token | Manage expenses (`employment_payments`) | View expenses (`expense:read`) | Manage expenses (`expense:write`) |",
+        "operationId": "get_v1_employments_employment_id_per-diem-expense-claim-types",
+        "parameters": [
+          {
+            "description": "Employment ID",
+            "example": "31b8e49b-aa1c-47af-849c-3d0a53e20e0d",
+            "in": "path",
+            "name": "employment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-resource-type": "employment"
+          },
+          {
+            "description": "Destination country code in upper-case ISO 3166-1 alpha-3 format (e.g. `FRA`).",
+            "example": "FRA",
+            "in": "query",
+            "name": "destination_country",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Destination city code in `<alpha3>-<city>` lower-case format (from `per-diem-expense-cities`). Required for destinations that only have city-specific rates; omit for country-wide rates.",
+            "example": "fra-paris",
+            "in": "query",
+            "name": "city",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Trip start date (`YYYY-MM-DD`). Defaults to today (UTC) when omitted. Per diem rates and claim sets have validity dates.",
+            "example": "2026-09-10",
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerDiemExpenseClaimTypesResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "summary": "List per diem expense claim types",
+        "tags": [
+          "Expenses"
         ]
       }
     },
@@ -28978,10 +29222,10 @@
                 "secondary_reports",
                 "direct_reports",
                 "employment_countries",
-                "employment_departments",
-                "direct_and_indirect_reports",
                 "assigned_billing_legal_entities",
+                "employment_departments",
                 "employment_company_structure_nodes",
+                "direct_and_indirect_reports",
                 "onboarding_reports"
               ],
               "example": "all",
@@ -31091,21 +31335,21 @@
                     },
                     "billing_document_type": {
                       "enum": [
-                        "remote_plan_invoice",
-                        "eor_reserve_credit_note",
-                        "prefunding_credit_note",
-                        "credit_note",
-                        "reconciliation_invoice",
-                        "payroll_service_invoice",
-                        "supplemental_service_credit_note",
                         "reconciliation_credit_note",
+                        "supplemental_service_credit_note",
+                        "payroll_service_invoice",
+                        "eor_reserve_credit_note",
+                        "credit_note",
+                        "prefunding_credit_note",
+                        "cor_service_invoice",
+                        "reconciliation_invoice",
+                        "prefunding_invoice",
+                        "supplemental_service_invoice",
                         "contractor_management_invoice",
                         "peo_payroll_invoice",
-                        "prefunding_invoice",
                         "eor_reserve_invoice",
-                        "peo_service_invoice",
-                        "cor_service_invoice",
-                        "supplemental_service_invoice"
+                        "remote_plan_invoice",
+                        "peo_service_invoice"
                       ],
                       "type": "string"
                     },
@@ -31541,6 +31785,7 @@
           "metadata": {
             "extra_metadata": "extra_metadata"
           },
+          "money_currency_digits": null,
           "name": "import-foobars",
           "pending_reupload_mode": null,
           "processed_count": 0,
@@ -31549,12 +31794,18 @@
             "replace",
             "append"
           ],
+          "reupload_unmatched_identifiers": [],
           "stage": "submission",
           "status": "finished",
           "total_count": 100,
           "updated_at": "2021-07-15T18:18:17"
         },
         "properties": {
+          "agent_conversation_id": {
+            "description": "The Remote Agent chat linked to the job, or null. Returned only to the creator.",
+            "nullable": true,
+            "type": "string"
+          },
           "can_cancel_reupload": {
             "description": "True while a merge or append file uploaded from review waits for its columns to be matched, outside an upload session. `cancel-reupload` then takes the job back to review with its rows, status, column mapping and `last_reupload_summary` as they were (it is refused while the job is `in_progress`).",
             "type": "boolean"
@@ -31937,6 +32188,15 @@
             "description": "The metadata for the import job",
             "type": "object"
           },
+          "money_currency_digits": {
+            "additionalProperties": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "description": "For a job that keeps money fields exact (`metadata.money_decimal_fields`), each currency's number of decimals by ISO 4217 code, such as `{\"TND\": 3, \"EUR\": 2, \"JPY\": 0}`. An opted-in field holds its amount in that currency's smallest unit: `12345` in TND is 12.345. Null for a job that keeps every amount in cents.",
+            "nullable": true,
+            "type": "object"
+          },
           "name": {
             "type": "string"
           },
@@ -31970,6 +32230,13 @@
                 "merge_only",
                 "append"
               ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reupload_unmatched_identifiers": {
+            "description": "Lists the identifiers of the file rows that don't match any existing row, exactly as the file wrote them. `last_reupload_summary.skipped` also counts rows that match an imported row, so it can be larger. Only the response to a `merge_only` re-upload, or to its Map fields confirm, fills this list. Every other single-job response sends an empty list, and job lists leave the field out. Tiger doesn't store the identifiers, because they can hold emails from the user's file and only describe that one upload.",
+            "items": {
               "type": "string"
             },
             "type": "array"
@@ -32133,6 +32400,7 @@
             "metadata": {
               "extra_metadata": "extra_metadata"
             },
+            "money_currency_digits": null,
             "name": "import-foobars",
             "pending_reupload_mode": null,
             "processed_count": 0,
@@ -32141,6 +32409,7 @@
               "replace",
               "append"
             ],
+            "reupload_unmatched_identifiers": [],
             "stage": "submission",
             "status": "finished",
             "total_count": 100,
@@ -43150,18 +43419,38 @@
                     "type": "integer"
                   },
                   "provided_equipment": {
-                    "items": {
-                      "type": "string"
-                    },
-                    "nullable": true,
-                    "type": "array"
+                    "anyOf": [
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true,
+                        "type": "array"
+                      },
+                      {
+                        "enum": [
+                          ""
+                        ],
+                        "type": "string"
+                      }
+                    ]
                   },
                   "provided_training": {
-                    "items": {
-                      "type": "string"
-                    },
-                    "nullable": true,
-                    "type": "array"
+                    "anyOf": [
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true,
+                        "type": "array"
+                      },
+                      {
+                        "enum": [
+                          ""
+                        ],
+                        "type": "string"
+                      }
+                    ]
                   },
                   "public_holiday_work_premium_percentage": {
                     "format": "double",
@@ -43431,18 +43720,38 @@
                         "type": "integer"
                       },
                       "provided_equipment": {
-                        "items": {
-                          "type": "string"
-                        },
-                        "nullable": true,
-                        "type": "array"
+                        "anyOf": [
+                          {
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true,
+                            "type": "array"
+                          },
+                          {
+                            "enum": [
+                              ""
+                            ],
+                            "type": "string"
+                          }
+                        ]
                       },
                       "provided_training": {
-                        "items": {
-                          "type": "string"
-                        },
-                        "nullable": true,
-                        "type": "array"
+                        "anyOf": [
+                          {
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true,
+                            "type": "array"
+                          },
+                          {
+                            "enum": [
+                              ""
+                            ],
+                            "type": "string"
+                          }
+                        ]
                       },
                       "public_holiday_work_premium_percentage": {
                         "format": "double",
@@ -52992,7 +53301,6 @@
         "properties": {
           "message": {
             "description": "A message indicating which resource was not found.",
-            "pattern": "Not Found",
             "type": "string"
           }
         },
@@ -55482,6 +55790,152 @@
           "has_employee_payroll_overviews"
         ],
         "title": "PayslipItem",
+        "type": "object"
+      },
+      "PerDiemExpenseCitiesNotFoundResponse": {
+        "example": {
+          "message": "No per diem rates for employments in Poland travelling to Portugal"
+        },
+        "properties": {
+          "message": {
+            "example": "No per diem rates for employments in Poland travelling to Portugal",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "PerDiemExpenseCitiesNotFoundResponse",
+        "type": "object"
+      },
+      "PerDiemExpenseCitiesResponse": {
+        "example": {
+          "data": {
+            "all_destinations_rate": false,
+            "cities": [
+              {
+                "code": "usa-new-york-city",
+                "name": "New York City"
+              }
+            ],
+            "country_wide_rate": false,
+            "destination_country": "USA"
+          }
+        },
+        "properties": {
+          "data": {
+            "properties": {
+              "all_destinations_rate": {
+                "description": "True when the employment country has a rate that applies to every destination. When `country_wide_rate` is false, omitting `city` uses this rate.",
+                "type": "boolean"
+              },
+              "cities": {
+                "description": "Cities with per diem rates for the destination, sorted by name.",
+                "items": {
+                  "properties": {
+                    "code": {
+                      "example": "usa-new-york-city",
+                      "type": "string"
+                    },
+                    "name": {
+                      "example": "New York City",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "name"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "country_wide_rate": {
+                "description": "True when this destination has a rate that applies to the whole destination country. Omit `city` to use it.",
+                "type": "boolean"
+              },
+              "destination_country": {
+                "example": "USA",
+                "type": "string"
+              }
+            },
+            "required": [
+              "destination_country",
+              "country_wide_rate",
+              "all_destinations_rate",
+              "cities"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "PerDiemExpenseCitiesResponse",
+        "type": "object"
+      },
+      "PerDiemExpenseClaimTypesResponse": {
+        "additionalProperties": false,
+        "description": "Optional per diem claim types available for an employment and travel destination on a given trip start date.\n\nA claim represents an allowance item (such as breakfast, lunch, or accommodation) that an employee can select\nfor a travel day. Available claim codes vary by employment country and destination (domestic vs international).\nOnly optional claims are listed; standard claims apply automatically and are omitted.\n\nPass the returned `code` values in `daily_claims[].claims` when calling `per-diem-expense-daily-limits`.\nWhen a destination uses city-specific rates, pass a `city` code from `per-diem-expense-cities`.\n",
+        "example": {
+          "data": {
+            "claim_types": [
+              {
+                "code": "breakfast",
+                "selected_by_default": true,
+                "title": "Breakfast"
+              },
+              {
+                "code": "accommodation",
+                "selected_by_default": false,
+                "title": "Accommodation"
+              }
+            ]
+          }
+        },
+        "properties": {
+          "data": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_types": {
+                "description": "Optional per diem claim types for the employment country, destination, and date. May be empty when the destination has no optional claims.",
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "description": "Claim code to pass in `daily_claims[].claims` of `per-diem-expense-daily-limits`. Codes differ by country and destination.",
+                      "type": "string"
+                    },
+                    "selected_by_default": {
+                      "description": "Whether the claim is pre-selected by default for a travel day.",
+                      "type": "boolean"
+                    },
+                    "title": {
+                      "description": "Human-readable label for the claim.",
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "title",
+                    "selected_by_default"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "claim_types"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "PerDiemExpenseClaimTypesResponse",
         "type": "object"
       },
       "PersonalDetails": {
@@ -62465,15 +62919,15 @@
               "supplemental_service_credit_note",
               "prefunding_credit_note",
               "reconciliation_credit_note",
-              "remote_plan_invoice",
+              "payroll_service_invoice",
               "eor_reserve_credit_note",
               "credit_note",
-              "payroll_service_invoice",
+              "cor_service_invoice",
               "contractor_management_invoice",
               "peo_payroll_invoice",
               "eor_reserve_invoice",
-              "peo_service_invoice",
-              "cor_service_invoice"
+              "remote_plan_invoice",
+              "peo_service_invoice"
             ],
             "type": "string"
           },

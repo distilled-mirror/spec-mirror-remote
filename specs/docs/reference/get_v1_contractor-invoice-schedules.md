@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-05-27T21:24:38.000Z
+updatedAt: 2026-12-01T12:37:04.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -65,7 +65,6 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "properties": {
           "message": {
             "description": "A message indicating which resource was not found.",
-            "pattern": "Not Found",
             "type": "string"
           }
         },
@@ -744,7 +743,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           },
           {
             "description": "Filters contractor invoice schedules by employment id matching the value.",
-            "example": "a9ba1a95-c048-4035-b86f-70be595e5acc",
+            "example": "735d71c8-ea87-4015-a5a3-557aa56c1710",
             "in": "query",
             "name": "employment_id",
             "required": false,

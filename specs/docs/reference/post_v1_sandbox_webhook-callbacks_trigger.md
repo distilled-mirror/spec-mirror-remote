@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-05-27T21:29:34.000Z
+updatedAt: 2026-12-01T12:38:49.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -55,7 +55,6 @@ This endpoint accepts any one of the following token types:
         "properties": {
           "message": {
             "description": "A message indicating which resource was not found.",
-            "pattern": "Not Found",
             "type": "string"
           }
         },
@@ -304,15 +303,15 @@ This endpoint accepts any one of the following token types:
               "supplemental_service_credit_note",
               "prefunding_credit_note",
               "reconciliation_credit_note",
-              "remote_plan_invoice",
+              "payroll_service_invoice",
               "eor_reserve_credit_note",
               "credit_note",
-              "payroll_service_invoice",
+              "cor_service_invoice",
               "contractor_management_invoice",
               "peo_payroll_invoice",
               "eor_reserve_invoice",
-              "peo_service_invoice",
-              "cor_service_invoice"
+              "remote_plan_invoice",
+              "peo_service_invoice"
             ],
             "type": "string"
           },

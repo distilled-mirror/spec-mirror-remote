@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-05-27T21:26:17.000Z
+updatedAt: 2026-11-30T23:36:23.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -63,7 +63,6 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "properties": {
           "message": {
             "description": "A message indicating which resource was not found.",
-            "pattern": "Not Found",
             "type": "string"
           }
         },
@@ -376,18 +375,38 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                         "type": "integer"
                       },
                       "provided_equipment": {
-                        "items": {
-                          "type": "string"
-                        },
-                        "nullable": true,
-                        "type": "array"
+                        "anyOf": [
+                          {
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true,
+                            "type": "array"
+                          },
+                          {
+                            "enum": [
+                              ""
+                            ],
+                            "type": "string"
+                          }
+                        ]
                       },
                       "provided_training": {
-                        "items": {
-                          "type": "string"
-                        },
-                        "nullable": true,
-                        "type": "array"
+                        "anyOf": [
+                          {
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true,
+                            "type": "array"
+                          },
+                          {
+                            "enum": [
+                              ""
+                            ],
+                            "type": "string"
+                          }
+                        ]
                       },
                       "public_holiday_work_premium_percentage": {
                         "format": "double",
