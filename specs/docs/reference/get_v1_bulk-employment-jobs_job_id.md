@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-01T12:37:39.000Z
+updatedAt: 2026-12-01T17:48:29.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -491,6 +491,17 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "description": "The number of rows that failed to be processed",
             "type": "integer"
           },
+          "files": {
+            "description": "The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists.",
+            "items": {
+              "$ref": "#/components/schemas/ImportJobFile"
+            },
+            "type": "array"
+          },
+          "files_complete": {
+            "description": "Whether all files of the job are added. False while a multi-file job still waits for files. Only on a single job's response, not in lists.",
+            "type": "boolean"
+          },
           "finished_at": {
             "$ref": "#/components/schemas/NullableDateTime"
           },
@@ -711,6 +722,10 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             },
             "type": "object"
           },
+          "max_files": {
+            "description": "The most files this job takes. One for a job that takes a single file. Only on a single job's response, not in lists.",
+            "type": "integer"
+          },
           "metadata": {
             "description": "The metadata for the import job",
             "type": "object"
@@ -723,6 +738,10 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "description": "For a job that keeps money fields exact (`metadata.money_decimal_fields`), each currency's number of decimals by ISO 4217 code, such as `{\"TND\": 3, \"EUR\": 2, \"JPY\": 0}`. An opted-in field holds its amount in that currency's smallest unit: `12345` in TND is 12.345. Null for a job that keeps every amount in cents.",
             "nullable": true,
             "type": "object"
+          },
+          "multi_file": {
+            "description": "Whether the job takes several files. Only on a single job's response, not in lists.",
+            "type": "boolean"
           },
           "name": {
             "type": "string"
@@ -1296,6 +1315,72 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           }
         ],
         "title": "BadRequestResponse",
+        "type": "object"
+      },
+      "ImportJobFile": {
+        "additionalProperties": false,
+        "example": {
+          "client_key": "employees-1",
+          "column_count": 4,
+          "column_data_hash": "9f2c6a1e5b7d4c3a8e0f1b2d3c4a5e6f",
+          "inserted_at": "2026-11-30T10:00:00Z",
+          "original_filename": "employees.csv",
+          "position": 1,
+          "row_count": 120,
+          "status": "mapped"
+        },
+        "properties": {
+          "client_key": {
+            "description": "The key the client gave the file",
+            "nullable": true,
+            "type": "string"
+          },
+          "column_count": {
+            "description": "The number of columns in the file",
+            "type": "integer"
+          },
+          "column_data_hash": {
+            "description": "Identifies the columns of the job's current file: its headers, in order. It changes when a file with other columns is uploaded.",
+            "nullable": true,
+            "type": "string"
+          },
+          "inserted_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "original_filename": {
+            "type": "string"
+          },
+          "position": {
+            "description": "The order of the file in the job, starting at 1",
+            "type": "integer"
+          },
+          "row_count": {
+            "description": "The number of rows made from the file",
+            "nullable": true,
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "uploaded",
+              "mapped",
+              "failed"
+            ],
+            "example": "uploaded",
+            "nullable": false,
+            "type": "string"
+          }
+        },
+        "required": [
+          "position",
+          "client_key",
+          "original_filename",
+          "status",
+          "column_count",
+          "row_count",
+          "column_data_hash",
+          "inserted_at"
+        ],
+        "title": "ImportJobFile",
         "type": "object"
       },
       "Email": {

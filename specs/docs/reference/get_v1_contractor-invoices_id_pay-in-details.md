@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-01T12:37:04.000Z
+updatedAt: 2026-12-02T18:36:05.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -1013,7 +1013,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "parameters": [
           {
             "description": "Contractor invoice identifier",
-            "example": "0256598e-e0b6-4e62-8eb3-5c4ef95c0fcc",
+            "example": "7c063993-b226-48db-af7c-99c46a692009",
             "in": "path",
             "name": "id",
             "required": true,

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:36:23.000Z
+updatedAt: 2026-12-02T15:59:31.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -1170,6 +1170,17 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
               },
               "counts_by_status": {
                 "additionalProperties": false,
+                "description": "How many of the job's rows are in each row status. Counts the whole job",
+                "example": {
+                  "deleted": 0,
+                  "error": 2,
+                  "imported": 8,
+                  "pending": 5,
+                  "retryable": 0,
+                  "skipped": 0,
+                  "successful": 10,
+                  "unprocessable": 0
+                },
                 "properties": {
                   "deleted": {
                     "type": "integer"
@@ -1197,15 +1208,16 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                   }
                 },
                 "required": [
-                  "pending",
-                  "successful",
-                  "imported",
-                  "error",
-                  "unprocessable",
                   "deleted",
+                  "error",
+                  "imported",
+                  "pending",
+                  "retryable",
                   "skipped",
-                  "retryable"
+                  "successful",
+                  "unprocessable"
                 ],
+                "title": "ImportJobCountsByStatus",
                 "type": "object"
               },
               "current_page": {

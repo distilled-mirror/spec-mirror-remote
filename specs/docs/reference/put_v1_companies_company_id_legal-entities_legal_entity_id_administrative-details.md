@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:35:33.000Z
+updatedAt: 2026-12-02T00:15:24.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -32,6 +32,76 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
 {
   "components": {
     "schemas": {
+      "OnboardingPrefillFieldMetadata": {
+        "additionalProperties": {
+          "additionalProperties": false,
+          "properties": {
+            "failed_check": {
+              "additionalProperties": false,
+              "nullable": true,
+              "properties": {
+                "check_name": {
+                  "type": "string"
+                },
+                "file_name": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "file_slug": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "check_name",
+                "file_name",
+                "file_slug",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "file_name": {
+              "nullable": true,
+              "type": "string"
+            },
+            "file_slug": {
+              "nullable": true,
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "customer",
+                "ai",
+                "admin"
+              ],
+              "example": "customer",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          "required": [
+            "failed_check",
+            "file_name",
+            "file_slug",
+            "source"
+          ],
+          "type": "object"
+        },
+        "description": "Provenance and failed checks for saved and rendered fields, by JSON pointer. File names and slugs are null when the file is not a current confirmed document visible to the caller. Omitted when review calculation is unavailable.",
+        "example": {
+          "/employer_reference_by_hmrc": {
+            "failed_check": null,
+            "file_name": null,
+            "file_slug": null,
+            "source": null
+          }
+        },
+        "title": "OnboardingPrefillFieldMetadata",
+        "type": "object"
+      },
       "ActionError": {
         "properties": {
           "action": {
@@ -257,6 +327,119 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           "param"
         ],
         "title": "ParameterError",
+        "type": "object"
+      },
+      "AdministrativeOnboardingPrefill": {
+        "additionalProperties": false,
+        "description": "Document provenance and consent metadata, present only when the onboarding form sends include_onboarding_prefill=true, the flag is on and the task is open.",
+        "example": {
+          "administrative_draft_saved_at": null,
+          "ai_fields": [],
+          "ai_values_consent_statement": "I have checked the details Remote AI added and confirm they are correct.",
+          "failed_checks": [],
+          "field_sources": []
+        },
+        "properties": {
+          "administrative_draft_saved_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "ai_fields": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "source": {
+                  "enum": [
+                    "ai"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "field",
+                "source"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "ai_values_consent_statement": {
+            "type": "string"
+          },
+          "failed_checks": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "check_name": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "check_name",
+                "field",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "field_metadata": {
+            "$ref": "#/components/schemas/OnboardingPrefillFieldMetadata"
+          },
+          "field_sources": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "description": "RFC 6901 JSON pointer.",
+                  "type": "string"
+                },
+                "source": {
+                  "enum": [
+                    "customer",
+                    "ai",
+                    "admin"
+                  ],
+                  "example": "customer",
+                  "nullable": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "field",
+                "source"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "filled_for_you_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "needs_customer_count": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "administrative_draft_saved_at",
+          "ai_fields",
+          "ai_values_consent_statement",
+          "failed_checks",
+          "field_sources"
+        ],
+        "title": "AdministrativeOnboardingPrefill",
         "type": "object"
       }
     },
@@ -631,7 +814,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
               "application/json": {
                 "schema": {
                   "additionalProperties": false,
-                  "description": "Country specific json schema driven administrative details for legal entities",
+                  "description": "Country specific administrative form values. Saved answers only, unless the request sends include_onboarding_prefill=true: then, with payroll_concierge_prefill on and the onboarding task open, the onboarding form also receives Remote AI's unconfirmed values and onboarding_prefill metadata. MCP reads the saved answers only.",
                   "example": {
                     "data": {
                       "legal_entity_state": "new",
@@ -640,6 +823,11 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                   },
                   "properties": {
                     "data": {
+                      "properties": {
+                        "onboarding_prefill": {
+                          "$ref": "#/components/schemas/AdministrativeOnboardingPrefill"
+                        }
+                      },
                       "type": "object"
                     }
                   },

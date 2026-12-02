@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-01T12:37:04.000Z
+updatedAt: 2026-12-02T18:36:05.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -831,7 +831,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "2eda940a-b81a-493f-a606-0a64bdba7bab",
+            "example": "9428b234-bcb9-4cfd-9789-b49ed8b98fa0",
             "in": "path",
             "name": "id",
             "required": true,
