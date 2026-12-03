@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-04-20T21:29:11.000Z
+updatedAt: 2026-12-03T13:47:07.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -7,6 +7,7 @@ agentTools:
 # employment.contractor_of_record_termination.cancelled
 
 This event is triggered when a contractor of record termination request is cancelled.
+It can also follow a scheduled termination request, with no initiated event before it.
 
 The payload is stateless. Use the termination request ID and employment ID to retrieve the current details.
 
@@ -169,7 +170,7 @@ The payload is stateless. Use the termination request ID and employment ID to re
     "employment.contractor_of_record_termination.cancelled": {
       "post": {
         "deprecated": false,
-        "description": "This event is triggered when a contractor of record termination request is cancelled.\n\nThe payload is stateless. Use the termination request ID and employment ID to retrieve the current details.\n",
+        "description": "This event is triggered when a contractor of record termination request is cancelled.\nIt can also follow a scheduled termination request, with no initiated event before it.\n\nThe payload is stateless. Use the termination request ID and employment ID to retrieve the current details.\n",
         "operationId": "employment.contractor_of_record_termination.cancelled",
         "requestBody": {
           "content": {

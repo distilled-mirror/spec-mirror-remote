@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:35:45.000Z
+updatedAt: 2026-12-03T13:47:07.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -8,6 +8,7 @@ agentTools:
 
 Initiates a termination request for a Contractor of Record employment.
 When a termination request is sent, a stop work order is issued and the contractor remains active until a final invoice is paid or waived.
+With a `termination_date` after today, the request is scheduled instead (status `scheduled`): the stop work order is issued on that date.
 Currently, only Contractor of Record employments can be terminated.
 
 ## Authentication
@@ -84,8 +85,9 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                 "type": "string"
               },
               "status": {
-                "description": "Current status of the termination request.",
+                "description": "Current status of the termination request. `scheduled` means it starts on `termination_date`.\nIt stays `scheduled` past that date while invoices waiting for the client's review hold the start\nback.\n",
                 "enum": [
+                  "scheduled",
                   "initiated",
                   "executed",
                   "cancelled"
@@ -93,7 +95,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                 "type": "string"
               },
               "termination_date": {
-                "description": "The date when the termination was initiated.",
+                "description": "The date the termination starts, or started: the day the stop work order is issued.",
                 "format": "date",
                 "nullable": true,
                 "type": "string"
@@ -188,6 +190,20 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "title": "UnprocessableEntityResponse",
         "type": "object"
       },
+      "ConflictResponse": {
+        "description": "Returned when the request conflicts with the current state of a resource (HTTP 409). For example, trying to create a resource that already exists or performing an action that requires the resource to be in a different state.",
+        "example": {
+          "message": "Company needs to be in status active to manage employments"
+        },
+        "properties": {
+          "message": {
+            "description": "A human-readable message describing the conflict and the expected state.",
+            "type": "string"
+          }
+        },
+        "title": "ConflictResponse",
+        "type": "object"
+      },
       "BadRequestResponse": {
         "description": "Returned when the request is malformed or contains invalid parameters. The message may be a simple string or a structured object with a code and detailed message.",
         "example": {
@@ -261,6 +277,21 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           "param"
         ],
         "title": "ParameterError",
+        "type": "object"
+      },
+      "CreateCorTerminationRequestParams": {
+        "description": "When the termination starts. Without a body, or without a date, it starts today.",
+        "example": {
+          "termination_date": "2026-12-01"
+        },
+        "properties": {
+          "termination_date": {
+            "description": "The day the termination starts: the contractor gets a stop work order that day. Today's date (in UTC)\nstarts it now. A later date schedules it: the request has status `scheduled` and nothing changes for the\ncontractor until that day. At most 365 days from today. A later date is only accepted for companies\nwith scheduled terminations turned on.\n",
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "title": "CreateCorTerminationRequestParams",
         "type": "object"
       },
       "ForbiddenResponse": {
@@ -609,7 +640,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
       "post": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Initiates a termination request for a Contractor of Record employment.\nWhen a termination request is sent, a stop work order is issued and the contractor remains active until a final invoice is paid or waived.\nCurrently, only Contractor of Record employments can be terminated.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
+        "description": "Initiates a termination request for a Contractor of Record employment.\nWhen a termination request is sent, a stop work order is issued and the contractor remains active until a final invoice is paid or waived.\nWith a `termination_date` after today, the request is scheduled instead (status `scheduled`): the stop work order is issued on that date.\nCurrently, only Contractor of Record employments can be terminated.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
         "operationId": "post_v1_contractors_employments_employment_id_cor-termination-requests",
         "parameters": [
           {
@@ -624,6 +655,32 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "x-resource-type": "employment"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCorTerminationRequestParams"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCorTerminationRequestParams"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCorTerminationRequestParams"
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCorTerminationRequestParams"
+              }
+            }
+          },
+          "description": "When the termination starts",
+          "required": false
+        },
         "responses": {
           "201": {
             "content": {
@@ -664,6 +721,16 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
               }
             },
             "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict"
           },
           "422": {
             "content": {
@@ -1116,7 +1183,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
     "employment.contractor_of_record_termination.cancelled": {
       "post": {
         "deprecated": false,
-        "description": "This event is triggered when a contractor of record termination request is cancelled.\n\nThe payload is stateless. Use the termination request ID and employment ID to retrieve the current details.\n",
+        "description": "This event is triggered when a contractor of record termination request is cancelled.\nIt can also follow a scheduled termination request, with no initiated event before it.\n\nThe payload is stateless. Use the termination request ID and employment ID to retrieve the current details.\n",
         "operationId": "employment.contractor_of_record_termination.cancelled",
         "requestBody": {
           "content": {
@@ -1163,6 +1230,61 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         },
         "security": [],
         "summary": "employment.contractor_of_record_termination.cancelled",
+        "tags": [
+          "Employments"
+        ]
+      }
+    },
+    "employment.contractor_of_record_termination.scheduled": {
+      "post": {
+        "deprecated": false,
+        "description": "This event is triggered when a contractor of record termination request is scheduled for a future date, and\nagain when that date changes. Nothing changes for the contractor until the termination starts. It starts on the\nchosen date, or later while the contractor has invoices waiting for the client's review, and only then triggers\n`employment.contractor_of_record_termination.initiated`.\n\nThe payload is stateless. Use the termination request ID and employment ID to retrieve the current details.\n",
+        "operationId": "employment.contractor_of_record_termination.scheduled",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "company_id": "123-example",
+                  "employment_id": "123-example",
+                  "event_type": "employment.contractor_of_record_termination.scheduled",
+                  "termination_request_id": "123-example"
+                },
+                "properties": {
+                  "company_id": {
+                    "description": "The unique identifier of the related company.",
+                    "type": "string"
+                  },
+                  "employment_id": {
+                    "description": "The unique identifier of the related employment.",
+                    "type": "string"
+                  },
+                  "event_type": {
+                    "description": "The webhook event type identifier.",
+                    "type": "string"
+                  },
+                  "termination_request_id": {
+                    "description": "The unique identifier of the termination request.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_type",
+                  "termination_request_id",
+                  "employment_id",
+                  "company_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Any 200 response confirms that the webhook was delivered."
+          }
+        },
+        "security": [],
+        "summary": "employment.contractor_of_record_termination.scheduled",
         "tags": [
           "Employments"
         ]

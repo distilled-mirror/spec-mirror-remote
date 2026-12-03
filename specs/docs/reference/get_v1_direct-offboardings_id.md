@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:36:59.000Z
+updatedAt: 2026-12-03T12:22:00.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -116,14 +116,15 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "type": "string"
           },
           "status": {
-            "description": "The current status of the offboarding.",
+            "description": "The current status of the offboarding. Only the answer to a cancel (`DELETE`) shows `deleted`: a cancelled\noffboarding is no longer listed or shown.\n",
             "enum": [
               "submitted",
               "in_review",
               "rejected",
               "pending_payment_details",
               "pending_payment",
-              "completed"
+              "completed",
+              "deleted"
             ],
             "type": "string"
           },

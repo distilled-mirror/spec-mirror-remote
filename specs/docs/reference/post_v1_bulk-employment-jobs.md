@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-01T17:48:29.000Z
+updatedAt: 2026-12-03T13:52:14.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -411,7 +411,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "type": "string"
           },
           "can_cancel_reupload": {
-            "description": "True while a merge or append file uploaded from review waits for its columns to be matched, outside an upload session. `cancel-reupload` then takes the job back to review with its rows, status, column mapping and `last_reupload_summary` as they were (it is refused while the job is `in_progress`).",
+            "description": "True while a merge, append or replace file uploaded from review waits for its columns to be matched, outside an upload session. A replace waits there only while the `bulk_uploader_reupload_modes` feature flag is on. `cancel-reupload` then takes the job back to review with its rows, status, column mapping and `last_reupload_summary` as they were (it is refused while the job is `in_progress`).",
             "type": "boolean"
           },
           "column_data_hash": {
@@ -1491,7 +1491,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           "column_data_hash": "9f2c6a1e5b7d4c3a8e0f1b2d3c4a5e6f",
           "inserted_at": "2026-11-30T10:00:00Z",
           "original_filename": "employees.csv",
-          "position": 1,
+          "position": 0,
           "row_count": 120,
           "status": "mapped"
         },
@@ -1517,7 +1517,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "type": "string"
           },
           "position": {
-            "description": "The order of the file in the job, starting at 1",
+            "description": "The order of the file in the job, starting at 0",
             "type": "integer"
           },
           "row_count": {

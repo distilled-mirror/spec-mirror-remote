@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:37:48.000Z
+updatedAt: 2026-12-03T19:06:38.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -932,6 +932,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
               "on_call",
               "break",
               "unpaid_break",
+              "stand_by",
               "time_off",
               "public_holiday",
               "top_up"

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:35:45.000Z
+updatedAt: 2026-12-03T13:47:07.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -85,8 +85,9 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "type": "string"
           },
           "status": {
-            "description": "Current status of the termination request.",
+            "description": "Current status of the termination request. `scheduled` means it starts on `termination_date`. It\nstays `scheduled` past that date while invoices waiting for the client's review hold the start back.\n",
             "enum": [
+              "scheduled",
               "initiated",
               "executed",
               "cancelled"
@@ -94,7 +95,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "type": "string"
           },
           "termination_date": {
-            "description": "The date when the termination was initiated.",
+            "description": "The date the termination starts, or started: the day the stop work order is issued.",
             "format": "date",
             "nullable": true,
             "type": "string"
@@ -548,6 +549,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "required": false,
             "schema": {
               "enum": [
+                "scheduled",
                 "initiated",
                 "executed",
                 "cancelled"
@@ -1063,7 +1065,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
     "employment.contractor_of_record_termination.cancelled": {
       "post": {
         "deprecated": false,
-        "description": "This event is triggered when a contractor of record termination request is cancelled.\n\nThe payload is stateless. Use the termination request ID and employment ID to retrieve the current details.\n",
+        "description": "This event is triggered when a contractor of record termination request is cancelled.\nIt can also follow a scheduled termination request, with no initiated event before it.\n\nThe payload is stateless. Use the termination request ID and employment ID to retrieve the current details.\n",
         "operationId": "employment.contractor_of_record_termination.cancelled",
         "requestBody": {
           "content": {
@@ -1110,6 +1112,61 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         },
         "security": [],
         "summary": "employment.contractor_of_record_termination.cancelled",
+        "tags": [
+          "Employments"
+        ]
+      }
+    },
+    "employment.contractor_of_record_termination.scheduled": {
+      "post": {
+        "deprecated": false,
+        "description": "This event is triggered when a contractor of record termination request is scheduled for a future date, and\nagain when that date changes. Nothing changes for the contractor until the termination starts. It starts on the\nchosen date, or later while the contractor has invoices waiting for the client's review, and only then triggers\n`employment.contractor_of_record_termination.initiated`.\n\nThe payload is stateless. Use the termination request ID and employment ID to retrieve the current details.\n",
+        "operationId": "employment.contractor_of_record_termination.scheduled",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "company_id": "123-example",
+                  "employment_id": "123-example",
+                  "event_type": "employment.contractor_of_record_termination.scheduled",
+                  "termination_request_id": "123-example"
+                },
+                "properties": {
+                  "company_id": {
+                    "description": "The unique identifier of the related company.",
+                    "type": "string"
+                  },
+                  "employment_id": {
+                    "description": "The unique identifier of the related employment.",
+                    "type": "string"
+                  },
+                  "event_type": {
+                    "description": "The webhook event type identifier.",
+                    "type": "string"
+                  },
+                  "termination_request_id": {
+                    "description": "The unique identifier of the termination request.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_type",
+                  "termination_request_id",
+                  "employment_id",
+                  "company_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Any 200 response confirms that the webhook was delivered."
+          }
+        },
+        "security": [],
+        "summary": "employment.contractor_of_record_termination.scheduled",
         "tags": [
           "Employments"
         ]

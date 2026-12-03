@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-02T18:36:05.000Z
+updatedAt: 2026-12-03T22:06:27.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -854,7 +854,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "3235547e-7e1c-4cc9-ac62-907d38b989dd",
+            "example": "3ef2624a-520c-4130-8f58-df1a1f67a29b",
             "in": "path",
             "name": "id",
             "required": true,
@@ -1367,7 +1367,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
     "employment.contractor_of_record_termination.cancelled": {
       "post": {
         "deprecated": false,
-        "description": "This event is triggered when a contractor of record termination request is cancelled.\n\nThe payload is stateless. Use the termination request ID and employment ID to retrieve the current details.\n",
+        "description": "This event is triggered when a contractor of record termination request is cancelled.\nIt can also follow a scheduled termination request, with no initiated event before it.\n\nThe payload is stateless. Use the termination request ID and employment ID to retrieve the current details.\n",
         "operationId": "employment.contractor_of_record_termination.cancelled",
         "requestBody": {
           "content": {
@@ -1414,6 +1414,61 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         },
         "security": [],
         "summary": "employment.contractor_of_record_termination.cancelled",
+        "tags": [
+          "Employments"
+        ]
+      }
+    },
+    "employment.contractor_of_record_termination.scheduled": {
+      "post": {
+        "deprecated": false,
+        "description": "This event is triggered when a contractor of record termination request is scheduled for a future date, and\nagain when that date changes. Nothing changes for the contractor until the termination starts. It starts on the\nchosen date, or later while the contractor has invoices waiting for the client's review, and only then triggers\n`employment.contractor_of_record_termination.initiated`.\n\nThe payload is stateless. Use the termination request ID and employment ID to retrieve the current details.\n",
+        "operationId": "employment.contractor_of_record_termination.scheduled",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "company_id": "123-example",
+                  "employment_id": "123-example",
+                  "event_type": "employment.contractor_of_record_termination.scheduled",
+                  "termination_request_id": "123-example"
+                },
+                "properties": {
+                  "company_id": {
+                    "description": "The unique identifier of the related company.",
+                    "type": "string"
+                  },
+                  "employment_id": {
+                    "description": "The unique identifier of the related employment.",
+                    "type": "string"
+                  },
+                  "event_type": {
+                    "description": "The webhook event type identifier.",
+                    "type": "string"
+                  },
+                  "termination_request_id": {
+                    "description": "The unique identifier of the termination request.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_type",
+                  "termination_request_id",
+                  "employment_id",
+                  "company_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Any 200 response confirms that the webhook was delivered."
+          }
+        },
+        "security": [],
+        "summary": "employment.contractor_of_record_termination.scheduled",
         "tags": [
           "Employments"
         ]

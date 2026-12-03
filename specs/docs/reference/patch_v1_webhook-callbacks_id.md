@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:36:48.000Z
+updatedAt: 2026-12-03T13:48:12.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -197,6 +197,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                 "employment.contractor_of_record_termination.cancelled",
                 "employment.contractor_of_record_termination.executed",
                 "employment.contractor_of_record_termination.initiated",
+                "employment.contractor_of_record_termination.scheduled",
                 "employment.contractor_rates.updated",
                 "employment.details.updated",
                 "employment.employment_agreement.available",
@@ -397,6 +398,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                 "employment.contractor_of_record_termination.cancelled",
                 "employment.contractor_of_record_termination.executed",
                 "employment.contractor_of_record_termination.initiated",
+                "employment.contractor_of_record_termination.scheduled",
                 "employment.contractor_rates.updated",
                 "employment.details.updated",
                 "employment.employment_agreement.available",

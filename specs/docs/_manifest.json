@@ -1,6 +1,6 @@
 {
   "source": "https://developer.remote.com/llms.txt",
-  "count": 434,
+  "count": 437,
   "pages": [
     {
       "page": "https://developer.remote.com/reference/background_checkstatusupdated",
@@ -168,6 +168,11 @@
       "file": "reference/delete_v1_contractors_employments_employment_id_contractor-cor-subscription.md"
     },
     {
+      "page": "https://developer.remote.com/reference/delete_v1_direct-offboardings_id",
+      "markdown": "https://developer.remote.com/reference/delete_v1_direct-offboardings_id.md",
+      "file": "reference/delete_v1_direct-offboardings_id.md"
+    },
+    {
       "page": "https://developer.remote.com/reference/delete_v1_incentives_id",
       "markdown": "https://developer.remote.com/reference/delete_v1_incentives_id.md",
       "file": "reference/delete_v1_incentives_id.md"
@@ -236,6 +241,11 @@
       "page": "https://developer.remote.com/reference/employmentcontractor_of_record_terminationcancelled-1",
       "markdown": "https://developer.remote.com/reference/employmentcontractor_of_record_terminationcancelled-1.md",
       "file": "reference/employmentcontractor_of_record_terminationcancelled-1.md"
+    },
+    {
+      "page": "https://developer.remote.com/reference/employmentcontractor_of_record_terminationscheduled",
+      "markdown": "https://developer.remote.com/reference/employmentcontractor_of_record_terminationscheduled.md",
+      "file": "reference/employmentcontractor_of_record_terminationscheduled.md"
     },
     {
       "page": "https://developer.remote.com/reference/employmentcontractor_ratesupdated",
@@ -1356,6 +1366,11 @@
       "page": "https://developer.remote.com/reference/patch_v1_contractor-invoice-schedules_id-2",
       "markdown": "https://developer.remote.com/reference/patch_v1_contractor-invoice-schedules_id-2.md",
       "file": "reference/patch_v1_contractor-invoice-schedules_id-2.md"
+    },
+    {
+      "page": "https://developer.remote.com/reference/patch_v1_contractors_employments_employment_id_contract-documents_id",
+      "markdown": "https://developer.remote.com/reference/patch_v1_contractors_employments_employment_id_contract-documents_id.md",
+      "file": "reference/patch_v1_contractors_employments_employment_id_contract-documents_id.md"
     },
     {
       "page": "https://developer.remote.com/reference/patch_v1_custom-fields_custom_field_id_values_employment_id",
