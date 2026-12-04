@@ -29,9 +29,6 @@
       "name": "Administrative Details"
     },
     {
-      "name": "ADP Marketplace"
-    },
-    {
       "name": "Background Checks"
     },
     {
@@ -387,330 +384,6 @@
         "summary": "Token",
         "tags": [
           "OAuth2"
-        ]
-      }
-    },
-    "/v1/adp/subscription-cancellations": {
-      "get": {
-        "deprecated": false,
-        "description": "Called by ADP Marketplace when a customer cancels their subscription.\n\n## Authentication\n\nThis endpoint requires the following token type:\n\n- **Client credentials access token** (`OAuth2ClientCredentials`) — obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).",
-        "operationId": "get_v1_adp_subscription-cancellations",
-        "parameters": [
-          {
-            "description": "URL ADP provides to fetch the event payload from. Absent for ADP's own connectivity/test calls, which are acked without a fetch. An address Remote already received for an order, change, cancel or notice event is acknowledged with the same success answer, without being fetched or applied again.",
-            "in": "query",
-            "name": "eventUrl",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdpSubscriptionOrderEventResponse"
-                }
-              }
-            },
-            "description": "ADP acknowledgement, success or error (always HTTP 200)"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UnauthorizedResponse"
-                }
-              }
-            },
-            "description": "Unauthorized"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ForbiddenResponse"
-                }
-              }
-            },
-            "description": "Forbidden"
-          }
-        },
-        "summary": "Receive an ADP Marketplace subscription-cancel event",
-        "tags": [
-          "ADP Marketplace"
-        ]
-      }
-    },
-    "/v1/adp/subscription-changes": {
-      "get": {
-        "deprecated": false,
-        "description": "Called by ADP Marketplace when a customer changes their subscription (e.g. edition or user count).\n\n## Authentication\n\nThis endpoint requires the following token type:\n\n- **Client credentials access token** (`OAuth2ClientCredentials`) — obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).",
-        "operationId": "get_v1_adp_subscription-changes",
-        "parameters": [
-          {
-            "description": "URL ADP provides to fetch the event payload from. Absent for ADP's own connectivity/test calls, which are acked without a fetch. An address Remote already received for an order, change, cancel or notice event is acknowledged with the same success answer, without being fetched or applied again.",
-            "in": "query",
-            "name": "eventUrl",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdpSubscriptionOrderEventResponse"
-                }
-              }
-            },
-            "description": "ADP acknowledgement, success or error (always HTTP 200)"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UnauthorizedResponse"
-                }
-              }
-            },
-            "description": "Unauthorized"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ForbiddenResponse"
-                }
-              }
-            },
-            "description": "Forbidden"
-          }
-        },
-        "summary": "Receive an ADP Marketplace subscription-change event",
-        "tags": [
-          "ADP Marketplace"
-        ]
-      }
-    },
-    "/v1/adp/subscription-orders": {
-      "get": {
-        "deprecated": false,
-        "description": "Called by ADP Marketplace when a customer subscribes to Remote's listing.\n\n## Authentication\n\nThis endpoint requires the following token type:\n\n- **Client credentials access token** (`OAuth2ClientCredentials`) — obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).",
-        "operationId": "get_v1_adp_subscription-orders",
-        "parameters": [
-          {
-            "description": "URL ADP provides to fetch the event payload from. Absent for ADP's own connectivity/test calls, which are acked without a fetch. An address Remote already received for an order, change, cancel or notice event is acknowledged with the same success answer, without being fetched or applied again.",
-            "in": "query",
-            "name": "eventUrl",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdpSubscriptionOrderEventResponse"
-                }
-              }
-            },
-            "description": "ADP acknowledgement, success or error (always HTTP 200)"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UnauthorizedResponse"
-                }
-              }
-            },
-            "description": "Unauthorized"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ForbiddenResponse"
-                }
-              }
-            },
-            "description": "Forbidden"
-          }
-        },
-        "summary": "Receive an ADP Marketplace subscription-order event",
-        "tags": [
-          "ADP Marketplace"
-        ]
-      }
-    },
-    "/v1/adp/subscription-status": {
-      "get": {
-        "deprecated": false,
-        "description": "Called by ADP Marketplace when a subscription's status changes (e.g. trial ended, suspended).\n\n## Authentication\n\nThis endpoint requires the following token type:\n\n- **Client credentials access token** (`OAuth2ClientCredentials`) — obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).",
-        "operationId": "get_v1_adp_subscription-status",
-        "parameters": [
-          {
-            "description": "URL ADP provides to fetch the event payload from. Absent for ADP's own connectivity/test calls, which are acked without a fetch. An address Remote already received for an order, change, cancel or notice event is acknowledged with the same success answer, without being fetched or applied again.",
-            "in": "query",
-            "name": "eventUrl",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdpSubscriptionOrderEventResponse"
-                }
-              }
-            },
-            "description": "ADP acknowledgement, success or error (always HTTP 200)"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UnauthorizedResponse"
-                }
-              }
-            },
-            "description": "Unauthorized"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ForbiddenResponse"
-                }
-              }
-            },
-            "description": "Forbidden"
-          }
-        },
-        "summary": "Receive an ADP Marketplace subscription-status event",
-        "tags": [
-          "ADP Marketplace"
-        ]
-      }
-    },
-    "/v1/adp/user-assignments": {
-      "get": {
-        "deprecated": false,
-        "description": "Called by ADP Marketplace when a user is assigned to manage the subscription.\n\n## Authentication\n\nThis endpoint requires the following token type:\n\n- **Client credentials access token** (`OAuth2ClientCredentials`) — obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).",
-        "operationId": "get_v1_adp_user-assignments",
-        "parameters": [
-          {
-            "description": "URL ADP provides to fetch the event payload from. Absent for ADP's own connectivity/test calls, which are acked without a fetch. An address Remote already received for an order, change, cancel or notice event is acknowledged with the same success answer, without being fetched or applied again.",
-            "in": "query",
-            "name": "eventUrl",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdpSubscriptionOrderEventResponse"
-                }
-              }
-            },
-            "description": "ADP acknowledgement, success or error (always HTTP 200)"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UnauthorizedResponse"
-                }
-              }
-            },
-            "description": "Unauthorized"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ForbiddenResponse"
-                }
-              }
-            },
-            "description": "Forbidden"
-          }
-        },
-        "summary": "Receive an ADP Marketplace user-assignment event",
-        "tags": [
-          "ADP Marketplace"
-        ]
-      }
-    },
-    "/v1/adp/user-unassignments": {
-      "get": {
-        "deprecated": false,
-        "description": "Called by ADP Marketplace when a user is unassigned from managing the subscription.\n\n## Authentication\n\nThis endpoint requires the following token type:\n\n- **Client credentials access token** (`OAuth2ClientCredentials`) — obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).",
-        "operationId": "get_v1_adp_user-unassignments",
-        "parameters": [
-          {
-            "description": "URL ADP provides to fetch the event payload from. Absent for ADP's own connectivity/test calls, which are acked without a fetch. An address Remote already received for an order, change, cancel or notice event is acknowledged with the same success answer, without being fetched or applied again.",
-            "in": "query",
-            "name": "eventUrl",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdpSubscriptionOrderEventResponse"
-                }
-              }
-            },
-            "description": "ADP acknowledgement, success or error (always HTTP 200)"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UnauthorizedResponse"
-                }
-              }
-            },
-            "description": "Unauthorized"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ForbiddenResponse"
-                }
-              }
-            },
-            "description": "Forbidden"
-          }
-        },
-        "summary": "Receive an ADP Marketplace user-unassignment event",
-        "tags": [
-          "ADP Marketplace"
         ]
       }
     },
@@ -1179,21 +852,21 @@
             "required": false,
             "schema": {
               "enum": [
-                "contractor_management_invoice",
-                "payroll_service_invoice",
                 "credit_note",
+                "supplemental_service_credit_note",
+                "supplemental_service_invoice",
                 "eor_reserve_invoice",
                 "prefunding_credit_note",
+                "contractor_management_invoice",
+                "peo_payroll_invoice",
+                "payroll_service_invoice",
                 "reconciliation_credit_note",
-                "supplemental_service_credit_note",
+                "peo_service_invoice",
+                "cor_service_invoice",
                 "prefunding_invoice",
                 "eor_reserve_credit_note",
-                "peo_payroll_invoice",
                 "reconciliation_invoice",
-                "remote_plan_invoice",
-                "peo_service_invoice",
-                "supplemental_service_invoice",
-                "cor_service_invoice"
+                "remote_plan_invoice"
               ],
               "type": "string"
             }
@@ -4964,7 +4637,7 @@
           },
           {
             "description": "Filters contractor invoice schedules by employment id matching the value.",
-            "example": "32d29ee4-6109-4839-a3c2-db1e3aa38f40",
+            "example": "b9c1aac9-b9e4-4147-9bf0-1bc603f265ec",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -5270,7 +4943,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "39dfa190-65d2-497f-b5c3-b299767444cf",
+            "example": "a9ee9282-d878-4d6f-ab3e-f8684f4d3397",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5364,7 +5037,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "91ec36ea-77f9-4515-b767-3b47edab4969",
+            "example": "9aeb9c5b-4466-4df8-9696-bdf7d514807c",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5449,7 +5122,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "3ef2624a-520c-4130-8f58-df1a1f67a29b",
+            "example": "d65990eb-494e-42a7-a0eb-6c9b31c1471e",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5599,7 +5272,7 @@
           },
           {
             "description": "Filters contractor invoices by invoice schedule ID matching the value.",
-            "example": "b0733e79-a3a2-4c59-be58-e109ecbb91eb",
+            "example": "3cd78d21-41e7-45b0-b4ee-9d9ce142f744",
             "in": "query",
             "name": "contractor_invoice_schedule_id",
             "required": false,
@@ -5609,7 +5282,7 @@
           },
           {
             "description": "Filters contractor invoices by the employment ID matching the value. Returns 404 when the employment does not exist or belongs to another company.",
-            "example": "6e27f2ca-9003-4ef9-968e-60b9d768fb8c",
+            "example": "c8c4e820-8bfe-479a-be5a-0aed23a38651",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -5818,7 +5491,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "e1cf5124-ab3c-411f-b57b-72992a975ca2",
+            "example": "9738df86-9c67-424f-a875-f5eae0088876",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5894,7 +5567,7 @@
         "parameters": [
           {
             "description": "Contractor invoice identifier",
-            "example": "ebced4ff-3e8a-4892-b777-a30b30aa52d8",
+            "example": "f04e56a5-46fe-4eea-92f4-2b3fe9c19d82",
             "in": "path",
             "name": "id",
             "required": true,
@@ -14322,7 +13995,7 @@
         "parameters": [
           {
             "description": "Employment identifier",
-            "example": "76bdaad9-30f0-4526-af50-14c9fdb63f74",
+            "example": "3d922f52-776f-441b-b6bb-acbf73275e9b",
             "in": "path",
             "name": "employment_id",
             "required": true,
@@ -30058,86 +29731,6 @@
         "title": "AdministrativeOnboardingPrefill",
         "type": "object"
       },
-      "AdpSubscriptionOrderErrorAck": {
-        "description": "The answer to ADP when the event could not be fetched or processed. ADP requires HTTP 200 with this body, never a 4xx or 5xx.",
-        "example": {
-          "errorCode": "TRANSPORT_ERROR",
-          "message": "Failed to process the event",
-          "success": "false"
-        },
-        "properties": {
-          "errorCode": {
-            "description": "One of ADP's predefined subscription response error codes. `TRANSPORT_ERROR`: the event URL was refused, or the fetch from ADP failed or returned an error status. `INVALID_RESPONSE`: anything else went wrong, including getting Tiger's ADP token.",
-            "enum": [
-              "TRANSPORT_ERROR",
-              "INVALID_RESPONSE"
-            ],
-            "type": "string"
-          },
-          "message": {
-            "description": "A short description of the failure.",
-            "type": "string"
-          },
-          "success": {
-            "description": "Always the string `\"false\"`.",
-            "enum": [
-              "false"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "success",
-          "errorCode",
-          "message"
-        ],
-        "title": "AdpSubscriptionOrderErrorAck",
-        "type": "object"
-      },
-      "AdpSubscriptionOrderEventResponse": {
-        "description": "The answer to an ADP Marketplace event: either the success acknowledgement or the error one.",
-        "example": {
-          "accountIdentifier": "G3XZAJYHXEV6DH1N",
-          "success": true
-        },
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/AdpSubscriptionOrderSuccessAck"
-          },
-          {
-            "$ref": "#/components/schemas/AdpSubscriptionOrderErrorAck"
-          }
-        ],
-        "title": "AdpSubscriptionOrderEventResponse"
-      },
-      "AdpSubscriptionOrderSuccessAck": {
-        "description": "The answer to ADP when the event was received. ADP's own connectivity test (a call without `eventUrl`) is answered with `success` only.",
-        "example": {
-          "accountIdentifier": "G3XZAJYHXEV6DH1N",
-          "success": true
-        },
-        "properties": {
-          "accountIdentifier": {
-            "description": "The organization identifier from the event. A value does not mean the subscription was saved. Absent for ADP's connectivity test, and may be `null`.",
-            "example": "G3XZAJYHXEV6DH1N",
-            "nullable": true,
-            "type": "string"
-          },
-          "success": {
-            "description": "`true` means the event was received. It is also sent when the event could not be saved.",
-            "enum": [
-              true
-            ],
-            "example": true,
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success"
-        ],
-        "title": "AdpSubscriptionOrderSuccessAck",
-        "type": "object"
-      },
       "AmountTaxType": {
         "description": "  Whether the amount given accounts for taxes or not.\n\n  `gross` indicates that the amount given is the amount to be paid before taxes\n  are subtracted.\n\n  `net` indicates that the amount given is the amount which will be paid to the\n  employee after taxes. Remote will gross this up to ensure the taxes are\n  included and employee receives the amount requested without further reduction.\n",
         "enum": [
@@ -32018,21 +31611,21 @@
                     },
                     "billing_document_type": {
                       "enum": [
-                        "contractor_management_invoice",
-                        "payroll_service_invoice",
                         "credit_note",
+                        "supplemental_service_credit_note",
+                        "supplemental_service_invoice",
                         "eor_reserve_invoice",
                         "prefunding_credit_note",
+                        "contractor_management_invoice",
+                        "peo_payroll_invoice",
+                        "payroll_service_invoice",
                         "reconciliation_credit_note",
-                        "supplemental_service_credit_note",
+                        "peo_service_invoice",
+                        "cor_service_invoice",
                         "prefunding_invoice",
                         "eor_reserve_credit_note",
-                        "peo_payroll_invoice",
                         "reconciliation_invoice",
-                        "remote_plan_invoice",
-                        "peo_service_invoice",
-                        "supplemental_service_invoice",
-                        "cor_service_invoice"
+                        "remote_plan_invoice"
                       ],
                       "type": "string"
                     },
@@ -63902,15 +63495,15 @@
               "supplemental_service_credit_note",
               "prefunding_credit_note",
               "reconciliation_credit_note",
-              "contractor_management_invoice",
-              "payroll_service_invoice",
               "credit_note",
               "eor_reserve_invoice",
-              "eor_reserve_credit_note",
+              "contractor_management_invoice",
               "peo_payroll_invoice",
-              "remote_plan_invoice",
+              "payroll_service_invoice",
               "peo_service_invoice",
-              "cor_service_invoice"
+              "cor_service_invoice",
+              "eor_reserve_credit_note",
+              "remote_plan_invoice"
             ],
             "type": "string"
           },

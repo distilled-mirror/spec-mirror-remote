@@ -1,6 +1,6 @@
 {
   "source": "https://developer.remote.com/llms.txt",
-  "count": 437,
+  "count": 431,
   "pages": [
     {
       "page": "https://developer.remote.com/reference/background_checkstatusupdated",
@@ -451,36 +451,6 @@
       "page": "https://developer.remote.com/reference/expenseupdated",
       "markdown": "https://developer.remote.com/reference/expenseupdated.md",
       "file": "reference/expenseupdated.md"
-    },
-    {
-      "page": "https://developer.remote.com/reference/get_v1_adp_subscription-cancellations",
-      "markdown": "https://developer.remote.com/reference/get_v1_adp_subscription-cancellations.md",
-      "file": "reference/get_v1_adp_subscription-cancellations.md"
-    },
-    {
-      "page": "https://developer.remote.com/reference/get_v1_adp_subscription-changes",
-      "markdown": "https://developer.remote.com/reference/get_v1_adp_subscription-changes.md",
-      "file": "reference/get_v1_adp_subscription-changes.md"
-    },
-    {
-      "page": "https://developer.remote.com/reference/get_v1_adp_subscription-orders",
-      "markdown": "https://developer.remote.com/reference/get_v1_adp_subscription-orders.md",
-      "file": "reference/get_v1_adp_subscription-orders.md"
-    },
-    {
-      "page": "https://developer.remote.com/reference/get_v1_adp_subscription-status",
-      "markdown": "https://developer.remote.com/reference/get_v1_adp_subscription-status.md",
-      "file": "reference/get_v1_adp_subscription-status.md"
-    },
-    {
-      "page": "https://developer.remote.com/reference/get_v1_adp_user-assignments",
-      "markdown": "https://developer.remote.com/reference/get_v1_adp_user-assignments.md",
-      "file": "reference/get_v1_adp_user-assignments.md"
-    },
-    {
-      "page": "https://developer.remote.com/reference/get_v1_adp_user-unassignments",
-      "markdown": "https://developer.remote.com/reference/get_v1_adp_user-unassignments.md",
-      "file": "reference/get_v1_adp_user-unassignments.md"
     },
     {
       "page": "https://developer.remote.com/reference/get_v1_benefit-offers",
