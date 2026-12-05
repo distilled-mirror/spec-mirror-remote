@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:36:23.000Z
+updatedAt: 2026-12-04T19:52:33.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -342,6 +342,14 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                         "nullable": true,
                         "type": "string"
                       },
+                      "is_role_managerial": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "language_skills": {
+                        "nullable": true,
+                        "type": "string"
+                      },
                       "max_annual_gross_salary": {
                         "nullable": true,
                         "type": "integer"
@@ -413,6 +421,10 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                         "nullable": true,
                         "type": "number"
                       },
+                      "required_qualifications": {
+                        "nullable": true,
+                        "type": "string"
+                      },
                       "similar_role_job_title": {
                         "nullable": true,
                         "type": "string"
@@ -421,10 +433,18 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                         "nullable": true,
                         "type": "string"
                       },
+                      "skills_and_qualifications": {
+                        "nullable": true,
+                        "type": "string"
+                      },
                       "weekend_work_premium_percentage": {
                         "format": "double",
                         "nullable": true,
                         "type": "number"
+                      },
+                      "work_experience": {
+                        "nullable": true,
+                        "type": "string"
                       },
                       "work_hours_per_week": {
                         "format": "double",

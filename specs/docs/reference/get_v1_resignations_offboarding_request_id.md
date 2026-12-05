@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:36:59.000Z
+updatedAt: 2026-12-04T13:18:11.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -43,6 +43,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
               "contract_probation_period_end_date": "2021-06-15",
               "contract_start_date": "2021-03-15",
               "days_of_notice": 31,
+              "is_offboarding_service_charge_due": false,
               "paid_timeoffs_breakdown_labels": [
                 "Used until today: 60 days",
                 "Waiting for approval: 0 days"
@@ -168,6 +169,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "contract_probation_period_end_date": "2021-06-15",
             "contract_start_date": "2021-03-15",
             "days_of_notice": 31,
+            "is_offboarding_service_charge_due": false,
             "paid_timeoffs_breakdown_labels": [
               "Used until today: 60 days",
               "Waiting for approval: 0 days"
@@ -276,6 +278,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "example": {
           "contract_job_title": "Developer",
           "contract_start_date": "2024-04-12",
+          "is_offboarding_service_charge_due": false,
           "resignation_date": "2024-04-03",
           "resignation_reason_label": "Decided not to join before starting"
         },
@@ -288,6 +291,10 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "description": "The original start date from the employee's contract.",
             "format": "date",
             "type": "string"
+          },
+          "is_offboarding_service_charge_due": {
+            "description": "Whether the offboarding service charge (Non-Termination) applies to this resignation today: true when the charge is effective for the company and no waiver covers it. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line.",
+            "type": "boolean"
           },
           "resignation_date": {
             "description": "The date the employee submitted their resignation (UTC).",
@@ -303,7 +310,8 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "contract_job_title",
           "contract_start_date",
           "resignation_date",
-          "resignation_reason_label"
+          "resignation_reason_label",
+          "is_offboarding_service_charge_due"
         ],
         "title": "ResignationBeforeStartDate",
         "type": "object"
@@ -345,6 +353,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "contract_probation_period_end_date": "2021-06-15",
           "contract_start_date": "2021-03-15",
           "days_of_notice": 31,
+          "is_offboarding_service_charge_due": false,
           "paid_timeoffs_breakdown_labels": [
             "Used until today: 60 days",
             "Waiting for approval: 0 days"
@@ -381,6 +390,10 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "description": "The number of calendar days of notice required based on the contract terms and local labor laws.",
             "type": "integer"
           },
+          "is_offboarding_service_charge_due": {
+            "description": "Whether the offboarding service charge (Non-Termination) applies to this resignation today: true when the charge is effective for the company and no waiver covers it. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line.",
+            "type": "boolean"
+          },
           "paid_timeoffs_breakdown_labels": {
             "description": "Human-readable breakdown of the employee's paid time off usage and balance (e.g., \"Used until today: 60 days\", \"Waiting for approval: 0 days\").",
             "items": {
@@ -413,7 +426,8 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "contract_currency_code",
           "proposed_last_day",
           "days_of_notice",
-          "paid_timeoffs_breakdown_labels"
+          "paid_timeoffs_breakdown_labels",
+          "is_offboarding_service_charge_due"
         ],
         "title": "ResignationAfterStartDate",
         "type": "object"

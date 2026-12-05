@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-02T15:59:31.000Z
+updatedAt: 2026-12-04T18:46:53.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -202,13 +202,13 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                             "properties": {
                               "user_type": {
                                 "enum": [
-                                  "contractor",
-                                  "admin",
                                   "employer",
                                   "employee",
+                                  "admin",
+                                  "contractor",
                                   "freelancer"
                                 ],
-                                "example": "contractor",
+                                "example": "employer",
                                 "nullable": false,
                                 "type": "string"
                               }

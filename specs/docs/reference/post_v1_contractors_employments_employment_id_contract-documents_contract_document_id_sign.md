@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:35:45.000Z
+updatedAt: 2026-12-04T13:45:42.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -483,7 +483,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "parameters": [
           {
             "description": "Employment ID",
-            "example": "93t3j-file-id-9suej43",
+            "example": "1a716003-ae89-4810-aa00-25df6e799162",
             "in": "path",
             "name": "employment_id",
             "required": true,
@@ -494,14 +494,14 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           },
           {
             "description": "Document ID",
-            "example": "93t3j-file-id-9suej43",
+            "example": "1a716003-ae89-4810-aa00-25df6e799162",
             "in": "path",
             "name": "contract_document_id",
             "required": true,
             "schema": {
               "type": "string"
             },
-            "x-safe": true
+            "x-resource-type": "contract_document"
           }
         ],
         "requestBody": {

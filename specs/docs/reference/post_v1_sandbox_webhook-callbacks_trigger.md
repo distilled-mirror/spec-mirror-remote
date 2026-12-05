@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-04T11:48:21.000Z
+updatedAt: 2026-12-04T23:17:48.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -305,14 +305,14 @@ This endpoint accepts any one of the following token types:
               "prefunding_credit_note",
               "reconciliation_credit_note",
               "credit_note",
+              "payroll_service_invoice",
+              "eor_reserve_credit_note",
+              "peo_payroll_invoice",
               "eor_reserve_invoice",
               "contractor_management_invoice",
-              "peo_payroll_invoice",
-              "payroll_service_invoice",
               "peo_service_invoice",
-              "cor_service_invoice",
-              "eor_reserve_credit_note",
-              "remote_plan_invoice"
+              "remote_plan_invoice",
+              "cor_service_invoice"
             ],
             "type": "string"
           },

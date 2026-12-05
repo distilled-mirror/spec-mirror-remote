@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-10-15T09:04:20.000Z
+updatedAt: 2026-12-04T18:19:50.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -219,7 +219,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "type": "array"
           },
           "tax_amount": {
-            "description": "The tax portion of the expense amount, in cents. Use 0 if no tax applies.",
+            "description": "The tax portion of the expense amount, in cents. Use 0 if no tax applies. Cannot be greater than `amount`.",
             "type": "integer"
           },
           "timezone": {
