@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-03T12:22:00.000Z
+updatedAt: 2026-12-08T04:55:14.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -146,6 +146,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "example": {
           "data": {
             "direct_offboarding": {
+              "changeable_until": "2026-08-20",
               "employment_id": "emp-xyz789",
               "id": "offb-abc123",
               "is_confidential_termination": true,
@@ -180,6 +181,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "additionalProperties": false,
         "description": "A Global Payroll employment's offboarding record.",
         "example": {
+          "changeable_until": "2026-08-20",
           "employment_id": "emp-xyz789",
           "id": "offb-abc123",
           "is_confidential_termination": true,
@@ -189,6 +191,12 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           "type": "termination"
         },
         "properties": {
+          "changeable_until": {
+            "description": "The payroll cut-off date: the last day the offboarding can still be changed, while its payroll\nrun is being prepared. A date before today means the cut-off has passed and the offboarding can't be changed\nany more. A change that moves the dates into another payroll run must also be before that run's cut-off.\n`null` when no cut-off date applies: the offboarding isn't pending payment, its payroll run is past\npreparation, or no payroll cut-off limits its changes. A confidential offboarding can only be changed in\nRemote until this date, not through the API yet.\n",
+            "format": "date",
+            "nullable": true,
+            "type": "string"
+          },
           "employment_id": {
             "description": "The unique identifier (UUID) of the employment being offboarded.",
             "type": "string"

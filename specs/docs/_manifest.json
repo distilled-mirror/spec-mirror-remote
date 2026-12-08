@@ -1,6 +1,6 @@
 {
   "source": "https://developer.remote.com/llms.txt",
-  "count": 431,
+  "count": 433,
   "pages": [
     {
       "page": "https://developer.remote.com/reference/background_checkstatusupdated",
@@ -1351,6 +1351,16 @@
       "page": "https://developer.remote.com/reference/patch_v1_custom-fields_custom_field_id_values_employment_id-2",
       "markdown": "https://developer.remote.com/reference/patch_v1_custom-fields_custom_field_id_values_employment_id-2.md",
       "file": "reference/patch_v1_custom-fields_custom_field_id_values_employment_id-2.md"
+    },
+    {
+      "page": "https://developer.remote.com/reference/patch_v1_direct-offboardings_id",
+      "markdown": "https://developer.remote.com/reference/patch_v1_direct-offboardings_id.md",
+      "file": "reference/patch_v1_direct-offboardings_id.md"
+    },
+    {
+      "page": "https://developer.remote.com/reference/patch_v1_direct-offboardings_id-2",
+      "markdown": "https://developer.remote.com/reference/patch_v1_direct-offboardings_id-2.md",
+      "file": "reference/patch_v1_direct-offboardings_id-2.md"
     },
     {
       "page": "https://developer.remote.com/reference/patch_v1_employee_timeoff_id-1",
