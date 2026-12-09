@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:36:48.000Z
+updatedAt: 2026-12-08T12:03:06.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -683,6 +683,16 @@ This endpoint accepts any one of the following token types:
             "description": "Filter expression for attributes (supports eq, ne, co, sw, ew, pr, lt, le, gt, ge)",
             "in": "query",
             "name": "filter",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "query",
+            "name": "employment_type",
             "required": false,
             "schema": {
               "type": "string"

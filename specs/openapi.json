@@ -852,21 +852,21 @@
             "required": false,
             "schema": {
               "enum": [
-                "cor_service_invoice",
                 "credit_note",
-                "eor_reserve_invoice",
-                "payroll_service_invoice",
                 "reconciliation_invoice",
-                "peo_payroll_invoice",
-                "peo_service_invoice",
-                "prefunding_credit_note",
-                "supplemental_service_credit_note",
-                "contractor_management_invoice",
-                "reconciliation_credit_note",
-                "prefunding_invoice",
-                "supplemental_service_invoice",
                 "eor_reserve_credit_note",
-                "remote_plan_invoice"
+                "prefunding_credit_note",
+                "eor_reserve_invoice",
+                "reconciliation_credit_note",
+                "supplemental_service_invoice",
+                "supplemental_service_credit_note",
+                "payroll_service_invoice",
+                "prefunding_invoice",
+                "contractor_management_invoice",
+                "peo_service_invoice",
+                "peo_payroll_invoice",
+                "remote_plan_invoice",
+                "cor_service_invoice"
               ],
               "type": "string"
             }
@@ -4637,7 +4637,7 @@
           },
           {
             "description": "Filters contractor invoice schedules by employment id matching the value.",
-            "example": "0924d057-5869-4d46-a6a5-ca66f61936d6",
+            "example": "37bf1723-fdb1-46e4-b0f0-6d5e1c738e16",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -4943,7 +4943,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "c4f97e49-afc6-43ff-8389-33104e880400",
+            "example": "805c4029-4e5b-4287-a29b-a85e80a6f450",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5037,7 +5037,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "ccad77de-d4ba-46fb-a9c7-3f9c84048c84",
+            "example": "672b49c0-0515-4076-bf74-7469c8b01e9c",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5122,7 +5122,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "8ac4d6e9-805e-407f-8262-8cbd52fc7c2c",
+            "example": "59d5e56b-b0e9-496f-9809-af8035f299d0",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5272,7 +5272,7 @@
           },
           {
             "description": "Filters contractor invoices by invoice schedule ID matching the value.",
-            "example": "d632ddb4-9051-48fa-a78e-d2c5fa16cf7d",
+            "example": "4cd377dc-a87c-4e81-8019-dd8b565c1535",
             "in": "query",
             "name": "contractor_invoice_schedule_id",
             "required": false,
@@ -5282,7 +5282,7 @@
           },
           {
             "description": "Filters contractor invoices by the employment ID matching the value. Returns 404 when the employment does not exist or belongs to another company.",
-            "example": "896c16ce-1e7b-4261-bdd8-5ef703cbe55f",
+            "example": "47013e84-6f9f-4af3-afff-295dd856436d",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -5491,7 +5491,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "4cf08751-6d47-4763-b731-e5298df966d1",
+            "example": "8780fa4e-8dff-4164-87f3-b11794ed5cac",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5567,7 +5567,7 @@
         "parameters": [
           {
             "description": "Contractor invoice identifier",
-            "example": "0f560da1-2e23-415b-83fe-196a39f12cd9",
+            "example": "0f03d0eb-559e-4b3c-adf9-a72844a643ad",
             "in": "path",
             "name": "id",
             "required": true,
@@ -12630,7 +12630,7 @@
       },
       "put": {
         "deprecated": false,
-        "description": "Updates an employment.\n\n**For `created` employments:** You can change all basic params and onboarding tasks or perform a per onboarding task update. You can also update basic_information.\n\n**For `active` employments:** You can update the manager (`manager_id` field), emergency_contact_details, address_details and work_email.\n\n**For `invited` employments:** You can update the work_email.\n\nAfter onboarding, only a limited set of employment data will be available for updates, such as `emergency_contact_details`.\nIf you want to provide additional information for an employment, please make sure to do so **before** the employee is invited.\nWe block updates to some employment data because employees need to agree to amendments in certain cases, such as when there are changes to their contract_details.\nCurrently, these amendments can only be done through the Remote UI.\n\nIt is possible to update the `external_id` of the employment for all employment statuses.\n\nThe same applies to `partner_external_id`, the reference code private to the calling integration. Omit the field to leave it unchanged; send `null` or an empty string to clear it.\nSee [Your own IDs on Remote records](https://developer.remote.com/docs/your-own-ids-on-remote-records).\n\nReturns 403, and changes nothing, when Remote has frozen the employee's data and the request carries `address_details`,\n`emergency_contact_details`, `personal_details`, `administrative_details`, `bank_account_details` or\n`billing_address_details`. Contact Remote support if you think the freeze is an error.\n\n## Global Payroll Employees\n\nTo update a Global Payment employment your input data must comply with the global payroll json schemas.\n\n**For `active` employments:** In addition to the above list, you can update personal_details.\n\n## Direct Employees\n\nTo update an HRIS employment your input data must comply with the HRIS json schemas.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n\nPlease contact Remote if you need to update contractors via API since it's currently not supported.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
+        "description": "Updates an employment.\n\n**For `created` employments:** You can change all basic params and onboarding tasks or perform a per onboarding task update. You can also update basic_information.\n\n**For `active` employments:** You can update the manager (`manager_id` field), emergency_contact_details, address_details and work_email.\n\n**For `invited` employments:** You can update the work_email.\n\nAfter onboarding, only a limited set of employment data will be available for updates, such as `emergency_contact_details`.\nIf you want to provide additional information for an employment, please make sure to do so **before** the employee is invited.\nWe block updates to some employment data because employees need to agree to amendments in certain cases, such as when there are changes to their contract_details.\nTo change those, request a contract amendment with\n[Create Contract Amendment](#tag/Contracts/operation/post_v1_contract-amendments).\n\nTo change an active employee's bank details, including Global Payroll employees, use\n[Update bank account details](#tag/Employments/operation/put_v2_employments_employment_id_bank-account-details).\n\nIt is possible to update the `external_id` of the employment for all employment statuses.\n\nThe same applies to `partner_external_id`, the reference code private to the calling integration. Omit the field to leave it unchanged; send `null` or an empty string to clear it.\nSee [Your own IDs on Remote records](https://developer.remote.com/docs/your-own-ids-on-remote-records).\n\nReturns 403, and changes nothing, when Remote has frozen the employee's data and the request carries `address_details`,\n`emergency_contact_details`, `personal_details`, `administrative_details`, `bank_account_details` or\n`billing_address_details`. Contact Remote support if you think the freeze is an error.\n\nA `person_slug` that names nobody is refused: the request answers 422 with a message-only error body, and nothing is changed.\n\n## Global Payroll Employees\n\nTo update a Global Payment employment your input data must comply with the global payroll json schemas.\n\n**For `active` employments:** In addition to the above list, you can update personal_details.\n\n## Direct Employees\n\nTo update an HRIS employment your input data must comply with the HRIS json schemas.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n\nPlease contact Remote if you need to update contractors via API since it's currently not supported.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
         "operationId": "patch_v1_employments_employment_id",
         "parameters": [
           {
@@ -12970,7 +12970,7 @@
       },
       "patch": {
         "deprecated": false,
-        "description": "Updates an employment.\n\n**For `created` employments:** You can change all basic params and onboarding tasks or perform a per onboarding task update. You can also update basic_information.\n\n**For `active` employments:** You can update the manager (`manager_id` field), emergency_contact_details, address_details and work_email.\n\n**For `invited` employments:** You can update the work_email.\n\nAfter onboarding, only a limited set of employment data will be available for updates, such as `emergency_contact_details`.\nIf you want to provide additional information for an employment, please make sure to do so **before** the employee is invited.\nWe block updates to some employment data because employees need to agree to amendments in certain cases, such as when there are changes to their contract_details.\nCurrently, these amendments can only be done through the Remote UI.\n\nIt is possible to update the `external_id` of the employment for all employment statuses.\n\nThe same applies to `partner_external_id`, the reference code private to the calling integration. Omit the field to leave it unchanged; send `null` or an empty string to clear it.\nSee [Your own IDs on Remote records](https://developer.remote.com/docs/your-own-ids-on-remote-records).\n\nReturns 403, and changes nothing, when Remote has frozen the employee's data and the request carries `address_details`,\n`emergency_contact_details`, `personal_details`, `administrative_details`, `bank_account_details` or\n`billing_address_details`. Contact Remote support if you think the freeze is an error.\n\n## Global Payroll Employees\n\nTo update a Global Payment employment your input data must comply with the global payroll json schemas.\n\n**For `active` employments:** In addition to the above list, you can update personal_details.\n\n## Direct Employees\n\nTo update an HRIS employment your input data must comply with the HRIS json schemas.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n\nPlease contact Remote if you need to update contractors via API since it's currently not supported.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
+        "description": "Updates an employment.\n\n**For `created` employments:** You can change all basic params and onboarding tasks or perform a per onboarding task update. You can also update basic_information.\n\n**For `active` employments:** You can update the manager (`manager_id` field), emergency_contact_details, address_details and work_email.\n\n**For `invited` employments:** You can update the work_email.\n\nAfter onboarding, only a limited set of employment data will be available for updates, such as `emergency_contact_details`.\nIf you want to provide additional information for an employment, please make sure to do so **before** the employee is invited.\nWe block updates to some employment data because employees need to agree to amendments in certain cases, such as when there are changes to their contract_details.\nTo change those, request a contract amendment with\n[Create Contract Amendment](#tag/Contracts/operation/post_v1_contract-amendments).\n\nTo change an active employee's bank details, including Global Payroll employees, use\n[Update bank account details](#tag/Employments/operation/put_v2_employments_employment_id_bank-account-details).\n\nIt is possible to update the `external_id` of the employment for all employment statuses.\n\nThe same applies to `partner_external_id`, the reference code private to the calling integration. Omit the field to leave it unchanged; send `null` or an empty string to clear it.\nSee [Your own IDs on Remote records](https://developer.remote.com/docs/your-own-ids-on-remote-records).\n\nReturns 403, and changes nothing, when Remote has frozen the employee's data and the request carries `address_details`,\n`emergency_contact_details`, `personal_details`, `administrative_details`, `bank_account_details` or\n`billing_address_details`. Contact Remote support if you think the freeze is an error.\n\nA `person_slug` that names nobody is refused: the request answers 422 with a message-only error body, and nothing is changed.\n\n## Global Payroll Employees\n\nTo update a Global Payment employment your input data must comply with the global payroll json schemas.\n\n**For `active` employments:** In addition to the above list, you can update personal_details.\n\n## Direct Employees\n\nTo update an HRIS employment your input data must comply with the HRIS json schemas.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n\nPlease contact Remote if you need to update contractors via API since it's currently not supported.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
         "operationId": "patch_v1_employments_employment_id (2)",
         "parameters": [
           {
@@ -14185,7 +14185,7 @@
         "parameters": [
           {
             "description": "Employment identifier",
-            "example": "13f03261-0009-4596-a3df-79286b2620fa",
+            "example": "d6bf2691-e32f-424c-953c-bc2703de9591",
             "in": "path",
             "name": "employment_id",
             "required": true,
@@ -20149,7 +20149,7 @@
     "/v1/payroll-runs": {
       "get": {
         "deprecated": false,
-        "description": "Lists all payroll runs for a company\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:read` and `all:write` work too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |\n| Company-scoped access token (assertion) | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |\n| Customer API token | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |",
+        "description": "Lists all payroll runs for a company. A test payroll that a payroll specialist checks is listed once it is sent to the company. While it waits for a Remote specialist, it is not listed, and `total_count` and `total_pages` do not count it.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:read` and `all:write` work too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |\n| Company-scoped access token (assertion) | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |\n| Customer API token | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |",
         "operationId": "get_v1_payroll-runs",
         "parameters": [
           {
@@ -24061,6 +24061,16 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "query",
+            "name": "employment_type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -24136,6 +24146,16 @@
               "type": "string"
             },
             "x-resource-type": "department"
+          },
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "query",
+            "name": "employment_type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -24148,6 +24168,16 @@
               }
             },
             "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
           },
           "401": {
             "content": {
@@ -24216,6 +24246,16 @@
             "description": "Filter expression for attributes (supports eq, ne, co, sw, ew, pr, lt, le, gt, ge)",
             "in": "query",
             "name": "filter",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "query",
+            "name": "employment_type",
             "required": false,
             "schema": {
               "type": "string"
@@ -24295,6 +24335,16 @@
               "type": "string"
             },
             "x-resource-type": "user_employment"
+          },
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "query",
+            "name": "employment_type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -24307,6 +24357,438 @@
               }
             },
             "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Get user by ID via SCIM v2.0",
+        "tags": [
+          "SCIM"
+        ]
+      }
+    },
+    "/v1/scim/v2/employment_type/{employment_type}/Groups": {
+      "get": {
+        "deprecated": false,
+        "description": "Retrieves a list of groups (departments) for the authenticated company following SCIM 2.0 standard. When your integration enforces role data scopes, it lists only the groups the roles the token acts with can see (all of them, unless a role is scoped by department), each with only the members inside that scope.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).",
+        "operationId": "get_v1_scim_v2_Groups_by_employment_type",
+        "parameters": [
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "path",
+            "name": "employment_type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-safe": true
+          },
+          {
+            "description": "1-based index of the first result",
+            "example": 1,
+            "in": "query",
+            "name": "startIndex",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of results per page",
+            "example": 50,
+            "in": "query",
+            "name": "count",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter expression for attributes (supports eq, ne, co, sw, ew, pr, lt, le, gt, ge)",
+            "in": "query",
+            "name": "filter",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "query",
+            "name": "employment_type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.GroupListResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "List groups via SCIM v2.0",
+        "tags": [
+          "SCIM"
+        ]
+      }
+    },
+    "/v1/scim/v2/employment_type/{employment_type}/Groups/{id}": {
+      "get": {
+        "deprecated": false,
+        "description": "Retrieves a single group (department) for the authenticated company by group ID. When your integration enforces role data scopes, a group outside the data scope of the roles the token acts with answers 404, and the group lists only the members inside that scope.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).",
+        "operationId": "get_v1_scim_v2_Groups_id_by_employment_type",
+        "parameters": [
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "path",
+            "name": "employment_type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-safe": true
+          },
+          {
+            "description": "Group ID (slug)",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-resource-type": "department"
+          },
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "query",
+            "name": "employment_type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.Group"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Get group by ID via SCIM v2.0",
+        "tags": [
+          "SCIM"
+        ]
+      }
+    },
+    "/v1/scim/v2/employment_type/{employment_type}/Users": {
+      "get": {
+        "deprecated": false,
+        "description": "Retrieves a list of users for the authenticated company following SCIM 2.0 standard. When your integration enforces role data scopes, it lists and counts only the users inside the data scope of the roles the token acts with.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).",
+        "operationId": "get_v1_scim_v2_Users_by_employment_type",
+        "parameters": [
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "path",
+            "name": "employment_type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-safe": true
+          },
+          {
+            "description": "1-based index of the first result",
+            "example": 1,
+            "in": "query",
+            "name": "startIndex",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of results per page",
+            "example": 50,
+            "in": "query",
+            "name": "count",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter expression for attributes (supports eq, ne, co, sw, ew, pr, lt, le, gt, ge)",
+            "in": "query",
+            "name": "filter",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "query",
+            "name": "employment_type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.UserListResponse"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "List users via SCIM v2.0",
+        "tags": [
+          "SCIM"
+        ]
+      }
+    },
+    "/v1/scim/v2/employment_type/{employment_type}/Users/{id}": {
+      "get": {
+        "deprecated": false,
+        "description": "Retrieves a single user for the authenticated company by user ID. When your integration enforces role data scopes, a user outside the data scope of the roles the token acts with answers 404.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).",
+        "operationId": "get_v1_scim_v2_Users_id_by_employment_type",
+        "parameters": [
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "path",
+            "name": "employment_type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-safe": true
+          },
+          {
+            "description": "User ID (slug)",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-resource-type": "user_employment"
+          },
+          {
+            "description": "Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments.\n\nAllowed values: eor, contractor, direct, global_payroll, peo.\n",
+            "example": "contractor",
+            "in": "query",
+            "name": "employment_type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.User"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integrations.Scim.ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
           },
           "401": {
             "content": {
@@ -27775,7 +28257,7 @@
     "/v2/employments/{employment_id}/bank-account-details": {
       "put": {
         "deprecated": false,
-        "description": "Updates employment's bank account details.\n\nReturns 403 when the user the token acts for isn't allowed to manage this employee, or when\nRemote has frozen the employee's data. Contact Remote support if you think\nthe freeze is an error.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
+        "description": "Sets the employee's default bank account. Use it for active employees too, including Global Payroll\nemployees: it is how you change an active employee's bank details through the API.\n\n**Which fields to send.** Fetch the fields for the employee's country from the\n[Show form schema](#tag/Countries/operation/get_v1_countries_country_code_form) endpoint. Pass the form\n`bank_account_details` for EOR employees and `global_payroll_bank_account_details` for Global Payroll\nemployees.\n\n**The call replaces the bank details as a whole.** It sets the bank details of the employee's default\nbank account to exactly what you send. Bank details you leave out are cleared, so send every field each\ntime, not only the ones that changed. Other bank accounts the employee has are not changed.\n\nIf the employee has no bank account yet, the call creates one and makes it the default. If the employee\nhas bank accounts but none of them is the default, the call adds a new account that is not the default.\n\n**When a new account waits for approval.** When Remote pays the employee's salary itself (Remote\nPayment Service, or US Global Payroll paid by Remote), a bank account created through this endpoint\nwaits until a customer admin approves it in Remote. Changing an existing account keeps its approval\nstatus, except a US dollar account of an EOR employee in Colombia, which goes back to Remote for a check.\n\n**Errors you can get:**\n- 422 when the employee's bank account is under compliance review. Try again once the review is done.\n- 422 when the account holder doesn't match the employee's legal name. Remote checks this for some\n  Global Payroll employees and contractors, depending on how they're paid.\n- 422 when the fields don't pass the country's form, with the fields that failed.\n- 422 for a contractor who has no billing address yet.\n- 403 when the user the token acts for isn't allowed to manage this employee, or when Remote has frozen\n  the employee's data. Nothing changes. Contact Remote support if you think the freeze is an error.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
         "operationId": "put_v2_employments_employment_id_bank-account-details",
         "parameters": [
           {
@@ -28033,7 +28515,7 @@
       },
       "put": {
         "deprecated": false,
-        "description": "Updates employment's basic information.\n\nSupported employment statuses: `created`, `job_title_review`, `created_reserve_paid`, `created_awaiting_reserve`.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
+        "description": "Updates employment's basic information.\n\nSupported employment statuses: `created`, `job_title_review`, `created_reserve_paid`, `created_awaiting_reserve`.\n\nA `person_slug` that names nobody is refused: the request answers 422 with a message-only error body, and nothing is changed.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
         "operationId": "put_v2_employments_employment_id_basic-information",
         "parameters": [
           {
@@ -31801,21 +32283,21 @@
                     },
                     "billing_document_type": {
                       "enum": [
-                        "cor_service_invoice",
                         "credit_note",
-                        "eor_reserve_invoice",
-                        "payroll_service_invoice",
                         "reconciliation_invoice",
-                        "peo_payroll_invoice",
-                        "peo_service_invoice",
-                        "prefunding_credit_note",
-                        "supplemental_service_credit_note",
-                        "contractor_management_invoice",
-                        "reconciliation_credit_note",
-                        "prefunding_invoice",
-                        "supplemental_service_invoice",
                         "eor_reserve_credit_note",
-                        "remote_plan_invoice"
+                        "prefunding_credit_note",
+                        "eor_reserve_invoice",
+                        "reconciliation_credit_note",
+                        "supplemental_service_invoice",
+                        "supplemental_service_credit_note",
+                        "payroll_service_invoice",
+                        "prefunding_invoice",
+                        "contractor_management_invoice",
+                        "peo_service_invoice",
+                        "peo_payroll_invoice",
+                        "remote_plan_invoice",
+                        "cor_service_invoice"
                       ],
                       "type": "string"
                     },
@@ -42855,7 +43337,7 @@
         },
         "properties": {
           "bank_account_details": {
-            "description": "Bank account information. As its properties may vary depending on the country,\nyou must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint\npassing the country code and `bank_account_details` as path parameters.\n",
+            "description": "Bank account information. As its properties may vary depending on the country,\nyou must query the [Show form schema](#tag/Countries/operation/get_v1_countries_country_code_form) endpoint\npassing the country code and `bank_account_details` as path parameters, or\n`global_payroll_bank_account_details` for a Global Payroll employee.\n",
             "type": "object"
           }
         },
@@ -63872,15 +64354,15 @@
               "supplemental_service_credit_note",
               "prefunding_credit_note",
               "reconciliation_credit_note",
-              "cor_service_invoice",
               "credit_note",
+              "eor_reserve_credit_note",
               "eor_reserve_invoice",
               "payroll_service_invoice",
-              "peo_payroll_invoice",
-              "peo_service_invoice",
               "contractor_management_invoice",
-              "eor_reserve_credit_note",
-              "remote_plan_invoice"
+              "peo_service_invoice",
+              "peo_payroll_invoice",
+              "remote_plan_invoice",
+              "cor_service_invoice"
             ],
             "type": "string"
           },

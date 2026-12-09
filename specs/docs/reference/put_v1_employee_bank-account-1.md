@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:36:10.000Z
+updatedAt: 2026-12-09T08:03:37.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -312,7 +312,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         },
         "properties": {
           "bank_account_details": {
-            "description": "Bank account information. As its properties may vary depending on the country,\nyou must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint\npassing the country code and `bank_account_details` as path parameters.\n",
+            "description": "Bank account information. As its properties may vary depending on the country,\nyou must query the [Show form schema](#tag/Countries/operation/get_v1_countries_country_code_form) endpoint\npassing the country code and `bank_account_details` as path parameters, or\n`global_payroll_bank_account_details` for a Global Payroll employee.\n",
             "type": "object"
           }
         },

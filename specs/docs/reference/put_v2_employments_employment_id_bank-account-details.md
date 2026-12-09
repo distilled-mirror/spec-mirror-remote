@@ -1,16 +1,39 @@
 ---
-updatedAt: 2026-11-30T23:36:23.000Z
+updatedAt: 2026-12-09T08:03:50.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
 
 # Update bank account details
 
-Updates employment's bank account details.
+Sets the employee's default bank account. Use it for active employees too, including Global Payroll
+employees: it is how you change an active employee's bank details through the API.
 
-Returns 403 when the user the token acts for isn't allowed to manage this employee, or when
-Remote has frozen the employee's data. Contact Remote support if you think
-the freeze is an error.
+**Which fields to send.** Fetch the fields for the employee's country from the
+[Show form schema](#tag/Countries/operation/get_v1_countries_country_code_form) endpoint. Pass the form
+`bank_account_details` for EOR employees and `global_payroll_bank_account_details` for Global Payroll
+employees.
+
+**The call replaces the bank details as a whole.** It sets the bank details of the employee's default
+bank account to exactly what you send. Bank details you leave out are cleared, so send every field each
+time, not only the ones that changed. Other bank accounts the employee has are not changed.
+
+If the employee has no bank account yet, the call creates one and makes it the default. If the employee
+has bank accounts but none of them is the default, the call adds a new account that is not the default.
+
+**When a new account waits for approval.** When Remote pays the employee's salary itself (Remote
+Payment Service, or US Global Payroll paid by Remote), a bank account created through this endpoint
+waits until a customer admin approves it in Remote. Changing an existing account keeps its approval
+status, except a US dollar account of an EOR employee in Colombia, which goes back to Remote for a check.
+
+**Errors you can get:**
+- 422 when the employee's bank account is under compliance review. Try again once the review is done.
+- 422 when the account holder doesn't match the employee's legal name. Remote checks this for some
+  Global Payroll employees and contractors, depending on how they're paid.
+- 422 when the fields don't pass the country's form, with the fields that failed.
+- 422 for a contractor who has no billing address yet.
+- 403 when the user the token acts for isn't allowed to manage this employee, or when Remote has frozen
+  the employee's data. Nothing changes. Contact Remote support if you think the freeze is an error.
 
 This endpoint requires and returns country-specific data. The exact required and returned fields will
 vary depending on which country the employment is in. To see the list of parameters for each country,
@@ -332,7 +355,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         },
         "properties": {
           "bank_account_details": {
-            "description": "Bank account information. As its properties may vary depending on the country,\nyou must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint\npassing the country code and `bank_account_details` as path parameters.\n",
+            "description": "Bank account information. As its properties may vary depending on the country,\nyou must query the [Show form schema](#tag/Countries/operation/get_v1_countries_country_code_form) endpoint\npassing the country code and `bank_account_details` as path parameters, or\n`global_payroll_bank_account_details` for a Global Payroll employee.\n",
             "type": "object"
           }
         },
@@ -787,7 +810,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
       "put": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Updates employment's bank account details.\n\nReturns 403 when the user the token acts for isn't allowed to manage this employee, or when\nRemote has frozen the employee's data. Contact Remote support if you think\nthe freeze is an error.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
+        "description": "Sets the employee's default bank account. Use it for active employees too, including Global Payroll\nemployees: it is how you change an active employee's bank details through the API.\n\n**Which fields to send.** Fetch the fields for the employee's country from the\n[Show form schema](#tag/Countries/operation/get_v1_countries_country_code_form) endpoint. Pass the form\n`bank_account_details` for EOR employees and `global_payroll_bank_account_details` for Global Payroll\nemployees.\n\n**The call replaces the bank details as a whole.** It sets the bank details of the employee's default\nbank account to exactly what you send. Bank details you leave out are cleared, so send every field each\ntime, not only the ones that changed. Other bank accounts the employee has are not changed.\n\nIf the employee has no bank account yet, the call creates one and makes it the default. If the employee\nhas bank accounts but none of them is the default, the call adds a new account that is not the default.\n\n**When a new account waits for approval.** When Remote pays the employee's salary itself (Remote\nPayment Service, or US Global Payroll paid by Remote), a bank account created through this endpoint\nwaits until a customer admin approves it in Remote. Changing an existing account keeps its approval\nstatus, except a US dollar account of an EOR employee in Colombia, which goes back to Remote for a check.\n\n**Errors you can get:**\n- 422 when the employee's bank account is under compliance review. Try again once the review is done.\n- 422 when the account holder doesn't match the employee's legal name. Remote checks this for some\n  Global Payroll employees and contractors, depending on how they're paid.\n- 422 when the fields don't pass the country's form, with the fields that failed.\n- 422 for a contractor who has no billing address yet.\n- 403 when the user the token acts for isn't allowed to manage this employee, or when Remote has frozen\n  the employee's data. Nothing changes. Contact Remote support if you think the freeze is an error.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
         "operationId": "put_v2_employments_employment_id_bank-account-details",
         "parameters": [
           {
