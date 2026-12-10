@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:36:36.000Z
+updatedAt: 2026-12-09T12:40:03.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -138,7 +138,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "type": "object"
       },
       "CountryFormResponse": {
-        "description": "Object with required and optional fields, its descriptions and suggested presentation",
+        "description": "Object with required and optional fields, its descriptions and suggested presentation.\n\nThe `contract_details` form asked with an `employment_id` can warn about the hourly rate.\nWhen the employment has a minimum hourly wage that does not block saving (for example a\ncollective agreement's), the schema's `allOf` carries one `if`/`then` entry per warning.\nEach sets `x-jsf-presentation.statement` on `hourly_gross_salary`, with `inputType`\n`statement`, `severity` `warning` and a `description` to show under the field while the\nrate is in the range its `if` describes. A warning never rejects the request. A rate below\na minimum that does block is still rejected when the contract details are saved.\n",
         "example": {
           "data": {
             "additionalProperties": false,

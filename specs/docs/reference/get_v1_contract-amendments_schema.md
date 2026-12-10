@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-03T11:29:17.000Z
+updatedAt: 2026-12-09T12:39:26.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -143,7 +143,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "type": "object"
       },
       "ContractAmendmentFormResponse": {
-        "description": "Object with required and optional fields, its descriptions and suggested presentation.\nThe fields depend on the employment's product: Global Payroll employments get the\nGlobal Payroll contract details fields plus `job_title`, `effective_date`,\n`reason_for_change` and `reason_for_change_description`, unless the country's form\nalready defines them.\n",
+        "description": "Object with required and optional fields, its descriptions and suggested presentation.\nThe fields depend on the employment's product: Global Payroll employments get the\nGlobal Payroll contract details fields plus `job_title`, `effective_date`,\n`reason_for_change` and `reason_for_change_description`, unless the country's form\nalready defines them.\n\nThe form can warn about the hourly rate. When the employment has a minimum hourly wage\nthat does not block saving (for example a collective agreement's, or any minimum on\nGlobal Payroll), the schema's `allOf` carries one `if`/`then` entry per warning. Each sets\n`x-jsf-presentation.statement` on `hourly_gross_salary`, with `inputType` `statement`,\n`severity` `warning` and a `description` to show under the field while the rate is in the\nrange its `if` describes. A warning never rejects the request.\n",
         "example": {
           "data": {
             "additionalProperties": false,

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-09T08:03:50.000Z
+updatedAt: 2026-12-10T09:51:57.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -395,6 +395,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                     "type": "object"
                   },
                   "bank_account_details": {
+                    "description": "The employee's bank accounts that are currently on file. A deleted bank account is not listed.",
                     "items": {
                       "description": "List of bank account information. Its properties may vary depending on the country.",
                       "type": "object"
@@ -406,7 +407,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                     "type": "object"
                   },
                   "billing_address_details": {
-                    "description": "Billing address information. Its properties may vary depending on the country.",
+                    "description": "The billing address on the employee's bank account. Its properties may vary depending on the country.",
                     "type": "object"
                   },
                   "contract_details": {

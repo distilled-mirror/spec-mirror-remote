@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:37:37.000Z
+updatedAt: 2026-12-09T10:25:46.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -231,7 +231,7 @@ This endpoint accepts any one of the following token types:
             "type": "string"
           },
           "zendesk_ticket_url": {
-            "description": "A link to the support ticket associated with this amendment, if one was created. Null otherwise.",
+            "description": "A link to the support ticket associated with this amendment, if one was created. Null otherwise, and always null for Global Payroll employments.",
             "nullable": true,
             "type": "string"
           }
@@ -329,7 +329,7 @@ This endpoint accepts any one of the following token types:
         "type": "object"
       },
       "ContractAmendmentStatus": {
-        "description": "The current status of a contract amendment request.\n\n- `submitted`: The amendment has been submitted and is awaiting Remote's review.\n- `in_review`: Remote is reviewing the amendment for compliance and feasibility.\n- `done`: The amendment has been approved and applied to the contract.\n- `canceled`: The amendment request was canceled before completion.\n- `deleted`: The amendment request was deleted.\n",
+        "description": "The current status of a contract amendment request.\n\nFor Employer of Record employments:\n\n- `submitted`: The amendment has been submitted and is awaiting Remote's review.\n- `in_review`: Remote is reviewing the amendment for compliance and feasibility.\n- `done`: The amendment has been approved and applied to the contract.\n- `canceled`: The amendment request was canceled before completion.\n- `deleted`: The amendment request was deleted.\n\nFor Global Payroll employments, Remote doesn't review the amendment:\n\n- `submitted`: The amendment is waiting for the approvals the company requires.\n- `done`: The amendment was created, or approved. It applies to the contract on its effective date,\n  straight away when that date is today or in the past.\n",
         "enum": [
           "submitted",
           "in_review",

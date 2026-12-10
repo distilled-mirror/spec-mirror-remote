@@ -893,15 +893,15 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                       "supplemental_service_credit_note",
                       "prefunding_credit_note",
                       "reconciliation_credit_note",
-                      "credit_note",
-                      "eor_reserve_credit_note",
                       "eor_reserve_invoice",
+                      "remote_plan_invoice",
+                      "credit_note",
                       "payroll_service_invoice",
-                      "contractor_management_invoice",
+                      "cor_service_invoice",
+                      "eor_reserve_credit_note",
                       "peo_service_invoice",
                       "peo_payroll_invoice",
-                      "remote_plan_invoice",
-                      "cor_service_invoice"
+                      "contractor_management_invoice"
                     ],
                     "type": "string"
                   },

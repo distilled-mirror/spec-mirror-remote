@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-04T18:46:53.000Z
+updatedAt: 2026-12-09T14:50:33.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -460,11 +460,11 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                 "type": "array"
               },
               "mapping": {
-                "description": "The map of schema fields paths to data columns",
+                "description": "The map of schema fields paths to data columns. In a multi-file import job each data column also has\n`file_position`, and a header that is in several files is mapped once: that column stands for the header\nin every file. A header that one file has more than once is not shared with the other files: each of\nits columns is mapped by itself and stands for no column of another file.\n",
                 "type": "object"
               },
               "source_columns": {
-                "description": "The data columns to map to",
+                "description": "The data columns to map to. In a multi-file import job, the columns of all its files.",
                 "items": {
                   "additionalProperties": false,
                   "example": {
@@ -473,6 +473,10 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                     "sample_data": "Aaron Carter"
                   },
                   "properties": {
+                    "file_position": {
+                      "description": "Multi-file import jobs only: the position of the file the column is in. `index` is then the column's index in that file.",
+                      "type": "integer"
+                    },
                     "index": {
                       "description": "The index of the data column in the file",
                       "type": "integer"
@@ -517,6 +521,10 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                     "sample_data": "Aaron Carter"
                   },
                   "properties": {
+                    "file_position": {
+                      "description": "Multi-file import jobs only: the position of the file the column is in. `index` is then the column's index in that file.",
+                      "type": "integer"
+                    },
                     "index": {
                       "description": "The index of the data column in the file",
                       "type": "integer"

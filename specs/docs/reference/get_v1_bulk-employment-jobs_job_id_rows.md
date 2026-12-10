@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-04T18:46:53.000Z
+updatedAt: 2026-12-09T21:25:33.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -173,6 +173,37 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                   }
                 },
                 "title": "LoginEmailSignals",
+                "type": "object"
+              },
+              "paid_reserve_exceeded": {
+                "additionalProperties": false,
+                "description": "Bulk Contractor of Record SOW rows whose only error is the paid-reserve limit.",
+                "properties": {
+                  "estimate": {
+                    "additionalProperties": false,
+                    "description": "Indicative cost-minus-paid difference, not a guaranteed invoice balance. Null when this response does not project an estimate authorized by contractor-rate:read for the row's contractor.",
+                    "nullable": true,
+                    "properties": {
+                      "amount": {
+                        "description": "Amount in hundredths of the currency unit: 200000 represents 2000.00 regardless of the currency's native precision.",
+                        "type": "integer"
+                      },
+                      "currency_code": {
+                        "description": "Currency used by the paid-reserve check.",
+                        "example": "USD",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "amount",
+                      "currency_code"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "estimate"
+                ],
                 "type": "object"
               }
             },

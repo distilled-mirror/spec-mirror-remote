@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:37:37.000Z
+updatedAt: 2026-12-10T09:53:06.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -404,6 +404,7 @@ This endpoint accepts any one of the following token types:
             "$ref": "#/components/schemas/EmploymentSeniorityDate"
           },
           "bank_account_details": {
+            "description": "The employee's bank accounts that are currently on file. A deleted bank account is not listed.",
             "items": {
               "description": "List of bank account information. Its properties may vary depending on the country.",
               "type": "object"
@@ -436,7 +437,7 @@ This endpoint accepts any one of the following token types:
             "type": "string"
           },
           "billing_address_details": {
-            "description": "Billing address information. Its properties may vary depending on the country.",
+            "description": "The billing address on the employee's bank account. Its properties may vary depending on the country.",
             "type": "object"
           },
           "onboarding_tasks": {

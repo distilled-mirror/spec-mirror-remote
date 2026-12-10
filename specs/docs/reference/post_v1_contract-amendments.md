@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:35:59.000Z
+updatedAt: 2026-12-09T10:24:06.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -7,6 +7,24 @@ agentTools:
 # Create Contract Amendment
 
 Creates a Contract Amendment request.
+
+What happens next depends on the employment's product:
+
+- **Employer of Record:** Remote reviews the request before the contract changes.
+- **Global Payroll:** Remote doesn't review it. The amendment follows the company's approval rules, as in
+  the Remote app: it is `submitted` while it waits for approval and `done` once created or approved. It
+  applies on its `effective_date`, straight away when that date is today or in the past. Send only the
+  fields that change: the other fields of the amendment form keep their current values, and stored
+  contract details the form doesn't have aren't carried over, as in the Remote app. The employment must be active, and
+  `amendment_contract_id` must be its active contract. Only one pending amendment is allowed per
+  employment. The latest Global Payroll form is always used, whatever `json_schema_version` says. The
+  user needs the `employment-requests` create permission and the `people-contracts` create and update permissions, with
+  access to the employee. Fields the form marks hidden, such as `gross_recurring_salary`, can't be sent:
+  Remote works them out, as in the Remote app. The returned `id` can't be read back through this API yet,
+  and Global Payroll amendments aren't listed: follow the change with the
+  `employment_contract.active_contract_updated` webhook, sent when the new contract becomes active.
+
+Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error.
 
 This endpoint requires and returns country-specific data. The exact required and returned fields will
 vary depending on which country the employment is in. To see the list of parameters for each country,
@@ -145,6 +163,22 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "title": "UnprocessableEntityResponse",
         "type": "object"
       },
+      "EmploymentDetailsForbiddenResponse": {
+        "description": "Returned when the token lacks the scope or the user's role lacks the permission, when the user may not manage this employee, or while Remote has frozen the employee's data.",
+        "example": {
+          "message": "Editing data for this employee is currently frozen. Please contact Remote support if you think this is an error."
+        },
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "EmploymentDetailsForbiddenResponse",
+        "type": "object"
+      },
       "RequestDetails": {
         "description": "The details of the requested changes for the contract amendment.",
         "example": {
@@ -253,7 +287,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "type": "string"
           },
           "zendesk_ticket_url": {
-            "description": "A link to the support ticket associated with this amendment, if one was created. Null otherwise.",
+            "description": "A link to the support ticket associated with this amendment, if one was created. Null otherwise, and always null for Global Payroll employments.",
             "nullable": true,
             "type": "string"
           }
@@ -290,7 +324,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "type": "object"
       },
       "ContractAmendmentStatus": {
-        "description": "The current status of a contract amendment request.\n\n- `submitted`: The amendment has been submitted and is awaiting Remote's review.\n- `in_review`: Remote is reviewing the amendment for compliance and feasibility.\n- `done`: The amendment has been approved and applied to the contract.\n- `canceled`: The amendment request was canceled before completion.\n- `deleted`: The amendment request was deleted.\n",
+        "description": "The current status of a contract amendment request.\n\nFor Employer of Record employments:\n\n- `submitted`: The amendment has been submitted and is awaiting Remote's review.\n- `in_review`: Remote is reviewing the amendment for compliance and feasibility.\n- `done`: The amendment has been approved and applied to the contract.\n- `canceled`: The amendment request was canceled before completion.\n- `deleted`: The amendment request was deleted.\n\nFor Global Payroll employments, Remote doesn't review the amendment:\n\n- `submitted`: The amendment is waiting for the approvals the company requires.\n- `done`: The amendment was created, or approved. It applies to the contract on its effective date,\n  straight away when that date is today or in the past.\n",
         "enum": [
           "submitted",
           "in_review",
@@ -343,7 +377,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "type": "string"
           },
           "contract_amendment": {
-            "description": "Contract amendment informations. As its properties may vary depending on the country,\n                you must query the [Show form schema](#tag/Contract-Amendments/operation/post_show_form_contract_amendment_schema) endpoint\n            passing the country code, `contract_amendment` and the employment ID as request body.",
+            "description": "Contract amendment informations. As its properties may vary depending on the country and the employment's\nproduct, you must query the [Show form schema](#tag/Contract-Amendments/operation/post_show_form_contract_amendment_schema)\nendpoint passing the country code, `contract_amendment` and the employment ID as request body.\n\nFor a Global Payroll employment, send only the fields that change, plus `effective_date`. Fields of this\nform you leave out keep the employee's current values, and a field sent as `null` is cleared. An object\nfield, such as `equity_compensation`, keeps the values inside it you leave out, at any depth. The new\ncontract is built from this form's fields only, as in the Remote app: stored contract details the form\ndoesn't have aren't carried over. Values the form hides after your change, such as\nthe commission details when `has_commissions` becomes `no`, or a `reason_for_change_description` sent with a\n`reason_for_change` other than `other`, are dropped. A field the form doesn't have\nfails with 422.\n",
             "type": "object"
           },
           "employment_id": {
@@ -766,7 +800,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
       "post": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Creates a Contract Amendment request.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Contract Amendments](#tag/Contract-Amendments) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage contract amendments (`contract_amendment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage contract amendments (`contract_amendment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage contract amendments (`contract_amendment:write`) |",
+        "description": "Creates a Contract Amendment request.\n\nWhat happens next depends on the employment's product:\n\n- **Employer of Record:** Remote reviews the request before the contract changes.\n- **Global Payroll:** Remote doesn't review it. The amendment follows the company's approval rules, as in\n  the Remote app: it is `submitted` while it waits for approval and `done` once created or approved. It\n  applies on its `effective_date`, straight away when that date is today or in the past. Send only the\n  fields that change: the other fields of the amendment form keep their current values, and stored\n  contract details the form doesn't have aren't carried over, as in the Remote app. The employment must be active, and\n  `amendment_contract_id` must be its active contract. Only one pending amendment is allowed per\n  employment. The latest Global Payroll form is always used, whatever `json_schema_version` says. The\n  user needs the `employment-requests` create permission and the `people-contracts` create and update permissions, with\n  access to the employee. Fields the form marks hidden, such as `gross_recurring_salary`, can't be sent:\n  Remote works them out, as in the Remote app. The returned `id` can't be read back through this API yet,\n  and Global Payroll amendments aren't listed: follow the change with the\n  `employment_contract.active_contract_updated` webhook, sent when the new contract becomes active.\n\nReturns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Contract Amendments](#tag/Contract-Amendments) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage contract amendments (`contract_amendment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage contract amendments (`contract_amendment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage contract amendments (`contract_amendment:write`) |",
         "operationId": "post_v1_contract-amendments",
         "parameters": [
           {
@@ -835,6 +869,16 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
               }
             },
             "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmploymentDetailsForbiddenResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
           },
           "404": {
             "content": {
