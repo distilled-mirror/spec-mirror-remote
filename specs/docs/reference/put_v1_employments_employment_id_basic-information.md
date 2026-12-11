@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-10T09:51:57.000Z
+updatedAt: 2026-12-11T10:03:39.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -8,7 +8,11 @@ agentTools:
 
 Updates employment's basic information.
 
-Supported employment statuses: `created`, `job_title_review`, `created_reserve_paid`, `created_awaiting_reserve`.
+Returns 403 unless one active role both permits managing this employee and covers their data scope.
+Existing onboarding access is preserved for incomplete employments.
+
+Supported employment statuses: `created`, `job_title_review`, `eligibility_check`, `created_reserve_paid`, `created_awaiting_reserve`.
+Frozen employee data remains editable in these statuses. Other frozen statuses return 403 before status validation.
 
 This endpoint requires and returns country-specific data. The exact required and returned fields will
 vary depending on which country the employment is in. To see the list of parameters for each country,
@@ -669,6 +673,22 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "title": "EmploymentSeniorityDate",
         "type": "string"
       },
+      "EmploymentDetailsForbiddenResponse": {
+        "description": "Returned when the token lacks the scope or the user's role lacks the permission, when the user may not manage this employee, or while Remote has frozen the employee's data.",
+        "example": {
+          "message": "Editing data for this employee is currently frozen. Please contact Remote support if you think this is an error."
+        },
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "EmploymentDetailsForbiddenResponse",
+        "type": "object"
+      },
       "ProvisionalStartDate": {
         "description": "Indicates the expected start date of the employee or contractor.\n\nRequired for employees, but optional for contractors. Date format is in ISO8601 without the time component.\n\nSee the **Date and Time Format** documentation for more details on how the Remote API works with dates.\n",
         "example": "2022-03-21",
@@ -941,7 +961,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "type": "object"
       },
       "EmploymentStatus": {
-        "description": "The current status of the employment record.\n\n- `active`: The employee is fully onboarded and actively working.\n- `created`: The employment has been created but onboarding has not started.\n- `pre_hire`: A pre-hire employment record, created before formal onboarding begins.\n- `created_awaiting_reserve`: The employment is created but waiting for a risk reserve deposit to be paid.\n- `created_reserve_paid`: The risk reserve has been paid and the employment can proceed with onboarding.\n- `initiated`: Onboarding has been started by the employer.\n- `invited`: The employee has been invited to complete their self-enrollment on Remote.\n- `pending`: The employment is pending review or further action before it can become active.\n- `review`: The employment is under review by Remote (e.g., contract or compliance review).\n- `job_title_review`: The job title is pending verification by Remote; once approved, the employment returns to `created`.\n- `pending_post_self_enrollment_actions`: Self-enrollment is complete, but some actions are still missing before the employment can be activated.\n- `archived`: The employment has been terminated or offboarded.\n- `deleted`: The employment record has been deleted.\n",
+        "description": "The current status of the employment record.\n\n- `active`: The employee is fully onboarded and actively working.\n- `created`: The employment has been created but onboarding has not started.\n- `pre_hire`: A pre-hire employment record, created before formal onboarding begins.\n- `created_awaiting_reserve`: The employment is created but waiting for a risk reserve deposit to be paid.\n- `created_reserve_paid`: The risk reserve has been paid and the employment can proceed with onboarding.\n- `initiated`: Onboarding has been started by the employer.\n- `invited`: The employee has been invited to complete their self-enrollment on Remote.\n- `pending`: The employment is pending review or further action before it can become active.\n- `review`: The employment is under review by Remote (e.g., contract or compliance review).\n- `job_title_review`: The job title is pending verification by Remote; once approved, the employment returns to `created`.\n- `eligibility_check`: The hire is completing a right to work check before the employer can invite them.\n- `pending_post_self_enrollment_actions`: Self-enrollment is complete, but some actions are still missing before the employment can be activated.\n- `archived`: The employment has been terminated or offboarded.\n- `deleted`: The employment record has been deleted.\n",
         "enum": [
           "active",
           "created",
@@ -953,6 +973,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           "pre_hire",
           "review",
           "job_title_review",
+          "eligibility_check",
           "pending_post_self_enrollment_actions",
           "archived",
           "deleted"
@@ -1111,23 +1132,6 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           "param"
         ],
         "title": "ParameterError",
-        "type": "object"
-      },
-      "ForbiddenResponse": {
-        "description": "Returned when the authenticated user or token does not have permission to perform the requested action. Check that the token has the required OAuth2 scopes and that the user has the necessary role.",
-        "example": {
-          "message": "Forbidden"
-        },
-        "properties": {
-          "message": {
-            "pattern": "Forbidden",
-            "type": "string"
-          }
-        },
-        "required": [
-          "message"
-        ],
-        "title": "ForbiddenResponse",
         "type": "object"
       },
       "EmploymentResponse": {
@@ -1591,7 +1595,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
       "put": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Updates employment's basic information.\n\nSupported employment statuses: `created`, `job_title_review`, `created_reserve_paid`, `created_awaiting_reserve`.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
+        "description": "Updates employment's basic information.\n\nReturns 403 unless one active role both permits managing this employee and covers their data scope.\nExisting onboarding access is preserved for incomplete employments.\n\nSupported employment statuses: `created`, `job_title_review`, `eligibility_check`, `created_reserve_paid`, `created_awaiting_reserve`.\nFrozen employee data remains editable in these statuses. Other frozen statuses return 403 before status validation.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
         "operationId": "put_v1_employments_employment_id_basic-information",
         "parameters": [
           {
@@ -1651,7 +1655,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ForbiddenResponse"
+                  "$ref": "#/components/schemas/EmploymentDetailsForbiddenResponse"
                 }
               }
             },

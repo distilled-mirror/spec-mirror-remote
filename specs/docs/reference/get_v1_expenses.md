@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:37:23.000Z
+updatedAt: 2026-12-10T12:04:20.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -202,8 +202,10 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "employment_id": "ba9ead59-e471-4043-a7ea-07dbb105e72c",
           "expense_date": "2020-12-11",
           "id": "123e4567-e89b-12d3-a456-426614174000",
+          "per_diem": null,
           "status": "pending",
           "tax_amount": 0,
+          "template": "standard",
           "title": "New keyboard"
         },
         "oneOf": [
@@ -242,8 +244,10 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
               "employment_id": "ba9ead59-e471-4043-a7ea-07dbb105e72c",
               "expense_date": "2020-12-11",
               "id": "123e4567-e89b-12d3-a456-426614174000",
+              "per_diem": null,
               "status": "pending",
               "tax_amount": 0,
+              "template": "standard",
               "title": "New keyboard"
             }
           ],
@@ -395,9 +399,11 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "expense_category": null,
           "expense_date": null,
           "id": "123e4567-e89b-12d3-a456-426614174000",
+          "per_diem": null,
           "project": null,
           "receipts": [],
           "tax_amount": null,
+          "template": "standard",
           "title": "Incomplete draft expense"
         },
         "properties": {
@@ -523,6 +529,153 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "nullable": true,
             "type": "string"
           },
+          "per_diem": {
+            "description": "Per diem details of an expense. The `limit` on each daily amount is the tax-free amount calculated for that day\nin the expense currency, or `null` when no limit could be calculated.\n",
+            "example": {
+              "accommodation_name_and_address": "Hilton Hotel, 22 Park Lane, London",
+              "city": {
+                "code": "fra-paris",
+                "name": "Paris"
+              },
+              "daily_amounts": [
+                {
+                  "amount": 15000,
+                  "claims": [
+                    "breakfast",
+                    "lunch"
+                  ],
+                  "date": "2026-09-10",
+                  "limit": {
+                    "amount": 12000,
+                    "currency": "EUR"
+                  }
+                },
+                {
+                  "amount": 15000,
+                  "claims": [],
+                  "date": "2026-09-11",
+                  "limit": null
+                }
+              ],
+              "date_range": [
+                "2026-09-10",
+                "2026-09-12"
+              ],
+              "destination_country": "FRA",
+              "end_time": "18:00",
+              "start_time": "08:00"
+            },
+            "nullable": true,
+            "properties": {
+              "accommodation_name_and_address": {
+                "description": "Name and address of the accommodation used during the trip.",
+                "nullable": true,
+                "type": "string"
+              },
+              "city": {
+                "description": "City of the trip, when a city-specific rate applies.",
+                "nullable": true,
+                "properties": {
+                  "code": {
+                    "description": "City code.",
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "City name.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "daily_amounts": {
+                "description": "Per diem amount and tax-free limit for each trip day.",
+                "items": {
+                  "properties": {
+                    "amount": {
+                      "description": "Amount for this day in the expense currency, in cents.",
+                      "type": "integer"
+                    },
+                    "claims": {
+                      "description": "Claim codes selected for this day.",
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "date": {
+                      "description": "Trip day in ISO 8601 format.",
+                      "format": "date",
+                      "type": "string"
+                    },
+                    "limit": {
+                      "description": "Tax-free limit for this day, or `null` when no limit could be calculated.",
+                      "nullable": true,
+                      "properties": {
+                        "amount": {
+                          "description": "Tax-free limit for this day, in cents.",
+                          "type": "integer"
+                        },
+                        "currency": {
+                          "description": "Currency code of the limit.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "currency"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "amount",
+                    "claims",
+                    "limit"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "date_range": {
+                "description": "Trip start and end dates in ISO 8601 format. An item is `null` for a draft with only one end set.",
+                "items": {
+                  "format": "date",
+                  "nullable": true,
+                  "type": "string"
+                },
+                "nullable": true,
+                "type": "array"
+              },
+              "destination_country": {
+                "description": "Destination country code in ISO 3166-1 alpha-3 format.",
+                "nullable": true,
+                "type": "string"
+              },
+              "end_time": {
+                "description": "Trip end time in `HH:MM` format.",
+                "nullable": true,
+                "type": "string"
+              },
+              "start_time": {
+                "description": "Trip start time in `HH:MM` format.",
+                "nullable": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "destination_country",
+              "city",
+              "date_range",
+              "start_time",
+              "end_time",
+              "accommodation_name_and_address",
+              "daily_amounts"
+            ],
+            "title": "PerDiemExpense",
+            "type": "object"
+          },
           "project": {
             "description": "The company project the expense is tagged with. Null when it has none.",
             "nullable": true,
@@ -594,6 +747,18 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "nullable": true,
             "type": "integer"
           },
+          "template": {
+            "description": "The kind of expense, for example `standard` or `per_diem`.",
+            "enum": [
+              "standard",
+              "per_diem",
+              "mileage",
+              "invoice",
+              "card_spend"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
           "title": {
             "description": "A short description of the expense. May be null in drafts.",
             "nullable": true,
@@ -610,7 +775,9 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "converted_currency",
           "expense_date",
           "tax_amount",
-          "converted_tax_amount"
+          "converted_tax_amount",
+          "template",
+          "per_diem"
         ],
         "title": "DraftExpense",
         "type": "object"
@@ -675,6 +842,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           },
           "expense_date": "2021-09-03",
           "id": "123e4567-e89b-12d3-a456-426614174000",
+          "per_diem": null,
           "project": {
             "code": "PRJ-001",
             "id": "uuid-client-site-project-slug",
@@ -691,6 +859,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           ],
           "status": "pending",
           "tax_amount": 500,
+          "template": "standard",
           "title": "New desk"
         },
         "properties": {
@@ -788,6 +957,153 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "nullable": true,
             "type": "string"
           },
+          "per_diem": {
+            "description": "Per diem details of an expense. The `limit` on each daily amount is the tax-free amount calculated for that day\nin the expense currency, or `null` when no limit could be calculated.\n",
+            "example": {
+              "accommodation_name_and_address": "Hilton Hotel, 22 Park Lane, London",
+              "city": {
+                "code": "fra-paris",
+                "name": "Paris"
+              },
+              "daily_amounts": [
+                {
+                  "amount": 15000,
+                  "claims": [
+                    "breakfast",
+                    "lunch"
+                  ],
+                  "date": "2026-09-10",
+                  "limit": {
+                    "amount": 12000,
+                    "currency": "EUR"
+                  }
+                },
+                {
+                  "amount": 15000,
+                  "claims": [],
+                  "date": "2026-09-11",
+                  "limit": null
+                }
+              ],
+              "date_range": [
+                "2026-09-10",
+                "2026-09-12"
+              ],
+              "destination_country": "FRA",
+              "end_time": "18:00",
+              "start_time": "08:00"
+            },
+            "nullable": true,
+            "properties": {
+              "accommodation_name_and_address": {
+                "description": "Name and address of the accommodation used during the trip.",
+                "nullable": true,
+                "type": "string"
+              },
+              "city": {
+                "description": "City of the trip, when a city-specific rate applies.",
+                "nullable": true,
+                "properties": {
+                  "code": {
+                    "description": "City code.",
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "City name.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "daily_amounts": {
+                "description": "Per diem amount and tax-free limit for each trip day.",
+                "items": {
+                  "properties": {
+                    "amount": {
+                      "description": "Amount for this day in the expense currency, in cents.",
+                      "type": "integer"
+                    },
+                    "claims": {
+                      "description": "Claim codes selected for this day.",
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "date": {
+                      "description": "Trip day in ISO 8601 format.",
+                      "format": "date",
+                      "type": "string"
+                    },
+                    "limit": {
+                      "description": "Tax-free limit for this day, or `null` when no limit could be calculated.",
+                      "nullable": true,
+                      "properties": {
+                        "amount": {
+                          "description": "Tax-free limit for this day, in cents.",
+                          "type": "integer"
+                        },
+                        "currency": {
+                          "description": "Currency code of the limit.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "currency"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "amount",
+                    "claims",
+                    "limit"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "date_range": {
+                "description": "Trip start and end dates in ISO 8601 format. An item is `null` for a draft with only one end set.",
+                "items": {
+                  "format": "date",
+                  "nullable": true,
+                  "type": "string"
+                },
+                "nullable": true,
+                "type": "array"
+              },
+              "destination_country": {
+                "description": "Destination country code in ISO 3166-1 alpha-3 format.",
+                "nullable": true,
+                "type": "string"
+              },
+              "end_time": {
+                "description": "Trip end time in `HH:MM` format.",
+                "nullable": true,
+                "type": "string"
+              },
+              "start_time": {
+                "description": "Trip start time in `HH:MM` format.",
+                "nullable": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "destination_country",
+              "city",
+              "date_range",
+              "start_time",
+              "end_time",
+              "accommodation_name_and_address",
+              "daily_amounts"
+            ],
+            "title": "PerDiemExpense",
+            "type": "object"
+          },
           "project": {
             "description": "The company project the expense is tagged with. Null when it has none.",
             "nullable": true,
@@ -862,6 +1178,17 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "description": "The tax portion of the expense amount in the original currency, in cents.",
             "type": "integer"
           },
+          "template": {
+            "description": "The kind of expense, for example `standard` or `per_diem`.",
+            "enum": [
+              "standard",
+              "per_diem",
+              "mileage",
+              "invoice",
+              "card_spend"
+            ],
+            "type": "string"
+          },
           "title": {
             "description": "A short description of the expense (e.g., \"New keyboard\", \"Team dinner\").",
             "type": "string"
@@ -877,7 +1204,9 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "converted_currency",
           "expense_date",
           "tax_amount",
-          "converted_tax_amount"
+          "converted_tax_amount",
+          "template",
+          "per_diem"
         ],
         "title": "Expense",
         "type": "object"

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:35:45.000Z
+updatedAt: 2026-12-10T20:26:46.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -242,7 +242,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "$ref": "#/components/schemas/ProjectStatus"
           },
           "team_member_ids": {
-            "description": "Employment IDs of the contractors to assign as the project's team members, replacing the current set. These are employment IDs, unlike `lead_ids`, which are user IDs. Each must be an active contractor of the project's company.",
+            "description": "Employment IDs of the contractors to assign as the project's team members, replacing the current set. These are employment IDs, unlike `lead_ids`, which are user IDs. Each ID that is not already on the project must be an active contractor of the project's company that the authenticated user has access to through a role that can update projects.",
             "items": {
               "$ref": "#/components/schemas/UuidSlug"
             },

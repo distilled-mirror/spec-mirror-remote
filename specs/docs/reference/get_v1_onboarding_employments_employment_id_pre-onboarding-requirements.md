@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:36:23.000Z
+updatedAt: 2026-12-11T11:13:51.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -62,6 +62,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
               "redlining_help_email": "redlining-help@remote.com",
               "slug": "663e0b79-c893-45ff-a1b2-f6dcabc098b5",
               "status": "awaiting",
+              "sub_status": null,
               "supports_redlining": true,
               "type": "document"
             }
@@ -90,7 +91,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
       },
       "PreOnboardingRequirement": {
         "additionalProperties": false,
-        "description": "A pre-onboarding requirement (document or acknowledgement) that must be fulfilled before an employee can be onboarded.",
+        "description": "A pre-onboarding requirement (document, acknowledgement or right to work) that must be fulfilled before an employee can be onboarded.",
         "example": {
           "depends_on_requirement": null,
           "description": "Agreement governing the overall terms of service for the engagement.",
@@ -99,6 +100,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "redlining_help_email": "redlining-help@remote.com",
           "slug": "663e0b79-c893-45ff-a1b2-f6dcabc098b5",
           "status": "awaiting",
+          "sub_status": null,
           "supports_redlining": true,
           "type": "document"
         },
@@ -113,7 +115,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "nullable": true
           },
           "description": {
-            "description": "Human-readable description; rich HTML for acknowledgement requirements.",
+            "description": "Human-readable description; rich HTML for non-document requirements.",
             "type": "string"
           },
           "freeze_employment_data": {
@@ -144,6 +146,18 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "nullable": true,
             "type": "string"
           },
+          "sub_status": {
+            "description": "Progress inside the requirement's own source, such as the right-to-work check; null for document and acknowledgement requirements.",
+            "enum": [
+              "not_started",
+              "waiting_on_hire",
+              "in_review",
+              "eligible",
+              "not_eligible"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
           "supports_redlining": {
             "description": "Whether the requirement supports redlining (document requirements only).",
             "nullable": true,
@@ -153,7 +167,8 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "description": "The requirement type.",
             "enum": [
               "document",
-              "acknowledgement"
+              "acknowledgement",
+              "right_to_work"
             ],
             "type": "string"
           }
@@ -164,6 +179,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "description",
           "type",
           "status",
+          "sub_status",
           "freeze_employment_data",
           "supports_redlining",
           "redlining_help_email",

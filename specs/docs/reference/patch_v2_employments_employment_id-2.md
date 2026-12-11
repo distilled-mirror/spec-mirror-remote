@@ -1,10 +1,15 @@
 ---
-updatedAt: 2026-12-10T09:51:57.000Z
+updatedAt: 2026-12-11T10:03:39.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
 
 # Update employment
+
+Updates the allowed employment fields. Contract details are not accepted by this endpoint.
+
+Returns 403 unless one active role both permits managing this employee and covers their data scope.
+Existing onboarding access is preserved for incomplete employments.
 
 ## Authentication
 
@@ -685,6 +690,22 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "title": "EmploymentSeniorityDate",
         "type": "string"
       },
+      "EmploymentDetailsForbiddenResponse": {
+        "description": "Returned when the token lacks the scope or the user's role lacks the permission, when the user may not manage this employee, or while Remote has frozen the employee's data.",
+        "example": {
+          "message": "Editing data for this employee is currently frozen. Please contact Remote support if you think this is an error."
+        },
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "EmploymentDetailsForbiddenResponse",
+        "type": "object"
+      },
       "ProvisionalStartDate": {
         "description": "Indicates the expected start date of the employee or contractor.\n\nRequired for employees, but optional for contractors. Date format is in ISO8601 without the time component.\n\nSee the **Date and Time Format** documentation for more details on how the Remote API works with dates.\n",
         "example": "2022-03-21",
@@ -957,7 +978,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "type": "object"
       },
       "EmploymentStatus": {
-        "description": "The current status of the employment record.\n\n- `active`: The employee is fully onboarded and actively working.\n- `created`: The employment has been created but onboarding has not started.\n- `pre_hire`: A pre-hire employment record, created before formal onboarding begins.\n- `created_awaiting_reserve`: The employment is created but waiting for a risk reserve deposit to be paid.\n- `created_reserve_paid`: The risk reserve has been paid and the employment can proceed with onboarding.\n- `initiated`: Onboarding has been started by the employer.\n- `invited`: The employee has been invited to complete their self-enrollment on Remote.\n- `pending`: The employment is pending review or further action before it can become active.\n- `review`: The employment is under review by Remote (e.g., contract or compliance review).\n- `job_title_review`: The job title is pending verification by Remote; once approved, the employment returns to `created`.\n- `pending_post_self_enrollment_actions`: Self-enrollment is complete, but some actions are still missing before the employment can be activated.\n- `archived`: The employment has been terminated or offboarded.\n- `deleted`: The employment record has been deleted.\n",
+        "description": "The current status of the employment record.\n\n- `active`: The employee is fully onboarded and actively working.\n- `created`: The employment has been created but onboarding has not started.\n- `pre_hire`: A pre-hire employment record, created before formal onboarding begins.\n- `created_awaiting_reserve`: The employment is created but waiting for a risk reserve deposit to be paid.\n- `created_reserve_paid`: The risk reserve has been paid and the employment can proceed with onboarding.\n- `initiated`: Onboarding has been started by the employer.\n- `invited`: The employee has been invited to complete their self-enrollment on Remote.\n- `pending`: The employment is pending review or further action before it can become active.\n- `review`: The employment is under review by Remote (e.g., contract or compliance review).\n- `job_title_review`: The job title is pending verification by Remote; once approved, the employment returns to `created`.\n- `eligibility_check`: The hire is completing a right to work check before the employer can invite them.\n- `pending_post_self_enrollment_actions`: Self-enrollment is complete, but some actions are still missing before the employment can be activated.\n- `archived`: The employment has been terminated or offboarded.\n- `deleted`: The employment record has been deleted.\n",
         "enum": [
           "active",
           "created",
@@ -969,6 +990,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           "pre_hire",
           "review",
           "job_title_review",
+          "eligibility_check",
           "pending_post_self_enrollment_actions",
           "archived",
           "deleted"
@@ -1106,23 +1128,6 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           "param"
         ],
         "title": "ParameterError",
-        "type": "object"
-      },
-      "ForbiddenResponse": {
-        "description": "Returned when the authenticated user or token does not have permission to perform the requested action. Check that the token has the required OAuth2 scopes and that the user has the necessary role.",
-        "example": {
-          "message": "Forbidden"
-        },
-        "properties": {
-          "message": {
-            "pattern": "Forbidden",
-            "type": "string"
-          }
-        },
-        "required": [
-          "message"
-        ],
-        "title": "ForbiddenResponse",
         "type": "object"
       },
       "EmploymentResponse": {
@@ -1586,7 +1591,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
       "patch": {
         "callbacks": {},
         "deprecated": false,
-        "description": "## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
+        "description": "Updates the allowed employment fields. Contract details are not accepted by this endpoint.\n\nReturns 403 unless one active role both permits managing this employee and covers their data scope.\nExisting onboarding access is preserved for incomplete employments.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
         "operationId": "patch_v2_employments_employment_id (2)",
         "parameters": [
           {
@@ -1646,7 +1651,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ForbiddenResponse"
+                  "$ref": "#/components/schemas/EmploymentDetailsForbiddenResponse"
                 }
               }
             },
