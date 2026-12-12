@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-09T21:25:33.000Z
+updatedAt: 2026-12-11T14:58:28.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -107,8 +107,28 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "type": "object"
           },
           "metadata": {
-            "description": "Row metadata. For login-email-selection-enabled imports (e.g. EOR bulk invite), each reviewed row carries a `login_email_signals` object with the per-row login-email review signals. For bulk Global Payroll invitations, a sent row carries `invite_outcome`. For job-title-eligibility-checked imports, a row that still passed validation may carry a `job_title_eligibility_notes` object with non-blocking advisory notes, nested by field path exactly like `errors`.",
+            "description": "Row metadata. For login-email-selection-enabled imports (e.g. EOR bulk invite), each reviewed row carries a `login_email_signals` object with the per-row login-email review signals. For bulk Global Payroll invitations, a sent row carries `invite_outcome`. For job-title-eligibility-checked imports, a row that still passed validation may carry a `job_title_eligibility_notes` object with non-blocking advisory notes, nested by field path exactly like `errors`. For EOR bulk invites, a row whose role description is checked for the customer's name only when the employees are added may carry `client_name_check_notes`, nested the same way.",
             "properties": {
+              "client_name_check_notes": {
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "description": "An array of note messages for the given field",
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "description": "Nested object with note messages for the field",
+                      "type": "object"
+                    }
+                  ],
+                  "type": "object"
+                },
+                "description": "EOR bulk invites only: non-blocking notes on a role description that wasn't checked yet, nested by field path exactly like `errors`",
+                "type": "object"
+              },
               "invite_outcome": {
                 "description": "Bulk Global Payroll invitations only: what the row's employee was sent. `already_onboarded` means they were already on the platform, so nothing was due.",
                 "enum": [
@@ -233,13 +253,13 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                             "properties": {
                               "user_type": {
                                 "enum": [
+                                  "contractor",
+                                  "admin",
                                   "employer",
                                   "employee",
-                                  "admin",
-                                  "contractor",
                                   "freelancer"
                                 ],
-                                "example": "employer",
+                                "example": "contractor",
                                 "nullable": false,
                                 "type": "string"
                               }
