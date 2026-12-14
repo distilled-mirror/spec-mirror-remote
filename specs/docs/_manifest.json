@@ -423,9 +423,9 @@
       "file": "reference/expenseapproved.md"
     },
     {
-      "page": "https://developer.remote.com/reference/expensecreated-1",
-      "markdown": "https://developer.remote.com/reference/expensecreated-1.md",
-      "file": "reference/expensecreated-1.md"
+      "page": "https://developer.remote.com/reference/expensecreated",
+      "markdown": "https://developer.remote.com/reference/expensecreated.md",
+      "file": "reference/expensecreated.md"
     },
     {
       "page": "https://developer.remote.com/reference/expensedeclined",

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-08T04:55:14.000Z
+updatedAt: 2026-12-14T10:14:14.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -39,7 +39,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
   "components": {
     "schemas": {
       "CreateDirectOffboardingParams": {
-        "description": "Starts the offboarding of an active Global Payroll employee, as the Offboarding form in Remote does.\n\nNot supported yet, and answered with 422 when sent: `is_confidential_termination`,\n`country_specific_details`, `final_payment_details` and `offboarding_files`. A `termination_date` or\n`last_working_day` before today, in UTC, is not supported yet either.\n",
+        "description": "Starts the offboarding of an active Global Payroll employee, as the Offboarding form in Remote does.\n\nNot supported yet, and answered with 422 when sent: `country_specific_details`, `final_payment_details` and\n`offboarding_files`. A `termination_date` or `last_working_day` before today, in UTC, is not supported yet\neither.\n",
         "example": {
           "employment_id": "5e55386e-4f4f-4def-92f4-bdc19a5ce77d",
           "last_working_day": "2026-12-30",
@@ -58,6 +58,10 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           "employment_id": {
             "description": "The unique identifier (UUID) of the Global Payroll employment to offboard.",
             "type": "string"
+          },
+          "is_confidential_termination": {
+            "description": "Whether the termination is confidential: hidden from the employee, and from other company users, until\nthe day after `termination_date`. Only a `termination` can be confidential: `true` with another type\nanswers 422. One you mark confidential through the API is also visible to the company's owners and\nSuper Admins, not only to the user the API acts as. No other role sees it, whatever its permissions. So\nwhen the API acts as a user who is none of these and didn't start the termination, marking it confidential\nanswers 200, and after that the API answers 404 for it until the day after `termination_date`. One\nmarked confidential in Remote stays visible only to the user who started it, so the API answers 404 for it\nunless the API acts as that user.\n",
+            "type": "boolean"
           },
           "last_working_day": {
             "description": "The employee's last working day. Today or later.",
@@ -317,7 +321,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         },
         "properties": {
           "changeable_until": {
-            "description": "The payroll cut-off date: the last day the offboarding can still be changed, while its payroll\nrun is being prepared. A date before today means the cut-off has passed and the offboarding can't be changed\nany more. A change that moves the dates into another payroll run must also be before that run's cut-off.\n`null` when no cut-off date applies: the offboarding isn't pending payment, its payroll run is past\npreparation, or no payroll cut-off limits its changes. A confidential offboarding can only be changed in\nRemote until this date, not through the API yet.\n",
+            "description": "The payroll cut-off date: the last day the offboarding can still be changed, while its payroll\nrun is being prepared. A date before today means the cut-off has passed and the offboarding can't be changed\nany more. A change that moves the dates into another payroll run must also be before that run's cut-off.\n`null` when no cut-off date applies: the offboarding isn't pending payment, its payroll run is past\npreparation, or no payroll cut-off limits its changes.\n",
             "format": "date",
             "nullable": true,
             "type": "string"

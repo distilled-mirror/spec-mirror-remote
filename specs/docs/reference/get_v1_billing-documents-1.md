@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-12T09:10:53.000Z
+updatedAt: 2026-12-14T11:02:50.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -163,21 +163,21 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                     },
                     "billing_document_type": {
                       "enum": [
-                        "reconciliation_invoice",
-                        "reconciliation_credit_note",
-                        "remote_plan_invoice",
-                        "prefunding_invoice",
+                        "eor_reserve_invoice",
                         "credit_note",
                         "payroll_service_invoice",
+                        "peo_payroll_invoice",
                         "contractor_management_invoice",
                         "prefunding_credit_note",
-                        "cor_service_invoice",
                         "supplemental_service_invoice",
-                        "eor_reserve_invoice",
-                        "eor_reserve_credit_note",
                         "supplemental_service_credit_note",
-                        "peo_service_invoice",
-                        "peo_payroll_invoice"
+                        "reconciliation_invoice",
+                        "prefunding_invoice",
+                        "reconciliation_credit_note",
+                        "cor_service_invoice",
+                        "eor_reserve_credit_note",
+                        "remote_plan_invoice",
+                        "peo_service_invoice"
                       ],
                       "type": "string"
                     },
@@ -625,21 +625,21 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "required": false,
             "schema": {
               "enum": [
-                "reconciliation_invoice",
-                "reconciliation_credit_note",
-                "remote_plan_invoice",
-                "prefunding_invoice",
+                "eor_reserve_invoice",
                 "credit_note",
                 "payroll_service_invoice",
+                "peo_payroll_invoice",
                 "contractor_management_invoice",
                 "prefunding_credit_note",
-                "cor_service_invoice",
                 "supplemental_service_invoice",
-                "eor_reserve_invoice",
-                "eor_reserve_credit_note",
                 "supplemental_service_credit_note",
-                "peo_service_invoice",
-                "peo_payroll_invoice"
+                "reconciliation_invoice",
+                "prefunding_invoice",
+                "reconciliation_credit_note",
+                "cor_service_invoice",
+                "eor_reserve_credit_note",
+                "remote_plan_invoice",
+                "peo_service_invoice"
               ],
               "type": "string"
             }
@@ -804,15 +804,15 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                       "supplemental_service_credit_note",
                       "prefunding_credit_note",
                       "reconciliation_credit_note",
-                      "remote_plan_invoice",
+                      "eor_reserve_invoice",
                       "credit_note",
                       "payroll_service_invoice",
+                      "peo_payroll_invoice",
                       "contractor_management_invoice",
                       "cor_service_invoice",
-                      "eor_reserve_invoice",
                       "eor_reserve_credit_note",
-                      "peo_service_invoice",
-                      "peo_payroll_invoice"
+                      "remote_plan_invoice",
+                      "peo_service_invoice"
                     ],
                     "type": "string"
                   },

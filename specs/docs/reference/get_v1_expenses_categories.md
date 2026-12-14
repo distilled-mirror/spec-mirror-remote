@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-01T19:46:47.000Z
+updatedAt: 2026-05-27T21:20:03.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---

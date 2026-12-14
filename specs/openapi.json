@@ -852,21 +852,21 @@
             "required": false,
             "schema": {
               "enum": [
-                "reconciliation_invoice",
-                "reconciliation_credit_note",
-                "remote_plan_invoice",
-                "prefunding_invoice",
+                "eor_reserve_invoice",
                 "credit_note",
                 "payroll_service_invoice",
+                "peo_payroll_invoice",
                 "contractor_management_invoice",
                 "prefunding_credit_note",
-                "cor_service_invoice",
                 "supplemental_service_invoice",
-                "eor_reserve_invoice",
-                "eor_reserve_credit_note",
                 "supplemental_service_credit_note",
-                "peo_service_invoice",
-                "peo_payroll_invoice"
+                "reconciliation_invoice",
+                "prefunding_invoice",
+                "reconciliation_credit_note",
+                "cor_service_invoice",
+                "eor_reserve_credit_note",
+                "remote_plan_invoice",
+                "peo_service_invoice"
               ],
               "type": "string"
             }
@@ -4657,7 +4657,7 @@
           },
           {
             "description": "Filters contractor invoice schedules by employment id matching the value.",
-            "example": "024b23cc-3111-4654-b6fd-727c1a139cfc",
+            "example": "88758e0a-c11d-4515-81d5-c2aba9951566",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -4963,7 +4963,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "99a84719-3a77-448d-81c7-4c232df29f38",
+            "example": "1d08fb70-0253-45e2-bf93-c84a423732f9",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5057,7 +5057,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "b48205db-39ec-455f-ae6f-6144bff62a4a",
+            "example": "f9e990b0-4411-4c9a-aacc-6a2997b9cda4",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5142,7 +5142,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "4eed3b08-fcdf-46d1-8cf1-2da9208bb0a5",
+            "example": "1e2d161a-3b7f-45fc-ba44-144a1f6b7c55",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5292,7 +5292,7 @@
           },
           {
             "description": "Filters contractor invoices by invoice schedule ID matching the value.",
-            "example": "713b9c5b-9930-413e-a987-7e150a84af09",
+            "example": "9ba4d974-f322-4cd2-a4b8-a4594b5adc4c",
             "in": "query",
             "name": "contractor_invoice_schedule_id",
             "required": false,
@@ -5302,7 +5302,7 @@
           },
           {
             "description": "Filters contractor invoices by the employment ID matching the value. Returns 404 when the employment does not exist or belongs to another company.",
-            "example": "2725a20b-5824-45ad-9750-517f2abf3474",
+            "example": "12197ffa-376c-4f82-9292-acc6807e3146",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -5511,7 +5511,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "0e8e276a-b26d-4fc3-a385-c04df855e803",
+            "example": "6b0c9687-991d-4363-9098-c83a8f91423f",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5587,7 +5587,7 @@
         "parameters": [
           {
             "description": "Contractor invoice identifier",
-            "example": "f17b4582-3d90-47da-88c6-0fd380401410",
+            "example": "302d5cb9-3a21-468d-8aab-305cb562c5cb",
             "in": "path",
             "name": "id",
             "required": true,
@@ -14205,7 +14205,7 @@
         "parameters": [
           {
             "description": "Employment identifier",
-            "example": "06d27fb0-1710-4feb-abe6-40d81ee36f40",
+            "example": "88105040-09ce-4997-b747-f11b73605488",
             "in": "path",
             "name": "employment_id",
             "required": true,
@@ -32313,21 +32313,21 @@
                     },
                     "billing_document_type": {
                       "enum": [
-                        "reconciliation_invoice",
-                        "reconciliation_credit_note",
-                        "remote_plan_invoice",
-                        "prefunding_invoice",
+                        "eor_reserve_invoice",
                         "credit_note",
                         "payroll_service_invoice",
+                        "peo_payroll_invoice",
                         "contractor_management_invoice",
                         "prefunding_credit_note",
-                        "cor_service_invoice",
                         "supplemental_service_invoice",
-                        "eor_reserve_invoice",
-                        "eor_reserve_credit_note",
                         "supplemental_service_credit_note",
-                        "peo_service_invoice",
-                        "peo_payroll_invoice"
+                        "reconciliation_invoice",
+                        "prefunding_invoice",
+                        "reconciliation_credit_note",
+                        "cor_service_invoice",
+                        "eor_reserve_credit_note",
+                        "remote_plan_invoice",
+                        "peo_service_invoice"
                       ],
                       "type": "string"
                     },
@@ -39934,7 +39934,7 @@
         "title": "CreateCustomFieldDefinitionParams"
       },
       "CreateDirectOffboardingParams": {
-        "description": "Starts the offboarding of an active Global Payroll employee, as the Offboarding form in Remote does.\n\nNot supported yet, and answered with 422 when sent: `is_confidential_termination`,\n`country_specific_details`, `final_payment_details` and `offboarding_files`. A `termination_date` or\n`last_working_day` before today, in UTC, is not supported yet either.\n",
+        "description": "Starts the offboarding of an active Global Payroll employee, as the Offboarding form in Remote does.\n\nNot supported yet, and answered with 422 when sent: `country_specific_details`, `final_payment_details` and\n`offboarding_files`. A `termination_date` or `last_working_day` before today, in UTC, is not supported yet\neither.\n",
         "example": {
           "employment_id": "5e55386e-4f4f-4def-92f4-bdc19a5ce77d",
           "last_working_day": "2026-12-30",
@@ -39953,6 +39953,10 @@
           "employment_id": {
             "description": "The unique identifier (UUID) of the Global Payroll employment to offboard.",
             "type": "string"
+          },
+          "is_confidential_termination": {
+            "description": "Whether the termination is confidential: hidden from the employee, and from other company users, until\nthe day after `termination_date`. Only a `termination` can be confidential: `true` with another type\nanswers 422. One you mark confidential through the API is also visible to the company's owners and\nSuper Admins, not only to the user the API acts as. No other role sees it, whatever its permissions. So\nwhen the API acts as a user who is none of these and didn't start the termination, marking it confidential\nanswers 200, and after that the API answers 404 for it until the day after `termination_date`. One\nmarked confidential in Remote stays visible only to the user who started it, so the API answers 404 for it\nunless the API acts as that user.\n",
+            "type": "boolean"
           },
           "last_working_day": {
             "description": "The employee's last working day. Today or later.",
@@ -41626,7 +41630,7 @@
         },
         "properties": {
           "changeable_until": {
-            "description": "The payroll cut-off date: the last day the offboarding can still be changed, while its payroll\nrun is being prepared. A date before today means the cut-off has passed and the offboarding can't be changed\nany more. A change that moves the dates into another payroll run must also be before that run's cut-off.\n`null` when no cut-off date applies: the offboarding isn't pending payment, its payroll run is past\npreparation, or no payroll cut-off limits its changes. A confidential offboarding can only be changed in\nRemote until this date, not through the API yet.\n",
+            "description": "The payroll cut-off date: the last day the offboarding can still be changed, while its payroll\nrun is being prepared. A date before today means the cut-off has passed and the offboarding can't be changed\nany more. A change that moves the dates into another payroll run must also be before that run's cut-off.\n`null` when no cut-off date applies: the offboarding isn't pending payment, its payroll run is past\npreparation, or no payroll cut-off limits its changes.\n",
             "format": "date",
             "nullable": true,
             "type": "string"
@@ -63606,7 +63610,7 @@
         "type": "object"
       },
       "UpdateDirectOffboardingParams": {
-        "description": "Replaces the details of an open Global Payroll offboarding, as editing it in Remote does. Optional fields\nleft out are cleared. Country-specific and final payment answers stored in Remote are kept.\n\nNot supported yet, and answered with 422 when sent: `is_confidential_termination`,\n`country_specific_details`, `final_payment_details` and `offboarding_files`. A `termination_date` or\n`last_working_day` changed to a day before today, in UTC, is not supported yet either. A date sent\nunchanged is accepted even when it has passed. Changing a confidential offboarding is not supported yet\nand answers 422.\n",
+        "description": "Replaces the details of an open Global Payroll offboarding, as editing it in Remote does. Optional fields\nleft out are cleared, except `is_confidential_termination`, which keeps its stored value when left out.\nCountry-specific and final payment answers stored in Remote are kept.\n\nNot supported yet, and answered with 422 when sent: `country_specific_details`, `final_payment_details` and\n`offboarding_files`. A `termination_date` or `last_working_day` changed to a day before today, in UTC, is\nnot supported yet either. A date sent unchanged is accepted even when it has passed.\n",
         "example": {
           "last_working_day": "2026-12-30",
           "notification_date": "2026-12-01",
@@ -63620,6 +63624,10 @@
           "additional_notes": {
             "description": "Anything else Remote's payroll team should know.",
             "type": "string"
+          },
+          "is_confidential_termination": {
+            "description": "Whether the termination is confidential: hidden from the employee, and from other company users, until\nthe day after `termination_date`. Only a `termination` can be confidential: `true` with another type\nanswers 422. One you mark confidential through the API is also visible to the company's owners and\nSuper Admins, not only to the user the API acts as. No other role sees it, whatever its permissions. So\nwhen the API acts as a user who is none of these and didn't start the termination, marking it confidential\nanswers 200, and after that the API answers 404 for it until the day after `termination_date`. One\nmarked confidential in Remote stays visible only to the user who started it, so the API answers 404 for it\nunless the API acts as that user.\n",
+            "type": "boolean"
           },
           "last_working_day": {
             "description": "The employee's last working day.",
@@ -64930,15 +64938,15 @@
               "supplemental_service_credit_note",
               "prefunding_credit_note",
               "reconciliation_credit_note",
-              "remote_plan_invoice",
+              "eor_reserve_invoice",
               "credit_note",
               "payroll_service_invoice",
+              "peo_payroll_invoice",
               "contractor_management_invoice",
               "cor_service_invoice",
-              "eor_reserve_invoice",
               "eor_reserve_credit_note",
-              "peo_service_invoice",
-              "peo_payroll_invoice"
+              "remote_plan_invoice",
+              "peo_service_invoice"
             ],
             "type": "string"
           },
