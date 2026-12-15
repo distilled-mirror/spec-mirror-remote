@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:36:36.000Z
+updatedAt: 2026-12-15T08:46:45.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -7,6 +7,9 @@ agentTools:
 # Token
 
 Endpoint to exchange tokens in the Authorization Code, Assertion Flow, Client Credentials and Refresh Token flows.
+
+If any login on the authorizing user's account is blocked, `authorization_code` exchange returns
+`400` with `invalid_grant`, and `refresh_token` grants return `400` with `invalid_refresh_token`.
 
 For backward compatibility, this endpoint returns `400` with `invalid_grant` in some cases where
 RFC 6749 would use `invalid_client` (invalid client credentials) or `unauthorized_client`
@@ -328,6 +331,27 @@ This endpoint requires the following token type:
         "title": "OAuth2Tokens",
         "type": "object"
       },
+      "OAuth2ErrorResponse": {
+        "example": {
+          "error": "invalid_grant",
+          "error_description": "Invalid request. Please, check if parameter values are valid."
+        },
+        "properties": {
+          "error": {
+            "description": "Error code defined by OAuth2 standards",
+            "type": "string"
+          },
+          "error_description": {
+            "description": "Human readable description with additional information",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "OAuth2ErrorResponse",
+        "type": "object"
+      },
       "BaseTokenResponse": {
         "example": {
           "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.cThIIoDvwdueQB468K5xDc5633seEFoqwxjF_xSJyQQ",
@@ -364,53 +388,6 @@ This endpoint requires the following token type:
           }
         },
         "title": "TooManyRequestsResponse",
-        "type": "object"
-      },
-      "BadRequestResponse": {
-        "description": "Returned when the request is malformed or contains invalid parameters. The message may be a simple string or a structured object with a code and detailed message.",
-        "example": {
-          "errors": {
-            "cursor": [
-              "is invalid"
-            ]
-          },
-          "message": "Invalid request parameters"
-        },
-        "oneOf": [
-          {
-            "properties": {
-              "message": {
-                "description": "A human-readable error message describing what was wrong with the request.",
-                "type": "string"
-              }
-            },
-            "required": [
-              "message"
-            ],
-            "type": "object"
-          },
-          {
-            "properties": {
-              "message": {
-                "properties": {
-                  "code": {
-                    "type": "string"
-                  },
-                  "message": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "code",
-                  "message"
-                ],
-                "type": "object"
-              }
-            },
-            "type": "object"
-          }
-        ],
-        "title": "BadRequestResponse",
         "type": "object"
       },
       "UnauthorizedResponse": {
@@ -491,7 +468,7 @@ This endpoint requires the following token type:
         "type": "http"
       },
       "OAuth2": {
-        "description": "Authenticate using OAuth 2.0 protocol.\n",
+        "description": "Authenticate using OAuth 2.0 protocol.\n\nUser-scoped tokens are rejected with `401 Unauthorized` if any login on the authorizing user's\naccount is blocked. Client-credentials tokens are unaffected.\n",
         "flows": {
           "authorizationCode": {
             "authorizationUrl": "/auth/oauth2/authorize",
@@ -623,7 +600,7 @@ This endpoint requires the following token type:
       "post": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Endpoint to exchange tokens in the Authorization Code, Assertion Flow, Client Credentials and Refresh Token flows.\n\nFor backward compatibility, this endpoint returns `400` with `invalid_grant` in some cases where\nRFC 6749 would use `invalid_client` (invalid client credentials) or `unauthorized_client`\n(the integration is not allowed to use the grant type). Use `error_description` to tell these\ncases apart.\n\n## Authentication\n\nThis endpoint requires the following token type:\n\n- **Basic authentication** (`BasicAuth`) — using the `CLIENT_ID` as login and the `CLIENT_SECRET` as password. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).",
+        "description": "Endpoint to exchange tokens in the Authorization Code, Assertion Flow, Client Credentials and Refresh Token flows.\n\nIf any login on the authorizing user's account is blocked, `authorization_code` exchange returns\n`400` with `invalid_grant`, and `refresh_token` grants return `400` with `invalid_refresh_token`.\n\nFor backward compatibility, this endpoint returns `400` with `invalid_grant` in some cases where\nRFC 6749 would use `invalid_client` (invalid client credentials) or `unauthorized_client`\n(the integration is not allowed to use the grant type). Use `error_description` to tell these\ncases apart.\n\n## Authentication\n\nThis endpoint requires the following token type:\n\n- **Basic authentication** (`BasicAuth`) — using the `CLIENT_ID` as login and the `CLIENT_SECRET` as password. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).",
         "operationId": "post_auth_oauth2_token",
         "parameters": [],
         "requestBody": {
@@ -652,7 +629,7 @@ This endpoint requires the following token type:
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BadRequestResponse"
+                  "$ref": "#/components/schemas/OAuth2ErrorResponse"
                 }
               }
             },

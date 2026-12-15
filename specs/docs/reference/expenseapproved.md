@@ -15,7 +15,7 @@ This event is triggered when an expense is approved.
   "components": {
     "securitySchemes": {
       "OAuth2": {
-        "description": "Authenticate using OAuth 2.0 protocol.\n",
+        "description": "Authenticate using OAuth 2.0 protocol.\n\nUser-scoped tokens are rejected with `401 Unauthorized` if any login on the authorizing user's\naccount is blocked. Client-credentials tokens are unaffected.\n",
         "flows": {
           "authorizationCode": {
             "authorizationUrl": "/auth/oauth2/authorize",

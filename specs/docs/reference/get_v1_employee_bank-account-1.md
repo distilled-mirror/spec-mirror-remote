@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-10T14:59:08.000Z
+updatedAt: 2026-12-15T14:10:16.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -219,7 +219,20 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                     "type": "array"
                   },
                   "basic_information": {
+                    "additionalProperties": true,
                     "description": "Basic information. Its properties may vary depending on the country.\n\nWhen present, `login_email` indicates which address the employee logs in with:\n`\"personal\"` or `\"work\"`.\n",
+                    "properties": {
+                      "nationality": {
+                        "description": "The employee's nationality, as a country name. Null when not set.",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "second_nationality": {
+                        "description": "The employee's second nationality, as a country name. Null when not set.",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    },
                     "type": "object"
                   },
                   "billing_address_details": {
@@ -301,7 +314,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
     },
     "securitySchemes": {
       "OAuth2": {
-        "description": "Authenticate using OAuth 2.0 protocol.\n",
+        "description": "Authenticate using OAuth 2.0 protocol.\n\nUser-scoped tokens are rejected with `401 Unauthorized` if any login on the authorizing user's\naccount is blocked. Client-credentials tokens are unaffected.\n",
         "flows": {
           "authorizationCode": {
             "authorizationUrl": "/auth/oauth2/authorize",
@@ -422,7 +435,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "type": "oauth2"
       },
       "OAuth2Assertion": {
-        "description": "Authenticate as the employee using the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant in the OAuth2 protocol,\nwith an assertion whose subject is `urn:remote-api:employee:employment:<employment_id>`.\n\nOpenAPI has no flow type for this grant, so it is declared as a client credentials flow. Request the token\nfrom the token URL with this grant type and a signed assertion, not with `client_credentials`.\n\nRemote must allow the integration to act on behalf of users, and the integration must manage the employee's company.\nRemote can also limit an integration to grants that carry a user's consent, such as the Authorization Code flow;\nthis grant is then refused.\n\nThe same grant also issues company-manager tokens: see `OAuth2CompanyManagerAssertion`.\n",
+        "description": "Authenticate as the employee using the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant in the OAuth2 protocol,\nwith an assertion whose subject is `urn:remote-api:employee:employment:<employment_id>`.\n\nUser-scoped tokens are rejected with `401 Unauthorized` if any login on the authorizing user's account is blocked.\n\nOpenAPI has no flow type for this grant, so it is declared as a client credentials flow. Request the token\nfrom the token URL with this grant type and a signed assertion, not with `client_credentials`.\n\nRemote must allow the integration to act on behalf of users, and the integration must manage the employee's company.\nRemote can also limit an integration to grants that carry a user's consent, such as the Authorization Code flow;\nthis grant is then refused.\n\nThe same grant also issues company-manager tokens: see `OAuth2CompanyManagerAssertion`.\n",
         "flows": {
           "clientCredentials": {
             "scopes": {
@@ -457,7 +470,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "type": "oauth2"
       },
       "OAuth2AuthorizationCode": {
-        "description": "Authenticate as the token authorizer using `authorization_code` / `refresh_token` grants in the OAuth 2.0 protocol.\n",
+        "description": "Authenticate as the token authorizer using `authorization_code` / `refresh_token` grants in the OAuth 2.0 protocol.\n\nUser-scoped tokens are rejected with `401 Unauthorized` if any login on the authorizing user's account is blocked.\n",
         "flows": {
           "authorizationCode": {
             "authorizationUrl": "/auth/oauth2/authorize",

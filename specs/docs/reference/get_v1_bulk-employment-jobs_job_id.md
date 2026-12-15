@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-11T14:58:28.000Z
+updatedAt: 2026-12-15T16:45:51.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -328,202 +328,182 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "updated_at": "2021-07-15T18:18:17"
         },
         "properties": {
-          "agent_conversation_id": {
-            "description": "The Remote Agent chat linked to the job, or null. Returned only to the creator.",
+          "processed_count": {
+            "description": "The number of processed rows, regardless of success or failure",
+            "type": "integer"
+          },
+          "files_complete": {
+            "description": "Whether all files of the job are added. False while a multi-file job still waits for files. Only on a single job's response, not in lists.",
+            "type": "boolean"
+          },
+          "inserted_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "reupload_merge_fields": {
+            "description": "Row-data fields this uploader matches on when a re-uploaded CSV is merged into the draft. Empty when the uploader cannot merge.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "imported_count": {
+            "description": "The number of rows that have been imported in previous submission stages",
+            "type": "integer"
+          },
+          "skipped_lines": {
+            "description": "Lines of the job's files that gave no row, by reason. For a multi-file job, the sum of its files' `skipped_lines`. Empty when no line was skipped, and for jobs confirmed before this was counted. Unlike `last_reupload_summary.skipped`, which counts rows a merge or append left out, these lines never became rows. Only on a single job's response, not in lists.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "description": "How many lines were skipped for this reason.",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "reason": {
+                  "description": "`only_unmapped_columns`: the line had values only in columns that are not matched to a field, so it gave no row and those values were dropped.",
+                  "enum": [
+                    "only_unmapped_columns"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "count",
+                "reason"
+              ],
+              "type": "object"
+            },
             "nullable": true,
+            "type": "array"
+          },
+          "stage": {
+            "description": "  The stage of the import job.\n  * `creation` - The import job is in the creation stage, which means the rows are being created.\n  * `column_mapping` - The import job is in the column mapping stage, which means the CSV headers are being mapped to JSON schema fields.\n  * `validation` - The import job is in the validation stage, which means the rows are being validated.\n  * `submission` - The import job is in the submission stage, which means the rows are being submitted.\n",
+            "enum": [
+              "creation",
+              "column_mapping",
+              "validation",
+              "submission"
+            ],
+            "example": "submission",
+            "nullable": false,
+            "title": "BulkImport.ImportJobStage",
             "type": "string"
           },
-          "can_cancel_reupload": {
-            "description": "True while a merge, append or replace file uploaded from review waits for its columns to be matched, outside an upload session. A replace waits there only while the `bulk_uploader_reupload_modes` feature flag is on. `cancel-reupload` then takes the job back to review with its rows, status, column mapping and `last_reupload_summary` as they were (it is refused while the job is `in_progress`).",
-            "type": "boolean"
+          "last_reupload_summary": {
+            "description": "What the last merge or append did to the draft. Null after a replace, or while a newly uploaded file still waits for its columns to be matched. The counts stay until the next upload or replace: editing, deleting or fixing rows does not clear them, and a cancelled merge or append file (`cancel-reupload`) brings them back.",
+            "nullable": true,
+            "properties": {
+              "added": {
+                "description": "Rows added below the existing ones.",
+                "type": "integer"
+              },
+              "merged": {
+                "description": "Rows that matched an existing row and were updated.",
+                "type": "integer"
+              },
+              "mode": {
+                "enum": [
+                  "merge_or_add",
+                  "merge_only",
+                  "append"
+                ],
+                "example": "merge_or_add",
+                "nullable": false,
+                "type": "string"
+              },
+              "skipped": {
+                "description": "Rows left out: no matching row in \"Update existing rows only\", or already imported.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "added",
+              "merged",
+              "mode",
+              "skipped"
+            ],
+            "type": "object"
+          },
+          "money_currency_digits": {
+            "additionalProperties": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "description": "For a job that keeps money fields exact (`metadata.money_decimal_fields`), each currency's number of decimals by ISO 4217 code, such as `{\"TND\": 3, \"EUR\": 2, \"JPY\": 0}`. An opted-in field holds its amount in that currency's smallest unit: `12345` in TND is 12.345. Null for a job that keeps every amount in cents.",
+            "nullable": true,
+            "type": "object"
           },
           "column_data_hash": {
             "description": "Identifies the columns of the job's current file: its headers, in order. It changes when a file with other columns is uploaded.",
             "nullable": true,
             "type": "string"
           },
-          "column_mapping": {
+          "json_schema_params": {
             "additionalProperties": false,
-            "description": "The column mapping for the import job. For times when imported data columns do not match the schema fields and\nneed to be manually mapped to the correct schema fields.\n",
-            "example": {
-              "mapping": {
-                "basic_info.age": {
-                  "index": 1,
-                  "name": "years_old",
-                  "sample_data": "25"
-                },
-                "basic_info.name": {
-                  "index": 0,
-                  "name": "full_name",
-                  "sample_data": "Aaron Carter"
-                }
-              },
-              "source_columns": [
-                {
-                  "index": 0,
-                  "name": "full_name",
-                  "sample_data": "Aaron Carter"
-                },
-                {
-                  "index": 1,
-                  "name": "years_old",
-                  "sample_data": "25"
-                }
-              ],
-              "unmapped_column_count": 1,
-              "unmapped_required_field_count": 1
-            },
-            "nullable": true,
+            "description": "The saved admin-access choice for a GP or EOR bulk offboarding, when enabled.",
             "properties": {
-              "auto_mapped_columns": {
-                "description": "The column names that have been automatically mapped by Tiger (rawr!) and maybe also by AI.",
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              "mapping": {
-                "description": "The map of schema fields paths to data columns. In a multi-file import job each data column also has\n`file_position`, and a header that is in several files is mapped once: that column stands for the header\nin every file. A header that one file has more than once is not shared with the other files: each of\nits columns is mapped by itself and stands for no column of another file.\n",
-                "type": "object"
-              },
-              "source_columns": {
-                "description": "The data columns to map to. In a multi-file import job, the columns of all its files.",
-                "items": {
-                  "additionalProperties": false,
-                  "example": {
-                    "index": 0,
-                    "name": "full_name",
-                    "sample_data": "Aaron Carter"
-                  },
-                  "properties": {
-                    "file_position": {
-                      "description": "Multi-file import jobs only: the position of the file the column is in. `index` is then the column's index in that file.",
-                      "type": "integer"
-                    },
-                    "index": {
-                      "description": "The index of the data column in the file",
-                      "type": "integer"
-                    },
-                    "name": {
-                      "description": "The name of the data column",
-                      "type": "string"
-                    },
-                    "sample_data": {
-                      "description": "A sample data value from the data column",
-                      "nullable": true,
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "name",
-                    "index"
-                  ],
-                  "title": "ImportJobDataColumn",
-                  "type": "object"
-                },
-                "type": "array"
-              },
-              "unavailable_columns": {
-                "description": "The names of file columns last mapped to fields this import doesn't have. Unless mapped again, they are not imported.",
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              "unmapped_column_count": {
-                "description": "The number of columns that have not been mapped",
-                "type": "integer"
-              },
-              "unmapped_columns": {
-                "description": "The file columns not mapped to any field",
-                "items": {
-                  "additionalProperties": false,
-                  "example": {
-                    "index": 0,
-                    "name": "full_name",
-                    "sample_data": "Aaron Carter"
-                  },
-                  "properties": {
-                    "file_position": {
-                      "description": "Multi-file import jobs only: the position of the file the column is in. `index` is then the column's index in that file.",
-                      "type": "integer"
-                    },
-                    "index": {
-                      "description": "The index of the data column in the file",
-                      "type": "integer"
-                    },
-                    "name": {
-                      "description": "The name of the data column",
-                      "type": "string"
-                    },
-                    "sample_data": {
-                      "description": "A sample data value from the data column",
-                      "nullable": true,
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "name",
-                    "index"
-                  ],
-                  "title": "ImportJobDataColumn",
-                  "type": "object"
-                },
-                "type": "array"
-              },
-              "unmapped_required_field_count": {
-                "description": "The number of required schema field paths that have not been mapped",
-                "type": "integer"
+              "company_admin_access": {
+                "enum": [
+                  "delete",
+                  "keep"
+                ],
+                "example": "delete",
+                "nullable": false,
+                "title": "BulkImport.CompanyAdminAccess",
+                "type": "string"
               }
             },
-            "required": [
-              "mapping",
-              "source_columns",
-              "unmapped_column_count",
-              "unmapped_required_field_count"
-            ],
-            "title": "ImportJobColumnMapping",
             "type": "object"
           },
-          "display_name": {
-            "description": "The name to be displayed for the user interface",
+          "status": {
+            "description": "  * `draft` - **Deprecated**, the import job data has been uploaded and the job created, but not yet started\n  * `uploaded` - **Deprecated**, replaced by the `draft` status\n  * `in_progress` - Data is actively being imported\n  * `finished` - The import job has finished processing\n  * `failed` - The import job has failed completely, nothing has been imported\n",
+            "enum": [
+              "draft",
+              "uploaded",
+              "in_progress",
+              "finished",
+              "failed"
+            ],
+            "example": "finished",
+            "nullable": false,
+            "title": "BulkImport.ImportJobStatus",
             "type": "string"
           },
-          "errors": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
           },
-          "failed_count": {
-            "description": "The number of rows that failed to be processed",
-            "type": "integer"
-          },
-          "files": {
-            "description": "The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists.",
-            "items": {
-              "$ref": "#/components/schemas/ImportJobFile"
-            },
-            "type": "array"
-          },
-          "files_complete": {
-            "description": "Whether all files of the job are added. False while a multi-file job still waits for files. Only on a single job's response, not in lists.",
-            "type": "boolean"
-          },
-          "finished_at": {
-            "$ref": "#/components/schemas/NullableDateTime"
+          "name": {
+            "type": "string"
           },
           "id": {
             "example": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
             "format": "uuid",
             "type": "string"
           },
-          "imported_count": {
-            "description": "The number of rows that have been imported in previous submission stages",
-            "type": "integer"
+          "can_cancel_reupload": {
+            "description": "True while a merge, append or replace file uploaded from review waits for its columns to be matched, outside an upload session. A replace waits there only while the `bulk_uploader_reupload_modes` feature flag is on. `cancel-reupload` then takes the job back to review with its rows, status, column mapping and `last_reupload_summary` as they were (it is refused while the job is `in_progress`).",
+            "type": "boolean"
           },
-          "inserted_at": {
-            "$ref": "#/components/schemas/DateTime"
+          "agent_conversation_id": {
+            "description": "The Remote Agent chat linked to the job, or null. Returned only to the creator.",
+            "nullable": true,
+            "type": "string"
+          },
+          "legal_entity": {
+            "nullable": true,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "slug": {
+                "$ref": "#/components/schemas/UuidSlug"
+              }
+            },
+            "type": "object"
+          },
+          "combine": {
+            "$ref": "#/components/schemas/ImportJobCombine"
           },
           "inserted_by": {
             "anyOf": [
@@ -683,98 +663,6 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "title": "AccountsUser",
             "type": "object"
           },
-          "last_reupload_summary": {
-            "description": "What the last merge or append did to the draft. Null after a replace, or while a newly uploaded file still waits for its columns to be matched. The counts stay until the next upload or replace: editing, deleting or fixing rows does not clear them, and a cancelled merge or append file (`cancel-reupload`) brings them back.",
-            "nullable": true,
-            "properties": {
-              "added": {
-                "description": "Rows added below the existing ones.",
-                "type": "integer"
-              },
-              "merged": {
-                "description": "Rows that matched an existing row and were updated.",
-                "type": "integer"
-              },
-              "mode": {
-                "enum": [
-                  "merge_or_add",
-                  "merge_only",
-                  "append"
-                ],
-                "example": "merge_or_add",
-                "nullable": false,
-                "type": "string"
-              },
-              "skipped": {
-                "description": "Rows left out: no matching row in \"Update existing rows only\", or already imported.",
-                "type": "integer"
-              }
-            },
-            "required": [
-              "added",
-              "merged",
-              "mode",
-              "skipped"
-            ],
-            "type": "object"
-          },
-          "legal_entity": {
-            "nullable": true,
-            "properties": {
-              "name": {
-                "type": "string"
-              },
-              "slug": {
-                "$ref": "#/components/schemas/UuidSlug"
-              }
-            },
-            "type": "object"
-          },
-          "max_files": {
-            "description": "The most files this job takes. One for a job that takes a single file. Only on a single job's response, not in lists.",
-            "type": "integer"
-          },
-          "metadata": {
-            "description": "The metadata for the import job",
-            "type": "object"
-          },
-          "money_currency_digits": {
-            "additionalProperties": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "description": "For a job that keeps money fields exact (`metadata.money_decimal_fields`), each currency's number of decimals by ISO 4217 code, such as `{\"TND\": 3, \"EUR\": 2, \"JPY\": 0}`. An opted-in field holds its amount in that currency's smallest unit: `12345` in TND is 12.345. Null for a job that keeps every amount in cents.",
-            "nullable": true,
-            "type": "object"
-          },
-          "multi_file": {
-            "description": "Whether the job takes several files. Only on a single job's response, not in lists.",
-            "type": "boolean"
-          },
-          "name": {
-            "type": "string"
-          },
-          "pending_reupload_mode": {
-            "description": "The mode of a merge or append re-upload that waits for its columns to be matched, with `stage` at `column_mapping`. While it is set, the rows are still the ones from before that file. Null otherwise: it is cleared once the mapping is confirmed, and `last_reupload_summary` then carries the counts. A `cancel-reupload` clears it too and brings back the previous `last_reupload_summary`.",
-            "enum": [
-              "merge_or_add",
-              "merge_only",
-              "append"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "processed_count": {
-            "description": "The number of processed rows, regardless of success or failure",
-            "type": "integer"
-          },
-          "reupload_merge_fields": {
-            "description": "Row-data fields this uploader matches on when a re-uploaded CSV is merged into the draft. Empty when the uploader cannot merge.",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
           "reupload_modes": {
             "description": "How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag is off only `replace` is listed.",
             "items": {
@@ -788,10 +676,16 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             },
             "type": "array"
           },
-          "reupload_unmatched_identifiers": {
-            "description": "Lists the identifiers of the file rows that don't match any existing row, exactly as the file wrote them. `last_reupload_summary.skipped` also counts rows that match an imported row, so it can be larger. Only the response to a `merge_only` re-upload, or to its Map fields confirm, fills this list. Every other single-job response sends an empty list, and job lists leave the field out. Tiger doesn't store the identifiers, because they can hold emails from the user's file and only describe that one upload.",
+          "errors": {
             "items": {
               "type": "string"
+            },
+            "type": "array"
+          },
+          "files": {
+            "description": "The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists.",
+            "items": {
+              "$ref": "#/components/schemas/ImportJobFile"
             },
             "type": "array"
           },
@@ -799,39 +693,192 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "description": "Metadata only Remote sets for the import job, for example whether it is a self-serve job",
             "type": "object"
           },
-          "stage": {
-            "description": "  The stage of the import job.\n  * `creation` - The import job is in the creation stage, which means the rows are being created.\n  * `column_mapping` - The import job is in the column mapping stage, which means the CSV headers are being mapped to JSON schema fields.\n  * `validation` - The import job is in the validation stage, which means the rows are being validated.\n  * `submission` - The import job is in the submission stage, which means the rows are being submitted.\n",
-            "enum": [
-              "creation",
-              "column_mapping",
-              "validation",
-              "submission"
-            ],
-            "example": "submission",
-            "nullable": false,
-            "title": "BulkImport.ImportJobStage",
-            "type": "string"
+          "multi_file": {
+            "description": "Whether the job takes several files. Only on a single job's response, not in lists.",
+            "type": "boolean"
           },
-          "status": {
-            "description": "  * `draft` - **Deprecated**, the import job data has been uploaded and the job created, but not yet started\n  * `uploaded` - **Deprecated**, replaced by the `draft` status\n  * `in_progress` - Data is actively being imported\n  * `finished` - The import job has finished processing\n  * `failed` - The import job has failed completely, nothing has been imported\n",
-            "enum": [
-              "draft",
-              "uploaded",
-              "in_progress",
-              "finished",
-              "failed"
-            ],
-            "example": "finished",
-            "nullable": false,
-            "title": "BulkImport.ImportJobStatus",
-            "type": "string"
+          "reupload_unmatched_identifiers": {
+            "description": "Lists the identifiers of the file rows that don't match any existing row, exactly as the file wrote them. `last_reupload_summary.skipped` also counts rows that match an imported row, so it can be larger. Only the response to a `merge_only` re-upload, or to its Map fields confirm, fills this list. Every other single-job response sends an empty list, and job lists leave the field out. Tiger doesn't store the identifiers, because they can hold emails from the user's file and only describe that one upload.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "max_files": {
+            "description": "The most files this job takes. One for a job that takes a single file. Only on a single job's response, not in lists.",
+            "type": "integer"
+          },
+          "failed_count": {
+            "description": "The number of rows that failed to be processed",
+            "type": "integer"
+          },
+          "finished_at": {
+            "$ref": "#/components/schemas/NullableDateTime"
           },
           "total_count": {
             "description": "The total number of rows to import",
             "type": "integer"
           },
-          "updated_at": {
-            "$ref": "#/components/schemas/DateTime"
+          "metadata": {
+            "description": "The metadata for the import job",
+            "type": "object"
+          },
+          "pending_reupload_mode": {
+            "description": "The mode of a merge or append re-upload that waits for its columns to be matched, with `stage` at `column_mapping`. While it is set, the rows are still the ones from before that file. Null otherwise: it is cleared once the mapping is confirmed, and `last_reupload_summary` then carries the counts. A `cancel-reupload` clears it too and brings back the previous `last_reupload_summary`.",
+            "enum": [
+              "merge_or_add",
+              "merge_only",
+              "append"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "display_name": {
+            "description": "The name to be displayed for the user interface",
+            "type": "string"
+          },
+          "column_mapping": {
+            "additionalProperties": false,
+            "description": "The column mapping for the import job. For times when imported data columns do not match the schema fields and\nneed to be manually mapped to the correct schema fields.\n",
+            "example": {
+              "mapping": {
+                "basic_info.age": {
+                  "index": 1,
+                  "name": "years_old",
+                  "sample_data": "25"
+                },
+                "basic_info.name": {
+                  "index": 0,
+                  "name": "full_name",
+                  "sample_data": "Aaron Carter"
+                }
+              },
+              "source_columns": [
+                {
+                  "index": 0,
+                  "name": "full_name",
+                  "sample_data": "Aaron Carter"
+                },
+                {
+                  "index": 1,
+                  "name": "years_old",
+                  "sample_data": "25"
+                }
+              ],
+              "unmapped_column_count": 1,
+              "unmapped_required_field_count": 1
+            },
+            "nullable": true,
+            "properties": {
+              "auto_mapped_columns": {
+                "description": "The column names that have been automatically mapped by Tiger (rawr!) and maybe also by AI.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "mapping": {
+                "description": "The map of schema fields paths to data columns. In a multi-file import job each data column also has\n`file_position`, and a header that is in several files is mapped once: that column stands for the header\nin every file. A header that one file has more than once is not shared with the other files: each of\nits columns is mapped by itself and stands for no column of another file.\n",
+                "type": "object"
+              },
+              "source_columns": {
+                "description": "The data columns to map to. In a multi-file import job, the columns of all its files.",
+                "items": {
+                  "additionalProperties": false,
+                  "example": {
+                    "index": 0,
+                    "name": "full_name",
+                    "sample_data": "Aaron Carter"
+                  },
+                  "properties": {
+                    "file_position": {
+                      "description": "Multi-file import jobs only: the position of the file the column is in. `index` is then the column's index in that file.",
+                      "type": "integer"
+                    },
+                    "index": {
+                      "description": "The index of the data column in the file",
+                      "type": "integer"
+                    },
+                    "name": {
+                      "description": "The name of the data column",
+                      "type": "string"
+                    },
+                    "sample_data": {
+                      "description": "A sample data value from the data column",
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "index"
+                  ],
+                  "title": "ImportJobDataColumn",
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "unavailable_columns": {
+                "description": "The names of file columns last mapped to fields this import doesn't have. Unless mapped again, they are not imported.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "unmapped_column_count": {
+                "description": "The number of columns that have not been mapped",
+                "type": "integer"
+              },
+              "unmapped_columns": {
+                "description": "The file columns not mapped to any field",
+                "items": {
+                  "additionalProperties": false,
+                  "example": {
+                    "index": 0,
+                    "name": "full_name",
+                    "sample_data": "Aaron Carter"
+                  },
+                  "properties": {
+                    "file_position": {
+                      "description": "Multi-file import jobs only: the position of the file the column is in. `index` is then the column's index in that file.",
+                      "type": "integer"
+                    },
+                    "index": {
+                      "description": "The index of the data column in the file",
+                      "type": "integer"
+                    },
+                    "name": {
+                      "description": "The name of the data column",
+                      "type": "string"
+                    },
+                    "sample_data": {
+                      "description": "A sample data value from the data column",
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "index"
+                  ],
+                  "title": "ImportJobDataColumn",
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "unmapped_required_field_count": {
+                "description": "The number of required schema field paths that have not been mapped",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "mapping",
+              "source_columns",
+              "unmapped_column_count",
+              "unmapped_required_field_count"
+            ],
+            "title": "ImportJobColumnMapping",
+            "type": "object"
           }
         },
         "required": [
@@ -1233,6 +1280,48 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "title": "UuidSlug",
         "type": "string"
       },
+      "ImportJobCombine": {
+        "additionalProperties": false,
+        "description": "How the rows of a multi-file job's files were combined. Null for a single-file job and while a multi-file job still waits for files. Only on a single job's response, not in lists.",
+        "example": {
+          "conflict_count": 2,
+          "key_fields": [
+            "basic_info.email"
+          ],
+          "mode": "merge"
+        },
+        "nullable": true,
+        "properties": {
+          "conflict_count": {
+            "description": "The number of cells a later file overwrote in a row an earlier file had filled, leaving out rows deleted in review. Always 0 when appended.",
+            "type": "integer"
+          },
+          "key_fields": {
+            "description": "The dotted field paths that identify a row across files. Empty when appended.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "mode": {
+            "description": "`merge`: rows with the same key became one row. `append`: the rows of each file were added in file order.",
+            "enum": [
+              "append",
+              "merge"
+            ],
+            "example": "append",
+            "nullable": false,
+            "type": "string"
+          }
+        },
+        "required": [
+          "conflict_count",
+          "key_fields",
+          "mode"
+        ],
+        "title": "ImportJobCombine",
+        "type": "object"
+      },
       "AccountsMinimalCompanyAdmin": {
         "additionalProperties": false,
         "description": "May be redacted for an employer user: `name` and `slug` are sentinels, listed in `redacted_fields`, without the employment's added-by attribute permission.",
@@ -1335,6 +1424,12 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "original_filename": "employees.csv",
           "position": 0,
           "row_count": 120,
+          "skipped_lines": [
+            {
+              "count": 2,
+              "reason": "only_unmapped_columns"
+            }
+          ],
           "status": "mapped"
         },
         "properties": {
@@ -1367,6 +1462,32 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "nullable": true,
             "type": "integer"
           },
+          "skipped_lines": {
+            "description": "Lines of the file that gave no row, by reason. Empty when no line was skipped, or the file has no rows yet.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "description": "How many lines were skipped for this reason.",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "reason": {
+                  "description": "`only_unmapped_columns`: the line had values only in columns that are not matched to a field, so it gave no row and those values were dropped.",
+                  "enum": [
+                    "only_unmapped_columns"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "count",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
           "status": {
             "enum": [
               "uploaded",
@@ -1385,6 +1506,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "status",
           "column_count",
           "row_count",
+          "skipped_lines",
           "column_data_hash",
           "inserted_at"
         ],
@@ -1462,12 +1584,12 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
     },
     "securitySchemes": {
       "CustomerAPIToken": {
-        "description": "Authenticate using API Key generated by the customer in their Integration Settings page.\n",
+        "description": "Authenticate using API Key generated by the customer in their Integration Settings page.\n\nUser-scoped tokens are rejected with `401 Unauthorized` if any login on the authorizing user's account is blocked.\n",
         "scheme": "bearer",
         "type": "http"
       },
       "OAuth2": {
-        "description": "Authenticate using OAuth 2.0 protocol.\n",
+        "description": "Authenticate using OAuth 2.0 protocol.\n\nUser-scoped tokens are rejected with `401 Unauthorized` if any login on the authorizing user's\naccount is blocked. Client-credentials tokens are unaffected.\n",
         "flows": {
           "authorizationCode": {
             "authorizationUrl": "/auth/oauth2/authorize",
@@ -1588,7 +1710,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "type": "oauth2"
       },
       "OAuth2AuthorizationCode": {
-        "description": "Authenticate as the token authorizer using `authorization_code` / `refresh_token` grants in the OAuth 2.0 protocol.\n",
+        "description": "Authenticate as the token authorizer using `authorization_code` / `refresh_token` grants in the OAuth 2.0 protocol.\n\nUser-scoped tokens are rejected with `401 Unauthorized` if any login on the authorizing user's account is blocked.\n",
         "flows": {
           "authorizationCode": {
             "authorizationUrl": "/auth/oauth2/authorize",
@@ -1683,7 +1805,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "type": "oauth2"
       },
       "OAuth2CompanyManagerAssertion": {
-        "description": "Authenticate as a company manager using the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant in the OAuth2 protocol,\nwith an assertion whose subject is `urn:remote-api:company-manager:user:<user_id>`, where `<user_id>` is the\ncompany manager's Remote `user_id`. Each user belongs to one company.\n\nOpenAPI has no flow type for this grant, so it is declared as a client credentials flow. Request the token\nfrom the token URL with this grant type and a signed assertion, not with `client_credentials`.\n\nRemote must allow the integration to act on behalf of users, and the integration must manage the user's company.\nRemote can also limit an integration to grants that carry a user's consent, such as the Authorization Code flow;\nthis grant is then refused.\n\nThe token acts as that company manager, and is accepted wherever a company manager's token from the\nAuthorization Code flow is.\n",
+        "description": "Authenticate as a company manager using the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant in the OAuth2 protocol,\nwith an assertion whose subject is `urn:remote-api:company-manager:user:<user_id>`, where `<user_id>` is the\ncompany manager's Remote `user_id`. Each user belongs to one company.\n\nUser-scoped tokens are rejected with `401 Unauthorized` if any login on the authorizing user's account is blocked.\n\nOpenAPI has no flow type for this grant, so it is declared as a client credentials flow. Request the token\nfrom the token URL with this grant type and a signed assertion, not with `client_credentials`.\n\nRemote must allow the integration to act on behalf of users, and the integration must manage the user's company.\nRemote can also limit an integration to grants that carry a user's consent, such as the Authorization Code flow;\nthis grant is then refused.\n\nThe token acts as that company manager, and is accepted wherever a company manager's token from the\nAuthorization Code flow is.\n",
         "flows": {
           "clientCredentials": {
             "scopes": {

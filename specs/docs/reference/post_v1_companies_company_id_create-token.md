@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T23:37:09.000Z
+updatedAt: 2026-12-15T08:47:18.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -7,6 +7,9 @@ agentTools:
 # Create a new token for a company
 
 Creates new tokens for a given company, on behalf of the company owner.
+
+Requests are rejected with `401 Unauthorized` if the company owner's user profile is inactive
+or any login on their account is blocked.
 
 Only available to integrations that Remote has allowed to act on behalf of users.
 Other integrations get a 403.
@@ -215,7 +218,7 @@ This endpoint requires the following token type:
     },
     "securitySchemes": {
       "OAuth2": {
-        "description": "Authenticate using OAuth 2.0 protocol.\n",
+        "description": "Authenticate using OAuth 2.0 protocol.\n\nUser-scoped tokens are rejected with `401 Unauthorized` if any login on the authorizing user's\naccount is blocked. Client-credentials tokens are unaffected.\n",
         "flows": {
           "authorizationCode": {
             "authorizationUrl": "/auth/oauth2/authorize",
@@ -380,7 +383,7 @@ This endpoint requires the following token type:
       "post": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Creates new tokens for a given company, on behalf of the company owner.\n\nOnly available to integrations that Remote has allowed to act on behalf of users.\nOther integrations get a 403.\n\n## Authentication\n\nThis endpoint requires the following token type:\n\n- **Client credentials access token** (`OAuth2ClientCredentials`) — obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).",
+        "description": "Creates new tokens for a given company, on behalf of the company owner.\n\nRequests are rejected with `401 Unauthorized` if the company owner's user profile is inactive\nor any login on their account is blocked.\n\nOnly available to integrations that Remote has allowed to act on behalf of users.\nOther integrations get a 403.\n\n## Authentication\n\nThis endpoint requires the following token type:\n\n- **Client credentials access token** (`OAuth2ClientCredentials`) — obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).",
         "operationId": "post_v1_companies_company_id_create-token",
         "parameters": [
           {
