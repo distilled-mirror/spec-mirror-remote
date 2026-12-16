@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T17:14:19.000Z
+updatedAt: 2026-12-16T10:27:16.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -743,7 +743,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           },
           {
             "description": "Filters contractor invoice schedules by employment id matching the value.",
-            "example": "566ddbfd-faec-4fb2-b9ab-d4a3ba867ea9",
+            "example": "21831f0a-ce01-4bb7-8819-30b320b66faa",
             "in": "query",
             "name": "employment_id",
             "required": false,
