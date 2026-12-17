@@ -2440,7 +2440,7 @@ This endpoint accepts any one of the following token types:
     "payslip.released": {
       "post": {
         "deprecated": false,
-        "description": "This event is triggered when a payslip is ready and available for an employee.\n",
+        "description": "This event is triggered when a payslip is ready and available for an employee.\nIt is not sent for payslips of test payrolls (payroll run type `parallel`).\n",
         "operationId": "payslip.released",
         "requestBody": {
           "content": {

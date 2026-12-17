@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T08:47:31.000Z
+updatedAt: 2026-12-16T14:53:04.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -413,7 +413,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "type": "integer"
           },
           "type": {
-            "description": "The type of payroll run.\n\n- `main`: Regular recurring payroll.\n- `one_off`: Ad-hoc off-cycle payment.\n- `pro_forma`: Simulated run for cost estimation.\n- `tax_documents`: Tax document generation only.\n- `year_end_reports`: Year-end run holding employees' year-end tax documents.\n- `employer_year_end_reports`: Year-end run holding company-level reports for the employer to review and approve. Global Payroll only.\n- `expenses`: Dedicated expense reimbursement run.\n- `parallel`: Supplementary run alongside the main payroll.\n",
+            "description": "The type of payroll run.\n\n- `main`: Regular recurring payroll.\n- `one_off`: Ad-hoc off-cycle payment.\n- `pro_forma`: Simulated run for cost estimation.\n- `tax_documents`: Tax document generation only.\n- `year_end_reports`: Year-end run holding employees' year-end tax documents.\n- `employer_year_end_reports`: Year-end run holding company-level reports for the employer to review and approve. Global Payroll only.\n- `expenses`: Dedicated expense reimbursement run.\n- `parallel`: Test payroll alongside the main payroll. Its payslips are not available through the `/v1/payslips` endpoints, except when role data scopes apply and the user the token acts for has no access to the legal entity of the payroll run.\n",
             "enum": [
               "main",
               "one_off",
@@ -1661,7 +1661,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
     "payslip.released": {
       "post": {
         "deprecated": false,
-        "description": "This event is triggered when a payslip is ready and available for an employee.\n",
+        "description": "This event is triggered when a payslip is ready and available for an employee.\nIt is not sent for payslips of test payrolls (payroll run type `parallel`).\n",
         "operationId": "payslip.released",
         "requestBody": {
           "content": {

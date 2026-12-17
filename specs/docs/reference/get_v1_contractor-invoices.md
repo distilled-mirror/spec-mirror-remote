@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-16T10:27:16.000Z
+updatedAt: 2026-12-17T03:39:14.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -78,7 +78,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "type": "object"
       },
       "ContractorInvoiceStatus": {
-        "description": "Current record state.\n\n- `enqueued`: An outstanding payment is enqueued to complete the invoice payment.\n- `externally_paid`: The invoice was paid outside the platform and the employer reported that the contractor was paid.\n- `issued`: This invoice has been uploaded by the contractor.\n- `in_review`: This invoice has been uploaded by the contractor and is in the process of review by Remote. This is only expected for Contractor of Record invoices.\n- `paid_out`: This invoice has been paid out to contractor. This is the final expected stage of a contractor invoice.\n- `pay_out_failed`: There were issues paying out to the contractor. This is usually caused by a balance issue, an issue with the contractor's bank account, or another type error that comes from payment partner.\n- `pending_payment`: An outstanding payment has been created for this invoice and is awaiting the company payment before payout begins.\n- `processing`: The invoice is being processed for pay out. This status should only exist for a few seconds.\n- `rejected`: This invoice has been rejected by the the company or Remote support team, when requested by customers. It cannot be rejected if it's already paid.\n- `rejected_by_remote`: This invoice has been rejected by Remote during the Contractor of Record approval process.\n- `funds_returned`: A pay out was successfully attempted for the invoice, but the funds were rejected by the contractor's bank, either due to incorrect details or some other reason.\n- `manual_payout`: The invoice is not supported by our automated systems and must instead be manually paid by internal Remote teams.\n- `blocked`: The invoice is marked as blocked. It will not be paid out.\n",
+        "description": "Current record state.\n\n- `enqueued`: An outstanding payment is enqueued to complete the invoice payment.\n- `externally_paid`: The invoice was paid outside the platform and the employer reported that the contractor was paid.\n- `issued`: This invoice has been uploaded by the contractor.\n- `in_review`: This invoice has been uploaded by the contractor and is in the process of review by Remote. This is only expected for Contractor of Record invoices.\n- `paid_out`: This invoice has been paid out to contractor. This is the final expected stage of a contractor invoice.\n- `pay_out_failed`: There were issues paying out to the contractor. This is usually caused by a balance issue, an issue with the contractor's bank account, or another type error that comes from payment partner.\n- `pending_payment`: An outstanding payment has been created for this invoice and is awaiting the company payment before payout begins.\n- `processing`: The invoice is being processed for pay out. This status should only exist for a few seconds.\n- `rejected`: This invoice has been rejected by the the company or Remote support team, when requested by customers. It cannot be rejected if it's already paid.\n- `rejected_by_remote`: This invoice has been rejected by Remote during the Contractor of Record approval process.\n- `funds_returned`: A pay out was successfully attempted for the invoice, but the funds were rejected by the contractor's bank, either due to incorrect details or some other reason.\n- `manual_payout`: The invoice is not supported by our automated systems and must instead be manually paid by internal Remote teams.\n- `blocked`: The invoice is marked as blocked. It will not be paid out.\n- `refund_processing`: The funds for this invoice are being refunded to the company, because its pay out failed or the funds were returned, it was rejected after the company paid, or an earlier refund failed or came back. The invoice will not be paid out.\n- `refunded`: The funds for this invoice were refunded to the company. The invoice will not be paid out.\n- `refund_failed`: The refund to the company failed. The funds are still with Remote and Remote's team will follow up.\n- `refund_returned`: The refund was returned to Remote by the company's bank. The funds are back with Remote and Remote's team will follow up.\n",
         "enum": [
           "issued",
           "draft",
@@ -97,7 +97,11 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "manual_payout",
           "paid_out",
           "pay_out_failed",
-          "funds_returned"
+          "funds_returned",
+          "refund_processing",
+          "refunded",
+          "refund_failed",
+          "refund_returned"
         ],
         "example": "issued",
         "nullable": false,
@@ -1002,7 +1006,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           },
           {
             "description": "Filters contractor invoices by invoice schedule ID matching the value.",
-            "example": "753abe7a-4ffe-4b70-b4cd-73ba535a21dd",
+            "example": "f74cb52f-ff73-4432-9ade-c7b5efece8d8",
             "in": "query",
             "name": "contractor_invoice_schedule_id",
             "required": false,
@@ -1012,7 +1016,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           },
           {
             "description": "Filters contractor invoices by the employment ID matching the value. Returns 404 when the employment does not exist or belongs to another company.",
-            "example": "24c57a1a-451a-4b95-9d3c-d7da4219c3ee",
+            "example": "099bd975-b151-4115-ba7d-743dafa45dcc",
             "in": "query",
             "name": "employment_id",
             "required": false,

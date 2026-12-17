@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T16:45:51.000Z
+updatedAt: 2026-12-16T19:24:37.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -171,8 +171,8 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                 "rps",
                 "secondary_reports",
                 "direct_reports",
-                "direct_and_indirect_reports",
                 "employment_countries",
+                "direct_and_indirect_reports",
                 "employment_departments",
                 "employment_company_structure_nodes",
                 "onboarding_reports",
@@ -213,7 +213,17 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
       "BulkEmploymentImportJob": {
         "additionalProperties": false,
         "example": {
+          "accepted_file_types": [
+            "csv",
+            "tsv",
+            "txt",
+            "dta",
+            "xls",
+            "xlsx"
+          ],
           "can_cancel_reupload": false,
+          "can_retry_validation": false,
+          "can_reupload": true,
           "column_mapping": {
             "mapping": {
               "basic_info.age": {
@@ -324,6 +334,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "reupload_unmatched_identifiers": [],
           "stage": "submission",
           "status": "finished",
+          "submission_stopped": false,
           "total_count": 100,
           "updated_at": "2021-07-15T18:18:17"
         },
@@ -472,6 +483,10 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           },
           "updated_at": {
             "$ref": "#/components/schemas/DateTime"
+          },
+          "submission_stopped": {
+            "description": "True when the job failed because a submit job stopped before it reported all of its rows, so those rows were marked as not confirmed as processed. False otherwise, for example when the uploader reported the rows as refused, or for a job that failed before Tiger recorded this.",
+            "type": "boolean"
           },
           "name": {
             "type": "string"
@@ -682,6 +697,13 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             },
             "type": "array"
           },
+          "accepted_file_types": {
+            "description": "File types this uploader accepts as an upload, as lowercase extensions without the dot (for example, csv, xlsx). Only an uploader that sets its own list refuses any other type, with a 422 that names these; an uploader without one publishes the default list and refuses nothing by type.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "files": {
             "description": "The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists.",
             "items": {
@@ -704,6 +726,10 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             },
             "type": "array"
           },
+          "can_retry_validation": {
+            "description": "True while the job's validation has stopped with an error (`status` `failed` at `stage` `validation`), outside an upload session. `retry-validation` then validates every row again with the same file and column mapping, and clears the job's errors.",
+            "type": "boolean"
+          },
           "max_files": {
             "description": "The most files this job takes. One for a job that takes a single file. Only on a single job's response, not in lists.",
             "type": "integer"
@@ -711,6 +737,10 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "failed_count": {
             "description": "The number of rows that failed to be processed",
             "type": "integer"
+          },
+          "can_reupload": {
+            "description": "False when the user lacks the permission the uploader asks for on `reupload-csv`: the endpoint answers 403 (404 for an admin) to them, so a client should not offer a re-upload. It is the same permission check as the endpoint's. It does not cover the extra checks that read the job's metadata, such as a legal entity restriction.",
+            "type": "boolean"
           },
           "finished_at": {
             "$ref": "#/components/schemas/NullableDateTime"
@@ -1147,7 +1177,17 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "additionalProperties": false,
         "example": {
           "data": {
+            "accepted_file_types": [
+              "csv",
+              "tsv",
+              "txt",
+              "dta",
+              "xls",
+              "xlsx"
+            ],
             "can_cancel_reupload": false,
+            "can_retry_validation": false,
+            "can_reupload": true,
             "column_mapping": {
               "mapping": {
                 "basic_info.age": {
@@ -1258,6 +1298,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "reupload_unmatched_identifiers": [],
             "stage": "submission",
             "status": "finished",
+            "submission_stopped": false,
             "total_count": 100,
             "updated_at": "2021-07-15T18:18:17"
           }

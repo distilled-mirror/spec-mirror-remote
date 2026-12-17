@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T08:46:32.000Z
+updatedAt: 2026-12-16T22:35:07.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -1176,6 +1176,11 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                       "skipped_reason"
                     ],
                     "type": "object"
+                  },
+                  "paid_reserve_exceeded": {
+                    "description": "Bulk Statement of Work error rows with a reserve-only marker, across the whole job. Pagination and row filters do not change this count; the estimate may be withheld.",
+                    "minimum": 0,
+                    "type": "integer"
                   },
                   "team_member_counts": {
                     "additionalProperties": false,

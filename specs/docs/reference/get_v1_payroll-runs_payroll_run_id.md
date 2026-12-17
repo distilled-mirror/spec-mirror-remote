@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T08:47:31.000Z
+updatedAt: 2026-12-16T14:53:04.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -249,7 +249,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "type": "object"
           },
           "payslip_id": {
-            "description": "The unique identifier of the employee's payslip for this payroll run. Null when the payroll run is still in `preparing` or `processing` status and payslips have not yet been generated.",
+            "description": "The unique identifier of the employee's payslip for this payroll run. Null when the payroll run is still in `preparing` or `processing` status and payslips have not yet been generated. For a test payroll (type `parallel`), the ID is returned, but `GET /v1/payslips` does not return the payslip and the payslip download endpoints answer 404, except when role data scopes apply and the user the token acts for has no access to the legal entity of the payroll run.",
             "format": "uuid",
             "nullable": true,
             "type": "string"
@@ -762,7 +762,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "type": "integer"
           },
           "type": {
-            "description": "The type of payroll run.\n\n- `main`: The regular recurring payroll for the period.\n- `one_off`: An ad-hoc payroll run outside the regular cycle, typically for off-cycle payments.\n- `pro_forma`: A simulated payroll run used for cost estimation purposes. Not actually processed.\n- `tax_documents`: A payroll run for generating tax-related documents only.\n- `year_end_reports`: A year-end run holding employees' year-end tax documents (e.g. T4, RL-1).\n- `employer_year_end_reports`: A year-end run holding company-level reports for the employer to review and approve. Global Payroll only.\n- `expenses`: A payroll run dedicated to reimbursing approved expenses.\n- `parallel`: A supplementary payroll run that runs alongside the main payroll for the same period.\n",
+            "description": "The type of payroll run.\n\n- `main`: The regular recurring payroll for the period.\n- `one_off`: An ad-hoc payroll run outside the regular cycle, typically for off-cycle payments.\n- `pro_forma`: A simulated payroll run used for cost estimation purposes. Not actually processed.\n- `tax_documents`: A payroll run for generating tax-related documents only.\n- `year_end_reports`: A year-end run holding employees' year-end tax documents (e.g. T4, RL-1).\n- `employer_year_end_reports`: A year-end run holding company-level reports for the employer to review and approve. Global Payroll only.\n- `expenses`: A payroll run dedicated to reimbursing approved expenses.\n- `parallel`: A test payroll that runs alongside the main payroll for the same period. Its payslips are not available through the `/v1/payslips` endpoints, except when role data scopes apply and the user the token acts for has no access to the legal entity of the payroll run.\n",
             "enum": [
               "main",
               "one_off",
@@ -1992,7 +1992,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
     "payslip.released": {
       "post": {
         "deprecated": false,
-        "description": "This event is triggered when a payslip is ready and available for an employee.\n",
+        "description": "This event is triggered when a payslip is ready and available for an employee.\nIt is not sent for payslips of test payrolls (payroll run type `parallel`).\n",
         "operationId": "payslip.released",
         "requestBody": {
           "content": {

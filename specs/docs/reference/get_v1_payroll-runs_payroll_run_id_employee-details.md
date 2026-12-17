@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T08:47:31.000Z
+updatedAt: 2026-12-16T14:53:04.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -314,7 +314,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "type": "object"
           },
           "payslip_id": {
-            "description": "The unique identifier of the employee's payslip for this payroll run. Null when the payroll run is still in `preparing` or `processing` status and payslips have not yet been generated.",
+            "description": "The unique identifier of the employee's payslip for this payroll run. Null when the payroll run is still in `preparing` or `processing` status and payslips have not yet been generated. For a test payroll (type `parallel`), the ID is returned, but `GET /v1/payslips` does not return the payslip and the payslip download endpoints answer 404, except when role data scopes apply and the user the token acts for has no access to the legal entity of the payroll run.",
             "format": "uuid",
             "nullable": true,
             "type": "string"
@@ -1603,7 +1603,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
     "payslip.released": {
       "post": {
         "deprecated": false,
-        "description": "This event is triggered when a payslip is ready and available for an employee.\n",
+        "description": "This event is triggered when a payslip is ready and available for an employee.\nIt is not sent for payslips of test payrolls (payroll run type `parallel`).\n",
         "operationId": "payslip.released",
         "requestBody": {
           "content": {

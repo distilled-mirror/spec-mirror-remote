@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-04-20T21:31:35.000Z
+updatedAt: 2026-12-16T14:53:04.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -7,6 +7,7 @@ agentTools:
 # payslip.released
 
 This event is triggered when a payslip is ready and available for an employee.
+It is not sent for payslips of test payrolls (payroll run type `parallel`).
 
 
 # OpenAPI definition
@@ -162,7 +163,7 @@ This event is triggered when a payslip is ready and available for an employee.
     "payslip.released": {
       "post": {
         "deprecated": false,
-        "description": "This event is triggered when a payslip is ready and available for an employee.\n",
+        "description": "This event is triggered when a payslip is ready and available for an employee.\nIt is not sent for payslips of test payrolls (payroll run type `parallel`).\n",
         "operationId": "payslip.released",
         "requestBody": {
           "content": {

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T08:47:53.000Z
+updatedAt: 2026-12-16T19:26:03.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -187,7 +187,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "$ref": "#/components/schemas/Date"
           },
           "hours": {
-            "description": "The hours taken off on this day. When the employee's work schedule decides the day, leave it out to book the scheduled time. Hours above the scheduled time are rejected, and a day with no scheduled time books 0.",
+            "description": "The hours taken off on this day. When the employee's work schedule decides the day, leave it out\nto use the applicable leave policy's hours and counting rules for each requested date.\nHours above that day's limit are rejected, and a day with no scheduled time books 0.\n",
             "type": "integer"
           }
         },
