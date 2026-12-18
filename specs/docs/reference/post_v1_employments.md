@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T14:10:34.000Z
+updatedAt: 2026-12-17T18:54:26.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -152,6 +152,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "enum": [
               "deu_solutions",
               "deu_aug",
+              "deu_aug_legacy",
               "deu_aug_de3",
               "deu_solutions_legacy",
               "cze_consulting",

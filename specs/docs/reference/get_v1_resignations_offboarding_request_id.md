@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T08:47:08.000Z
+updatedAt: 2026-12-17T11:06:39.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -293,7 +293,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "type": "string"
           },
           "is_offboarding_service_charge_due": {
-            "description": "Whether the offboarding service charge (Non-Termination) applies to this resignation today: true when the charge is effective for the company and no waiver covers it. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line.",
+            "description": "Whether the offboarding service charge (Non-Termination) applies to this resignation: true when, at the moment the resignation was requested, the charge was effective for the company and not waived. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line.",
             "type": "boolean"
           },
           "resignation_date": {
@@ -391,7 +391,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "type": "integer"
           },
           "is_offboarding_service_charge_due": {
-            "description": "Whether the offboarding service charge (Non-Termination) applies to this resignation today: true when the charge is effective for the company and no waiver covers it. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line.",
+            "description": "Whether the offboarding service charge (Non-Termination) applies to this resignation: true when, at the moment the resignation was requested, the charge was effective for the company and not waived. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line.",
             "type": "boolean"
           },
           "paid_timeoffs_breakdown_labels": {

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-17T03:41:14.000Z
+updatedAt: 2026-12-17T04:24:29.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -192,8 +192,8 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                   "resource_not_found",
                   "resource_restricted",
                   "resource_invalid_state",
-                  "request_body_empty",
                   "parameter_value_unknown",
+                  "request_body_empty",
                   "request_internal_server_error",
                   "parameter_one_of_required_missing",
                   "parameter_too_many",

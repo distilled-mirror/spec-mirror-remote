@@ -852,19 +852,19 @@
             "required": false,
             "schema": {
               "enum": [
+                "prefunding_credit_note",
+                "remote_plan_invoice",
+                "payroll_service_invoice",
+                "peo_service_invoice",
                 "reconciliation_invoice",
+                "contractor_management_invoice",
+                "credit_note",
+                "prefunding_invoice",
+                "reconciliation_credit_note",
+                "supplemental_service_invoice",
+                "eor_reserve_credit_note",
                 "supplemental_service_credit_note",
                 "eor_reserve_invoice",
-                "eor_reserve_credit_note",
-                "contractor_management_invoice",
-                "prefunding_credit_note",
-                "payroll_service_invoice",
-                "credit_note",
-                "reconciliation_credit_note",
-                "peo_service_invoice",
-                "supplemental_service_invoice",
-                "remote_plan_invoice",
-                "prefunding_invoice",
                 "cor_service_invoice",
                 "peo_payroll_invoice"
               ],
@@ -4657,7 +4657,7 @@
           },
           {
             "description": "Filters contractor invoice schedules by employment id matching the value.",
-            "example": "e793d712-3e36-4987-b35d-b5c2dccfd249",
+            "example": "36b8d869-c0e9-4993-a25a-5a1ae9288863",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -4963,7 +4963,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "966612ef-2d93-4ee5-a3a5-48f9a894f468",
+            "example": "d1f4bac3-284e-4299-b95c-bb6f1f106f8b",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5057,7 +5057,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "92497986-6c51-4970-a06a-8beb96a1ffce",
+            "example": "e62f1e6a-7254-4c13-83c5-f1e1523c9ca9",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5142,7 +5142,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "4ee8eba6-7dbc-4297-a016-2625f7da7d9b",
+            "example": "156c081d-b487-4fce-abd5-547794a39b98",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5292,7 +5292,7 @@
           },
           {
             "description": "Filters contractor invoices by invoice schedule ID matching the value.",
-            "example": "f74cb52f-ff73-4432-9ade-c7b5efece8d8",
+            "example": "31e37d0f-7c30-4c4b-a040-1c49bbe5c853",
             "in": "query",
             "name": "contractor_invoice_schedule_id",
             "required": false,
@@ -5302,7 +5302,7 @@
           },
           {
             "description": "Filters contractor invoices by the employment ID matching the value. Returns 404 when the employment does not exist or belongs to another company.",
-            "example": "099bd975-b151-4115-ba7d-743dafa45dcc",
+            "example": "01b47e96-c74e-40f8-bfdf-0784c3104e4d",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -5511,7 +5511,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "56a2d3f0-62f8-4338-a828-abfbeafdaf71",
+            "example": "6d883054-b803-439a-bee6-179ef8e418ca",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5587,7 +5587,7 @@
         "parameters": [
           {
             "description": "Contractor invoice identifier",
-            "example": "233d004e-c082-4274-9585-2e5f0472a4da",
+            "example": "8fc52239-818d-4c90-9a8a-5d85722425d7",
             "in": "path",
             "name": "id",
             "required": true,
@@ -14205,7 +14205,7 @@
         "parameters": [
           {
             "description": "Employment identifier",
-            "example": "82531217-25c8-4848-9d21-01530f067167",
+            "example": "2c8cb3fc-3b33-41c3-8671-6c23973b2441",
             "in": "path",
             "name": "employment_id",
             "required": true,
@@ -18417,7 +18417,7 @@
     "/v1/magic-link": {
       "post": {
         "deprecated": false,
-        "description": "Generates a magic link for a passwordless authentication.\nTo create a magic link for a company admin, you need to provide the `user_id` parameter.\nTo create a magic link for an employee, you need to provide the `employment_id` parameter.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage company resources (`company_admin`) | - | Create magic links (`magic_link:write`) |\n| Company-scoped access token (assertion) | Manage company resources (`company_admin`) | - | Create magic links (`magic_link:write`) |",
+        "description": "Generates a magic link for a passwordless authentication.\nTo create a magic link for a company admin, you need to provide the `user_id` parameter.\nTo create a magic link for an employee, you need to provide the `employment_id` parameter.\nAll non-deleted profiles on the user's account must belong to this company.\nWhen the account is not eligible, the request returns 422 and the user must sign in normally.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage company resources (`company_admin`) | - | Create magic links (`magic_link:write`) |\n| Company-scoped access token (assertion) | Manage company resources (`company_admin`) | - | Create magic links (`magic_link:write`) |",
         "operationId": "post_v1_magic-link",
         "requestBody": {
           "content": {
@@ -19220,7 +19220,7 @@
     "/v1/onboarding/employments/{employment_id}/pre-onboarding-requirements": {
       "get": {
         "deprecated": false,
-        "description": "Returns the list of pre-onboarding requirements — both documents (e.g. master service\nagreements, individual labour agreements) and acknowledgements — that must be fulfilled\nbefore the given employment can be onboarded. Each requirement carries its `type`, current\n`status`, and the requirement it `depends_on` (if any).\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:read` and `all:write` work too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employment documents (`employment_documents`) | View documents (`document:read`) | Manage documents (`document:write`) |\n| Company-scoped access token (assertion) | Manage employment documents (`employment_documents`) | View documents (`document:read`) | Manage documents (`document:write`) |\n| Customer API token | Manage employment documents (`employment_documents`) | View documents (`document:read`) | Manage documents (`document:write`) |",
+        "description": "Returns the list of pre-onboarding requirements — documents (e.g. master service\nagreements, individual labour agreements), acknowledgements, right to work checks,\nvisa cost approvals and minimum salary checks — that must be fulfilled before the given\nemployment can be onboarded. Each requirement carries its `type`, current `status`, and\nthe requirement it `depends_on` (if any). Right to work checks and visa cost approvals\nalso report progress in `sub_status`.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:read` and `all:write` work too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employment documents (`employment_documents`) | View documents (`document:read`) | Manage documents (`document:write`) |\n| Company-scoped access token (assertion) | Manage employment documents (`employment_documents`) | View documents (`document:read`) | Manage documents (`document:write`) |\n| Customer API token | Manage employment documents (`employment_documents`) | View documents (`document:read`) | Manage documents (`document:write`) |",
         "operationId": "get_v1_onboarding_employments_employment_id_pre-onboarding-requirements",
         "parameters": [
           {
@@ -32313,19 +32313,19 @@
                     },
                     "billing_document_type": {
                       "enum": [
+                        "prefunding_credit_note",
+                        "remote_plan_invoice",
+                        "payroll_service_invoice",
+                        "peo_service_invoice",
                         "reconciliation_invoice",
+                        "contractor_management_invoice",
+                        "credit_note",
+                        "prefunding_invoice",
+                        "reconciliation_credit_note",
+                        "supplemental_service_invoice",
+                        "eor_reserve_credit_note",
                         "supplemental_service_credit_note",
                         "eor_reserve_invoice",
-                        "eor_reserve_credit_note",
-                        "contractor_management_invoice",
-                        "prefunding_credit_note",
-                        "payroll_service_invoice",
-                        "credit_note",
-                        "reconciliation_credit_note",
-                        "peo_service_invoice",
-                        "supplemental_service_invoice",
-                        "remote_plan_invoice",
-                        "prefunding_invoice",
                         "cor_service_invoice",
                         "peo_payroll_invoice"
                       ],
@@ -32903,7 +32903,8 @@
           },
           "json_schema_params": {
             "additionalProperties": false,
-            "description": "The saved admin-access choice for a GP or EOR bulk offboarding, when enabled.",
+            "deprecated": true,
+            "description": "Deprecated. The bulk employment API never returns this field. It stays in the published schema until a later release removes it.",
             "properties": {
               "company_admin_access": {
                 "enum": [
@@ -32916,7 +32917,9 @@
                 "type": "string"
               }
             },
-            "type": "object"
+            "type": "object",
+            "x-remote-deprecated-on": "2026-12-17",
+            "x-remote-ignored": true
           },
           "status": {
             "description": "  * `draft` - **Deprecated**, the import job data has been uploaded and the job created, but not yet started\n  * `uploaded` - **Deprecated**, replaced by the `draft` status\n  * `in_progress` - Data is actively being imported\n  * `finished` - The import job has finished processing\n  * `failed` - The import job has failed completely, nothing has been imported\n",
@@ -32970,6 +32973,15 @@
           },
           "combine": {
             "$ref": "#/components/schemas/ImportJobCombine"
+          },
+          "file_order": {
+            "description": "File positions in combine order. Null for single-file jobs, open file sets, and jobs closed before file order was stored. Only on a single job's response, not in lists.",
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "nullable": true,
+            "type": "array"
           },
           "inserted_by": {
             "anyOf": [
@@ -33156,7 +33168,7 @@
             "type": "array"
           },
           "files": {
-            "description": "The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists.",
+            "description": "The files added to the job, in position order. Empty for a job that has no files yet. Only on a single job's response, not in lists.",
             "items": {
               "$ref": "#/components/schemas/ImportJobFile"
             },
@@ -33259,7 +33271,7 @@
                 "type": "array"
               },
               "mapping": {
-                "description": "The map of schema fields paths to data columns. In a multi-file import job each data column also has\n`file_position`, and a header that is in several files is mapped once: that column stands for the header\nin every file. A header that one file has more than once is not shared with the other files: each of\nits columns is mapped by itself and stands for no column of another file.\n",
+                "description": "The map of schema field paths to data columns. AI-suggested columns may include `confidence_level`\n(`high`, `medium`, or `low`). In a multi-file import job each data column also has\n`file_position`, and a header that is in several files is mapped once: that column stands for the header\nin every file. A header that one file has more than once is not shared with the other files: each of\nits columns is mapped by itself and stands for no column of another file.\n",
                 "type": "object"
               },
               "source_columns": {
@@ -43260,6 +43272,7 @@
             "enum": [
               "deu_solutions",
               "deu_aug",
+              "deu_aug_legacy",
               "deu_aug_de3",
               "deu_solutions_legacy",
               "cze_consulting",
@@ -43472,7 +43485,7 @@
             "type": "array"
           },
           "is_offboarding_service_charge_waived": {
-            "description": "Whether an active discount fully waives the offboarding service charge (Termination) for this\nemployment. The charge applies to a termination, and to a cancellation before the start date made by\nthe customer.\n\n- `true`: a discount fully waives the charge, so the employer is not charged it on the reconciliation\n  invoice.\n- `false`: no active discount fully waives the charge. Whether the charge applies to a given offboarding\n  is decided separately, so `false` does not guarantee that the employer is charged.\n",
+            "description": "Whether an active discount fully waives the offboarding service charge (Termination) for this\nemployment, for a termination requested now. The charge applies to a termination, and to a cancellation\nbefore the start date made by the customer. An offboarding that is already requested is judged on the\nwaiver active when it was requested, which this field doesn't show.\n\n- `true`: a discount fully waives the charge, so the employer is not charged it on the reconciliation\n  invoice.\n- `false`: no active discount fully waives the charge. Whether the charge applies to a given offboarding\n  is decided separately, so `false` does not guarantee that the employer is charged.\n",
             "example": false,
             "nullable": true,
             "type": "boolean"
@@ -43744,6 +43757,7 @@
             "enum": [
               "deu_solutions",
               "deu_aug",
+              "deu_aug_legacy",
               "deu_aug_de3",
               "deu_solutions_legacy",
               "cze_consulting",
@@ -53222,6 +53236,7 @@
               },
               "description": "Hours worked beyond standard schedule",
               "external_import_code": null,
+              "incentive_types": [],
               "name": "Overtime",
               "slug": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
               "type": "hours"
@@ -56142,6 +56157,7 @@
           },
           "description": "Hours worked beyond standard schedule",
           "external_import_code": null,
+          "incentive_types": [],
           "name": "Overtime",
           "slug": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
           "type": "hours"
@@ -56152,7 +56168,7 @@
             "type": "string"
           },
           "code": {
-            "description": "Code to use in the `code` field of POST /v1/pay-items/bulk",
+            "description": "Pay item code. Global Payroll customers send it in the `code` field of POST /v1/pay-items/bulk.",
             "type": "string"
           },
           "custom_configuration": {
@@ -56167,6 +56183,13 @@
             "description": "Customer-specific code used for bulk import mapping",
             "nullable": true,
             "type": "string"
+          },
+          "incentive_types": {
+            "description": "Incentive types mapped to this pay code in its country. Empty when no incentive type maps to it.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           },
           "name": {
             "description": "Human-readable name of the pay code",
@@ -58212,7 +58235,7 @@
       },
       "PreOnboardingRequirement": {
         "additionalProperties": false,
-        "description": "A pre-onboarding requirement (document, acknowledgement, right to work or visa cost approval) that must be fulfilled before an employee can be onboarded.",
+        "description": "A pre-onboarding requirement (document, acknowledgement, right to work, visa cost approval or minimum salary) that must be fulfilled before an employee can be onboarded.",
         "example": {
           "depends_on_requirement": null,
           "description": "Agreement governing the overall terms of service for the engagement.",
@@ -58268,7 +58291,7 @@
             "type": "string"
           },
           "sub_status": {
-            "description": "Progress inside the requirement's own source, such as the right-to-work check or the customer's decision on the visa cost; null for document and acknowledgement requirements.",
+            "description": "Progress inside the requirement's own source, such as the right-to-work check or the customer's decision on the visa cost; null for document, acknowledgement and minimum salary requirements.",
             "enum": [
               null,
               "not_started",
@@ -58295,7 +58318,8 @@
               "document",
               "acknowledgement",
               "right_to_work",
-              "visa_cost_approval"
+              "visa_cost_approval",
+              "minimum_salary"
             ],
             "type": "string"
           }
@@ -59477,7 +59501,7 @@
             "type": "integer"
           },
           "is_offboarding_service_charge_due": {
-            "description": "Whether the offboarding service charge (Non-Termination) applies to this resignation today: true when the charge is effective for the company and no waiver covers it. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line.",
+            "description": "Whether the offboarding service charge (Non-Termination) applies to this resignation: true when, at the moment the resignation was requested, the charge was effective for the company and not waived. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line.",
             "type": "boolean"
           },
           "paid_timeoffs_breakdown_labels": {
@@ -59659,7 +59683,7 @@
             "type": "string"
           },
           "is_offboarding_service_charge_due": {
-            "description": "Whether the offboarding service charge (Non-Termination) applies to this resignation today: true when the charge is effective for the company and no waiver covers it. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line.",
+            "description": "Whether the offboarding service charge (Non-Termination) applies to this resignation: true when, at the moment the resignation was requested, the charge was effective for the company and not waived. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line.",
             "type": "boolean"
           },
           "resignation_date": {
@@ -59943,8 +59967,8 @@
                   "resource_not_found",
                   "resource_restricted",
                   "resource_invalid_state",
-                  "request_body_empty",
                   "parameter_value_unknown",
+                  "request_body_empty",
                   "request_internal_server_error",
                   "parameter_one_of_required_missing",
                   "parameter_too_many",
@@ -65205,13 +65229,13 @@
               "supplemental_service_credit_note",
               "prefunding_credit_note",
               "reconciliation_credit_note",
-              "eor_reserve_invoice",
-              "eor_reserve_credit_note",
-              "contractor_management_invoice",
-              "payroll_service_invoice",
-              "credit_note",
-              "peo_service_invoice",
               "remote_plan_invoice",
+              "payroll_service_invoice",
+              "peo_service_invoice",
+              "contractor_management_invoice",
+              "credit_note",
+              "eor_reserve_credit_note",
+              "eor_reserve_invoice",
               "cor_service_invoice",
               "peo_payroll_invoice"
             ],

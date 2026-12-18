@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T08:47:31.000Z
+updatedAt: 2026-12-17T11:07:03.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -59,6 +59,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           },
           "description": "Hours worked beyond standard schedule",
           "external_import_code": null,
+          "incentive_types": [],
           "name": "Overtime",
           "slug": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
           "type": "hours"
@@ -69,7 +70,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "type": "string"
           },
           "code": {
-            "description": "Code to use in the `code` field of POST /v1/pay-items/bulk",
+            "description": "Pay item code. Global Payroll customers send it in the `code` field of POST /v1/pay-items/bulk.",
             "type": "string"
           },
           "custom_configuration": {
@@ -84,6 +85,13 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "description": "Customer-specific code used for bulk import mapping",
             "nullable": true,
             "type": "string"
+          },
+          "incentive_types": {
+            "description": "Incentive types mapped to this pay code in its country. Empty when no incentive type maps to it.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           },
           "name": {
             "description": "Human-readable name of the pay code",
@@ -150,6 +158,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
               },
               "description": "Hours worked beyond standard schedule",
               "external_import_code": null,
+              "incentive_types": [],
               "name": "Overtime",
               "slug": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
               "type": "hours"

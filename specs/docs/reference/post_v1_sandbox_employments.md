@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T14:11:47.000Z
+updatedAt: 2026-12-17T18:55:37.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -121,6 +121,7 @@ This endpoint accepts any one of the following token types:
             "enum": [
               "deu_solutions",
               "deu_aug",
+              "deu_aug_legacy",
               "deu_aug_de3",
               "deu_solutions_legacy",
               "cze_consulting",

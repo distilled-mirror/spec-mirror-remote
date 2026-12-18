@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-16T19:24:37.000Z
+updatedAt: 2026-12-17T21:06:48.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -529,7 +529,8 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           },
           "json_schema_params": {
             "additionalProperties": false,
-            "description": "The saved admin-access choice for a GP or EOR bulk offboarding, when enabled.",
+            "deprecated": true,
+            "description": "Deprecated. The bulk employment API never returns this field. It stays in the published schema until a later release removes it.",
             "properties": {
               "company_admin_access": {
                 "enum": [
@@ -542,7 +543,9 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                 "type": "string"
               }
             },
-            "type": "object"
+            "type": "object",
+            "x-remote-deprecated-on": "2026-12-17",
+            "x-remote-ignored": true
           },
           "status": {
             "description": "  * `draft` - **Deprecated**, the import job data has been uploaded and the job created, but not yet started\n  * `uploaded` - **Deprecated**, replaced by the `draft` status\n  * `in_progress` - Data is actively being imported\n  * `finished` - The import job has finished processing\n  * `failed` - The import job has failed completely, nothing has been imported\n",
@@ -596,6 +599,15 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           },
           "combine": {
             "$ref": "#/components/schemas/ImportJobCombine"
+          },
+          "file_order": {
+            "description": "File positions in combine order. Null for single-file jobs, open file sets, and jobs closed before file order was stored. Only on a single job's response, not in lists.",
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "nullable": true,
+            "type": "array"
           },
           "inserted_by": {
             "anyOf": [
@@ -782,7 +794,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "type": "array"
           },
           "files": {
-            "description": "The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists.",
+            "description": "The files added to the job, in position order. Empty for a job that has no files yet. Only on a single job's response, not in lists.",
             "items": {
               "$ref": "#/components/schemas/ImportJobFile"
             },
@@ -885,7 +897,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                 "type": "array"
               },
               "mapping": {
-                "description": "The map of schema fields paths to data columns. In a multi-file import job each data column also has\n`file_position`, and a header that is in several files is mapped once: that column stands for the header\nin every file. A header that one file has more than once is not shared with the other files: each of\nits columns is mapped by itself and stands for no column of another file.\n",
+                "description": "The map of schema field paths to data columns. AI-suggested columns may include `confidence_level`\n(`high`, `medium`, or `low`). In a multi-file import job each data column also has\n`file_position`, and a header that is in several files is mapped once: that column stands for the header\nin every file. A header that one file has more than once is not shared with the other files: each of\nits columns is mapped by itself and stands for no column of another file.\n",
                 "type": "object"
               },
               "source_columns": {

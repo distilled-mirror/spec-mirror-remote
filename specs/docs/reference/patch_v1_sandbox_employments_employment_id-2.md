@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T14:11:47.000Z
+updatedAt: 2026-12-17T18:55:37.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -220,6 +220,7 @@ This endpoint accepts any one of the following token types:
             "enum": [
               "deu_solutions",
               "deu_aug",
+              "deu_aug_legacy",
               "deu_aug_de3",
               "deu_solutions_legacy",
               "cze_consulting",
@@ -432,7 +433,7 @@ This endpoint accepts any one of the following token types:
             "type": "array"
           },
           "is_offboarding_service_charge_waived": {
-            "description": "Whether an active discount fully waives the offboarding service charge (Termination) for this\nemployment. The charge applies to a termination, and to a cancellation before the start date made by\nthe customer.\n\n- `true`: a discount fully waives the charge, so the employer is not charged it on the reconciliation\n  invoice.\n- `false`: no active discount fully waives the charge. Whether the charge applies to a given offboarding\n  is decided separately, so `false` does not guarantee that the employer is charged.\n",
+            "description": "Whether an active discount fully waives the offboarding service charge (Termination) for this\nemployment, for a termination requested now. The charge applies to a termination, and to a cancellation\nbefore the start date made by the customer. An offboarding that is already requested is judged on the\nwaiver active when it was requested, which this field doesn't show.\n\n- `true`: a discount fully waives the charge, so the employer is not charged it on the reconciliation\n  invoice.\n- `false`: no active discount fully waives the charge. Whether the charge applies to a given offboarding\n  is decided separately, so `false` does not guarantee that the employer is charged.\n",
             "example": false,
             "nullable": true,
             "type": "boolean"
