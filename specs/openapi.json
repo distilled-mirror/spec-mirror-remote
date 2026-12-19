@@ -852,21 +852,21 @@
             "required": false,
             "schema": {
               "enum": [
-                "prefunding_credit_note",
-                "remote_plan_invoice",
-                "payroll_service_invoice",
                 "peo_service_invoice",
-                "reconciliation_invoice",
-                "contractor_management_invoice",
                 "credit_note",
-                "prefunding_invoice",
-                "reconciliation_credit_note",
-                "supplemental_service_invoice",
                 "eor_reserve_credit_note",
+                "cor_service_invoice",
+                "reconciliation_credit_note",
+                "contractor_management_invoice",
+                "reconciliation_invoice",
+                "supplemental_service_invoice",
+                "payroll_service_invoice",
+                "prefunding_credit_note",
                 "supplemental_service_credit_note",
                 "eor_reserve_invoice",
-                "cor_service_invoice",
-                "peo_payroll_invoice"
+                "peo_payroll_invoice",
+                "prefunding_invoice",
+                "remote_plan_invoice"
               ],
               "type": "string"
             }
@@ -4657,7 +4657,7 @@
           },
           {
             "description": "Filters contractor invoice schedules by employment id matching the value.",
-            "example": "36b8d869-c0e9-4993-a25a-5a1ae9288863",
+            "example": "ced499be-a30f-4ab7-afca-1936f0602b36",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -4963,7 +4963,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "d1f4bac3-284e-4299-b95c-bb6f1f106f8b",
+            "example": "10891603-8639-41fa-92b9-2ac7b4418a6d",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5057,7 +5057,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "e62f1e6a-7254-4c13-83c5-f1e1523c9ca9",
+            "example": "dc34dff6-69bc-425e-ab6c-dcf2e3f281e5",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5142,7 +5142,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "156c081d-b487-4fce-abd5-547794a39b98",
+            "example": "2a5edb5f-d563-4b08-a9b6-4343e49c2771",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5292,7 +5292,7 @@
           },
           {
             "description": "Filters contractor invoices by invoice schedule ID matching the value.",
-            "example": "31e37d0f-7c30-4c4b-a040-1c49bbe5c853",
+            "example": "4b3c0a4c-b55e-4cb3-abd4-9aaa980caa44",
             "in": "query",
             "name": "contractor_invoice_schedule_id",
             "required": false,
@@ -5302,7 +5302,7 @@
           },
           {
             "description": "Filters contractor invoices by the employment ID matching the value. Returns 404 when the employment does not exist or belongs to another company.",
-            "example": "01b47e96-c74e-40f8-bfdf-0784c3104e4d",
+            "example": "14f5df4e-4c28-4f5c-b5ad-ded620eb9ea1",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -5511,7 +5511,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "6d883054-b803-439a-bee6-179ef8e418ca",
+            "example": "bf3f64b7-d04a-4309-9ec1-0315afb288c0",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5587,7 +5587,7 @@
         "parameters": [
           {
             "description": "Contractor invoice identifier",
-            "example": "8fc52239-818d-4c90-9a8a-5d85722425d7",
+            "example": "b1d3c689-a811-4e6d-90fd-dff02a58ef65",
             "in": "path",
             "name": "id",
             "required": true,
@@ -14205,7 +14205,7 @@
         "parameters": [
           {
             "description": "Employment identifier",
-            "example": "2c8cb3fc-3b33-41c3-8671-6c23973b2441",
+            "example": "a6f8d5ae-95d5-4a62-bf32-3bc6c2f70a95",
             "in": "path",
             "name": "employment_id",
             "required": true,
@@ -26608,7 +26608,7 @@
     "/v1/timesheets/{timesheet_id}/send-back": {
       "post": {
         "deprecated": false,
-        "description": "Sends the given timesheet back to the employee for review or modification.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage timeoffs (`time_and_attendance`) | - | Manage timesheets (`timesheet:write`) |\n| Company-scoped access token (assertion) | Manage timeoffs (`time_and_attendance`) | - | Manage timesheets (`timesheet:write`) |\n| Customer API token | Manage timeoffs (`time_and_attendance`) | - | Manage timesheets (`timesheet:write`) |",
+        "description": "Sends the given timesheet back to the employee for review or modification.\n\nReturns `422` with `field_errors` code `resource_invalid_state` when an approved timesheet's\nleftover overtime was swept to payroll after its TOIL cycle ended and is already linked to a\npayroll run.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage timeoffs (`time_and_attendance`) | - | Manage timesheets (`timesheet:write`) |\n| Company-scoped access token (assertion) | Manage timeoffs (`time_and_attendance`) | - | Manage timesheets (`timesheet:write`) |\n| Customer API token | Manage timeoffs (`time_and_attendance`) | - | Manage timesheets (`timesheet:write`) |",
         "operationId": "post_v1_timesheets_timesheet_id_send-back",
         "parameters": [
           {
@@ -28287,7 +28287,7 @@
     "/v2/employments/{employment_id}/bank-account-details": {
       "put": {
         "deprecated": false,
-        "description": "Sets the employee's default bank account. Use it for active employees too, including Global Payroll\nemployees: it is how you change an active employee's bank details through the API.\n\n**Which fields to send.** Fetch the fields for the employee's country from the\n[Show form schema](#tag/Countries/operation/get_v1_countries_country_code_form) endpoint. Pass the form\n`bank_account_details` for EOR employees and `global_payroll_bank_account_details` for Global Payroll\nemployees.\n\n**The call replaces the bank details as a whole.** It sets the bank details of the employee's default\nbank account to exactly what you send. Bank details you leave out are cleared, so send every field each\ntime, not only the ones that changed. Other bank accounts the employee has are not changed.\n\nIf the employee has no bank account yet, the call creates one and makes it the default. If the employee\nhas bank accounts but none of them is the default, the call adds a new account that is not the default.\n\n**When a new account waits for approval.** When Remote pays the employee's salary itself (Remote\nPayment Service, or US Global Payroll paid by Remote), a bank account created through this endpoint\nwaits until a customer admin approves it in Remote. Changing an existing account keeps its approval\nstatus, except a US dollar account of an EOR employee in Colombia, which goes back to Remote for a check.\n\n**Errors you can get:**\n- 422 when the employee's bank account is under compliance review. Try again once the review is done.\n- 422 when the account holder doesn't match the employee's legal name. Remote checks this for some\n  Global Payroll employees and contractors, depending on how they're paid.\n- 422 when the fields don't pass the country's form, with the fields that failed.\n- 422 for a contractor who has no billing address yet.\n- 403 when the user the token acts for isn't allowed to manage this employee, or when Remote has frozen\n  the employee's data. Nothing changes. Contact Remote support if you think the freeze is an error.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
+        "description": "Sets the employee's default bank account. Use it for active employees too, including Global Payroll\nemployees: it is how you change an active employee's bank details through the API.\n\n**Which fields to send.** Fetch the fields for the employee's country from the\n[Show form schema](#tag/Countries/operation/get_v1_countries_country_code_form) endpoint. Pass the form\n`bank_account_details` for EOR employees and `global_payroll_bank_account_details` for Global Payroll\nemployees.\n\n**The call replaces the bank details as a whole.** It sets the bank details of the employee's default\nbank account to exactly what you send. Bank details you leave out are cleared, so send every field each\ntime, not only the ones that changed. Other bank accounts the employee has are not changed.\n\nIf the employee has no default bank account, the call creates one and makes it the default. This also\napplies when the employee has other bank accounts but none of them is the default: those accounts are not\nchanged, and later calls update the new default account.\n\n**When a new account waits for approval.** When Remote pays the employee's salary itself (Remote\nPayment Service, or US Global Payroll paid by Remote), a bank account created through this endpoint\nwaits until a customer admin approves it in Remote. Changing an existing account keeps its approval\nstatus, except a US dollar account of an EOR employee in Colombia, which goes back to Remote for a check.\n\n**Errors you can get:**\n- 422 when the employee's bank account is under compliance review. Try again once the review is done.\n- 422 when the account holder doesn't match the employee's legal name. Remote checks this for some\n  Global Payroll employees and contractors, depending on how they're paid.\n- 422 when the fields don't pass the country's form, with the fields that failed.\n- 422 for a contractor who has no billing address yet.\n- 403 when the user the token acts for isn't allowed to manage this employee, or when Remote has frozen\n  the employee's data. Nothing changes. Contact Remote support if you think the freeze is an error.\n\nThis endpoint requires and returns country-specific data. The exact required and returned fields will\nvary depending on which country the employment is in. To see the list of parameters for each country,\nsee the **Show form schema** endpoint under the [Countries](#tag/Countries) category.\n\nPlease note that the compliance requirements for each country are subject to change according to local\nlaws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid\ncompliance issues and to have the latest version of a country requirements.\n\nIf you are using this endpoint to build an integration, make sure you are dynamically collecting or\ndisplaying the latest parameters for each country by querying the _\"Show form schema\"_ endpoint.\n\nFor more information on JSON Schemas, see the **How JSON Schemas work** documentation.\n\nTo learn how you can dynamically generate forms to display in your UI, see the documentation for\nthe [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Company-scoped access token (assertion) | Manage employments (`employments`) | - | Manage employments (`employment:write`) |\n| Customer API token | Manage employments (`employments`) | - | Manage employments (`employment:write`) |",
         "operationId": "put_v2_employments_employment_id_bank-account-details",
         "parameters": [
           {
@@ -32313,21 +32313,21 @@
                     },
                     "billing_document_type": {
                       "enum": [
-                        "prefunding_credit_note",
-                        "remote_plan_invoice",
-                        "payroll_service_invoice",
                         "peo_service_invoice",
-                        "reconciliation_invoice",
-                        "contractor_management_invoice",
                         "credit_note",
-                        "prefunding_invoice",
-                        "reconciliation_credit_note",
-                        "supplemental_service_invoice",
                         "eor_reserve_credit_note",
+                        "cor_service_invoice",
+                        "reconciliation_credit_note",
+                        "contractor_management_invoice",
+                        "reconciliation_invoice",
+                        "supplemental_service_invoice",
+                        "payroll_service_invoice",
+                        "prefunding_credit_note",
                         "supplemental_service_credit_note",
                         "eor_reserve_invoice",
-                        "cor_service_invoice",
-                        "peo_payroll_invoice"
+                        "peo_payroll_invoice",
+                        "prefunding_invoice",
+                        "remote_plan_invoice"
                       ],
                       "type": "string"
                     },
@@ -65229,15 +65229,15 @@
               "supplemental_service_credit_note",
               "prefunding_credit_note",
               "reconciliation_credit_note",
-              "remote_plan_invoice",
-              "payroll_service_invoice",
               "peo_service_invoice",
-              "contractor_management_invoice",
               "credit_note",
               "eor_reserve_credit_note",
-              "eor_reserve_invoice",
               "cor_service_invoice",
-              "peo_payroll_invoice"
+              "contractor_management_invoice",
+              "payroll_service_invoice",
+              "eor_reserve_invoice",
+              "peo_payroll_invoice",
+              "remote_plan_invoice"
             ],
             "type": "string"
           },
