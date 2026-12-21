@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-18T19:49:48.000Z
+updatedAt: 2026-12-20T07:04:02.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -187,15 +187,15 @@ This event is triggered when a new billing document is issued to the company.
                       "supplemental_service_credit_note",
                       "prefunding_credit_note",
                       "reconciliation_credit_note",
-                      "peo_service_invoice",
-                      "credit_note",
-                      "eor_reserve_credit_note",
-                      "cor_service_invoice",
-                      "contractor_management_invoice",
-                      "payroll_service_invoice",
                       "eor_reserve_invoice",
+                      "credit_note",
+                      "contractor_management_invoice",
+                      "remote_plan_invoice",
+                      "cor_service_invoice",
+                      "payroll_service_invoice",
                       "peo_payroll_invoice",
-                      "remote_plan_invoice"
+                      "eor_reserve_credit_note",
+                      "peo_service_invoice"
                     ],
                     "type": "string"
                   },

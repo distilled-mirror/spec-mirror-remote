@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-18T19:50:13.000Z
+updatedAt: 2026-12-20T07:04:25.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -669,7 +669,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "parameters": [
           {
             "description": "Employment identifier",
-            "example": "a6f8d5ae-95d5-4a62-bf32-3bc6c2f70a95",
+            "example": "fbebbbfa-8041-4055-a596-b4611ec89bbc",
             "in": "path",
             "name": "employment_id",
             "required": true,
