@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-12-15T08:47:31.000Z
+updatedAt: 2026-12-22T10:05:30.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
 
 # Download a GL report
 
-Downloads the generated GL report as a CSV file. The report must have `status: completed` before calling this endpoint.
+Downloads the GL report as a CSV file, served from the file generated when the report completed. A report that is not completed yet answers 422: poll `show` until it is completed, then download; a completed report with no stored file also answers 422, to create a new report. A `status: failed` report answers 400 with its recorded messages or 500, and a report whose file was built for another user answers 404.
 
 ## Authentication
 
@@ -39,6 +39,29 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
         "title": "RawFile",
         "type": "string"
       },
+      "ActionError": {
+        "properties": {
+          "action": {
+            "description": "The action that lead to the error message.",
+            "type": "string"
+          },
+          "code": {
+            "description": "An error code that describes the nature of the error.",
+            "type": "string"
+          },
+          "message": {
+            "description": "A developer friendly error message that gives details on what the error was and how it may be remedied.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "action"
+        ],
+        "title": "ActionError",
+        "type": "object"
+      },
       "NotFoundResponse": {
         "description": "Returned when the requested resource does not exist or is not accessible with the current authentication credentials.",
         "example": {
@@ -51,6 +74,113 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           }
         },
         "title": "NotFoundResponse",
+        "type": "object"
+      },
+      "UnprocessableEntityResponse": {
+        "anyOf": [
+          {
+            "properties": {
+              "errors": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "errors"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "message": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ParameterError"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/ParameterError"
+                    },
+                    "title": "ParameterErrors",
+                    "type": "array"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ActionError"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/ActionError"
+                    },
+                    "title": "ActionErrors",
+                    "type": "array"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "message"
+            ],
+            "type": "object"
+          }
+        ],
+        "example": {
+          "errors": {
+            "some_field": [
+              "is invalid"
+            ]
+          },
+          "message": "Invalid request parameters"
+        },
+        "title": "UnprocessableEntityResponse",
+        "type": "object"
+      },
+      "BadRequestResponse": {
+        "description": "Returned when the request is malformed or contains invalid parameters. The message may be a simple string or a structured object with a code and detailed message.",
+        "example": {
+          "errors": {
+            "cursor": [
+              "is invalid"
+            ]
+          },
+          "message": "Invalid request parameters"
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "message": {
+                "description": "A human-readable error message describing what was wrong with the request.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "message"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "message": {
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "code",
+                  "message"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "object"
+          }
+        ],
+        "title": "BadRequestResponse",
         "type": "object"
       },
       "UnauthorizedResponse": {
@@ -68,6 +198,34 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           "message"
         ],
         "title": "UnauthorizedResponse",
+        "type": "object"
+      },
+      "ParameterError": {
+        "example": {
+          "code": "invalid_param",
+          "message": "Invalid parameter",
+          "param": "employment_id"
+        },
+        "properties": {
+          "code": {
+            "description": "An error code that describes the nature of the error.",
+            "type": "string"
+          },
+          "message": {
+            "description": "A developer friendly error message that gives details on what the error was and how it may be remedied.",
+            "type": "string"
+          },
+          "param": {
+            "description": "The parameter that lead to the error message.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "param"
+        ],
+        "title": "ParameterError",
         "type": "object"
       }
     },
@@ -399,7 +557,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
       "get": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Downloads the generated GL report as a CSV file. The report must have `status: completed` before calling this endpoint.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:read` and `all:write` work too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |\n| Company-scoped access token (assertion) | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |\n| Customer API token | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |",
+        "description": "Downloads the GL report as a CSV file, served from the file generated when the report completed. A report that is not completed yet answers 422: poll `show` until it is completed, then download; a completed report with no stored file also answers 422, to create a new report. A `status: failed` report answers 400 with its recorded messages or 500, and a report whose file was built for another user answers 404.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:read` and `all:write` work too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |\n| Company-scoped access token (assertion) | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |\n| Customer API token | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |",
         "operationId": "get_v1_payroll-runs_payroll_run_id_gl-reports_gl_report_id_download",
         "parameters": [
           {
@@ -434,6 +592,16 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             },
             "description": "Success"
           },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
           "401": {
             "content": {
               "application/json": {
@@ -453,6 +621,16 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
               }
             },
             "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
           }
         },
         "security": [

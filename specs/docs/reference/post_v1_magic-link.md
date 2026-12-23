@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-17T09:36:06.000Z
+updatedAt: 2026-12-22T17:01:52.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -9,7 +9,11 @@ agentTools:
 Generates a magic link for a passwordless authentication.
 To create a magic link for a company admin, you need to provide the `user_id` parameter.
 To create a magic link for an employee, you need to provide the `employment_id` parameter.
-All non-deleted profiles on the user's account must belong to this company.
+All non-deleted profiles on the user's account must belong to this company, unless Remote has
+enabled multi-company magic links for the person signing in and the password login for this
+profile's email is active with a password and a confirmed email. Such a link then signs in only after the person
+passes a second factor (authenticator code, app approval or a code emailed to the sign-in
+address).
 When the account is not eligible, the request returns 422 and the user must sign in normally.
 
 ## Authentication
@@ -549,7 +553,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
       "post": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Generates a magic link for a passwordless authentication.\nTo create a magic link for a company admin, you need to provide the `user_id` parameter.\nTo create a magic link for an employee, you need to provide the `employment_id` parameter.\nAll non-deleted profiles on the user's account must belong to this company.\nWhen the account is not eligible, the request returns 422 and the user must sign in normally.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage company resources (`company_admin`) | - | Create magic links (`magic_link:write`) |\n| Company-scoped access token (assertion) | Manage company resources (`company_admin`) | - | Create magic links (`magic_link:write`) |",
+        "description": "Generates a magic link for a passwordless authentication.\nTo create a magic link for a company admin, you need to provide the `user_id` parameter.\nTo create a magic link for an employee, you need to provide the `employment_id` parameter.\nAll non-deleted profiles on the user's account must belong to this company, unless Remote has\nenabled multi-company magic links for the person signing in and the password login for this\nprofile's email is active with a password and a confirmed email. Such a link then signs in only after the person\npasses a second factor (authenticator code, app approval or a code emailed to the sign-in\naddress).\nWhen the account is not eligible, the request returns 422 and the user must sign in normally.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage company resources (`company_admin`) | - | Create magic links (`magic_link:write`) |\n| Company-scoped access token (assertion) | Manage company resources (`company_admin`) | - | Create magic links (`magic_link:write`) |",
         "operationId": "post_v1_magic-link",
         "parameters": [
           {

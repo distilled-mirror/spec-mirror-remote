@@ -852,21 +852,21 @@
             "required": false,
             "schema": {
               "enum": [
-                "supplemental_service_credit_note",
-                "eor_reserve_invoice",
-                "cor_service_invoice",
-                "reconciliation_invoice",
                 "credit_note",
-                "supplemental_service_invoice",
-                "prefunding_invoice",
-                "remote_plan_invoice",
-                "eor_reserve_credit_note",
-                "payroll_service_invoice",
-                "contractor_management_invoice",
+                "supplemental_service_credit_note",
                 "prefunding_credit_note",
+                "payroll_service_invoice",
+                "supplemental_service_invoice",
                 "reconciliation_credit_note",
-                "peo_service_invoice",
-                "peo_payroll_invoice"
+                "eor_reserve_invoice",
+                "prefunding_invoice",
+                "eor_reserve_credit_note",
+                "contractor_management_invoice",
+                "remote_plan_invoice",
+                "peo_payroll_invoice",
+                "reconciliation_invoice",
+                "cor_service_invoice",
+                "peo_service_invoice"
               ],
               "type": "string"
             }
@@ -4657,7 +4657,7 @@
           },
           {
             "description": "Filters contractor invoice schedules by employment id matching the value.",
-            "example": "2ca38cbd-3721-4ef3-b6ad-fd81447e0c29",
+            "example": "9372a4a9-9277-4307-87f8-2f026abe5ae7",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -4963,7 +4963,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "2f4bd916-f355-4508-8200-cf093bb7c7a3",
+            "example": "766aa697-ead5-4ef4-bd87-81919fb3113a",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5057,7 +5057,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "3f5fc898-3fa0-47ae-a973-fd8bf333f85c",
+            "example": "d90bbee0-8fbc-4d98-b853-b1b1f2c5d960",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5142,7 +5142,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "2a33952f-5fc5-4c16-acb3-30a22c5731be",
+            "example": "6422ca8b-b8f9-4639-bd51-99e44511d286",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5292,7 +5292,7 @@
           },
           {
             "description": "Filters contractor invoices by invoice schedule ID matching the value.",
-            "example": "23626e66-5628-42ee-b8da-e04a75d9044c",
+            "example": "f2d6f3cb-c2ca-4f13-9381-0392d7d2f7d0",
             "in": "query",
             "name": "contractor_invoice_schedule_id",
             "required": false,
@@ -5302,7 +5302,7 @@
           },
           {
             "description": "Filters contractor invoices by the employment ID matching the value. Returns 404 when the employment does not exist or belongs to another company.",
-            "example": "243e939a-7fe9-4ba2-9859-f7fcda03f31f",
+            "example": "a0ea5609-ae4e-464d-8a18-c326b848fdde",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -5511,7 +5511,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "65efa77b-8a44-4d0b-948f-a01a510d414a",
+            "example": "d175e96f-3191-402e-a7c1-9850bdb44a5b",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5587,7 +5587,7 @@
         "parameters": [
           {
             "description": "Contractor invoice identifier",
-            "example": "69bb7c28-4a74-43fd-a217-751d5eb252f4",
+            "example": "195d2349-3c01-4631-b671-1bab64975f2b",
             "in": "path",
             "name": "id",
             "required": true,
@@ -14205,7 +14205,7 @@
         "parameters": [
           {
             "description": "Employment identifier",
-            "example": "ce332f6f-aa74-4c7a-8410-e0a2dc64b09b",
+            "example": "8257240a-f412-4efd-ab32-807c9a17fef7",
             "in": "path",
             "name": "employment_id",
             "required": true,
@@ -18417,7 +18417,7 @@
     "/v1/magic-link": {
       "post": {
         "deprecated": false,
-        "description": "Generates a magic link for a passwordless authentication.\nTo create a magic link for a company admin, you need to provide the `user_id` parameter.\nTo create a magic link for an employee, you need to provide the `employment_id` parameter.\nAll non-deleted profiles on the user's account must belong to this company.\nWhen the account is not eligible, the request returns 422 and the user must sign in normally.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage company resources (`company_admin`) | - | Create magic links (`magic_link:write`) |\n| Company-scoped access token (assertion) | Manage company resources (`company_admin`) | - | Create magic links (`magic_link:write`) |",
+        "description": "Generates a magic link for a passwordless authentication.\nTo create a magic link for a company admin, you need to provide the `user_id` parameter.\nTo create a magic link for an employee, you need to provide the `employment_id` parameter.\nAll non-deleted profiles on the user's account must belong to this company, unless Remote has\nenabled multi-company magic links for the person signing in and the password login for this\nprofile's email is active with a password and a confirmed email. Such a link then signs in only after the person\npasses a second factor (authenticator code, app approval or a code emailed to the sign-in\naddress).\nWhen the account is not eligible, the request returns 422 and the user must sign in normally.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage company resources (`company_admin`) | - | Create magic links (`magic_link:write`) |\n| Company-scoped access token (assertion) | Manage company resources (`company_admin`) | - | Create magic links (`magic_link:write`) |",
         "operationId": "post_v1_magic-link",
         "requestBody": {
           "content": {
@@ -20567,7 +20567,7 @@
     "/v1/payroll-runs/{payroll_run_id}/gl-reports/{gl_report_id}/download": {
       "get": {
         "deprecated": false,
-        "description": "Downloads the generated GL report as a CSV file. The report must have `status: completed` before calling this endpoint.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:read` and `all:write` work too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |\n| Company-scoped access token (assertion) | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |\n| Customer API token | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |",
+        "description": "Downloads the GL report as a CSV file, served from the file generated when the report completed. A report that is not completed yet answers 422: poll `show` until it is completed, then download; a completed report with no stored file also answers 422, to create a new report. A `status: failed` report answers 400 with its recorded messages or 500, and a report whose file was built for another user answers 404.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n- **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Customer API token** (`CustomerAPIToken`) — generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:read` and `all:write` work too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Company-scoped access token | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |\n| Company-scoped access token (assertion) | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |\n| Customer API token | Manage payroll runs (`payroll`) | View payroll runs (`payroll_run:read`) | - |",
         "operationId": "get_v1_payroll-runs_payroll_run_id_gl-reports_gl_report_id_download",
         "parameters": [
           {
@@ -20602,6 +20602,16 @@
             },
             "description": "Success"
           },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
           "401": {
             "content": {
               "application/json": {
@@ -20621,6 +20631,16 @@
               }
             },
             "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnprocessableEntityResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
           }
         },
         "summary": "Download a GL report",
@@ -32313,21 +32333,21 @@
                     },
                     "billing_document_type": {
                       "enum": [
-                        "supplemental_service_credit_note",
-                        "eor_reserve_invoice",
-                        "cor_service_invoice",
-                        "reconciliation_invoice",
                         "credit_note",
-                        "supplemental_service_invoice",
-                        "prefunding_invoice",
-                        "remote_plan_invoice",
-                        "eor_reserve_credit_note",
-                        "payroll_service_invoice",
-                        "contractor_management_invoice",
+                        "supplemental_service_credit_note",
                         "prefunding_credit_note",
+                        "payroll_service_invoice",
+                        "supplemental_service_invoice",
                         "reconciliation_credit_note",
-                        "peo_service_invoice",
-                        "peo_payroll_invoice"
+                        "eor_reserve_invoice",
+                        "prefunding_invoice",
+                        "eor_reserve_credit_note",
+                        "contractor_management_invoice",
+                        "remote_plan_invoice",
+                        "peo_payroll_invoice",
+                        "reconciliation_invoice",
+                        "cor_service_invoice",
+                        "peo_service_invoice"
                       ],
                       "type": "string"
                     },
@@ -65229,15 +65249,15 @@
               "supplemental_service_credit_note",
               "prefunding_credit_note",
               "reconciliation_credit_note",
-              "eor_reserve_invoice",
-              "cor_service_invoice",
               "credit_note",
-              "remote_plan_invoice",
-              "eor_reserve_credit_note",
               "payroll_service_invoice",
+              "eor_reserve_invoice",
+              "eor_reserve_credit_note",
               "contractor_management_invoice",
-              "peo_service_invoice",
-              "peo_payroll_invoice"
+              "remote_plan_invoice",
+              "peo_payroll_invoice",
+              "cor_service_invoice",
+              "peo_service_invoice"
             ],
             "type": "string"
           },
