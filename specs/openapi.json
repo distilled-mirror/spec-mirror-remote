@@ -852,21 +852,21 @@
             "required": false,
             "schema": {
               "enum": [
-                "credit_note",
-                "supplemental_service_credit_note",
-                "prefunding_credit_note",
-                "payroll_service_invoice",
-                "supplemental_service_invoice",
-                "reconciliation_credit_note",
-                "eor_reserve_invoice",
-                "prefunding_invoice",
-                "eor_reserve_credit_note",
-                "contractor_management_invoice",
                 "remote_plan_invoice",
-                "peo_payroll_invoice",
-                "reconciliation_invoice",
+                "prefunding_invoice",
                 "cor_service_invoice",
-                "peo_service_invoice"
+                "supplemental_service_credit_note",
+                "credit_note",
+                "peo_payroll_invoice",
+                "payroll_service_invoice",
+                "reconciliation_invoice",
+                "peo_service_invoice",
+                "supplemental_service_invoice",
+                "eor_reserve_invoice",
+                "contractor_management_invoice",
+                "eor_reserve_credit_note",
+                "reconciliation_credit_note",
+                "prefunding_credit_note"
               ],
               "type": "string"
             }
@@ -4657,7 +4657,7 @@
           },
           {
             "description": "Filters contractor invoice schedules by employment id matching the value.",
-            "example": "9372a4a9-9277-4307-87f8-2f026abe5ae7",
+            "example": "3ef232bb-c15a-449e-8079-3f3718cef9b6",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -4963,7 +4963,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "766aa697-ead5-4ef4-bd87-81919fb3113a",
+            "example": "831695fb-94b2-42b6-84f9-74fa7e6e54b5",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5057,7 +5057,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "d90bbee0-8fbc-4d98-b853-b1b1f2c5d960",
+            "example": "e3a28df0-f50c-484e-93ac-1cb0650ba5bc",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5142,7 +5142,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "6422ca8b-b8f9-4639-bd51-99e44511d286",
+            "example": "c43bbb2b-de23-40d5-84b0-49622ffce67e",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5292,7 +5292,7 @@
           },
           {
             "description": "Filters contractor invoices by invoice schedule ID matching the value.",
-            "example": "f2d6f3cb-c2ca-4f13-9381-0392d7d2f7d0",
+            "example": "5e12787d-c4c8-4c2e-a7dc-d3219f7ae1e0",
             "in": "query",
             "name": "contractor_invoice_schedule_id",
             "required": false,
@@ -5302,7 +5302,7 @@
           },
           {
             "description": "Filters contractor invoices by the employment ID matching the value. Returns 404 when the employment does not exist or belongs to another company.",
-            "example": "a0ea5609-ae4e-464d-8a18-c326b848fdde",
+            "example": "cb383a86-d782-411b-a713-f996f5f1cd9e",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -5511,7 +5511,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "d175e96f-3191-402e-a7c1-9850bdb44a5b",
+            "example": "53632f86-1083-4ab4-89e3-5494f52027df",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5587,7 +5587,7 @@
         "parameters": [
           {
             "description": "Contractor invoice identifier",
-            "example": "195d2349-3c01-4631-b671-1bab64975f2b",
+            "example": "e6dcd9f9-baf7-43b0-a7d9-65f7ec2cece1",
             "in": "path",
             "name": "id",
             "required": true,
@@ -14205,7 +14205,7 @@
         "parameters": [
           {
             "description": "Employment identifier",
-            "example": "8257240a-f412-4efd-ab32-807c9a17fef7",
+            "example": "85e5866e-e3a7-4de4-8a54-439be9e502df",
             "in": "path",
             "name": "employment_id",
             "required": true,
@@ -30186,8 +30186,8 @@
                 "rps",
                 "secondary_reports",
                 "direct_reports",
-                "employment_countries",
                 "direct_and_indirect_reports",
+                "employment_countries",
                 "employment_departments",
                 "employment_company_structure_nodes",
                 "onboarding_reports",
@@ -32333,21 +32333,21 @@
                     },
                     "billing_document_type": {
                       "enum": [
-                        "credit_note",
-                        "supplemental_service_credit_note",
-                        "prefunding_credit_note",
-                        "payroll_service_invoice",
-                        "supplemental_service_invoice",
-                        "reconciliation_credit_note",
-                        "eor_reserve_invoice",
-                        "prefunding_invoice",
-                        "eor_reserve_credit_note",
-                        "contractor_management_invoice",
                         "remote_plan_invoice",
-                        "peo_payroll_invoice",
-                        "reconciliation_invoice",
+                        "prefunding_invoice",
                         "cor_service_invoice",
-                        "peo_service_invoice"
+                        "supplemental_service_credit_note",
+                        "credit_note",
+                        "peo_payroll_invoice",
+                        "payroll_service_invoice",
+                        "reconciliation_invoice",
+                        "peo_service_invoice",
+                        "supplemental_service_invoice",
+                        "eor_reserve_invoice",
+                        "contractor_management_invoice",
+                        "eor_reserve_credit_note",
+                        "reconciliation_credit_note",
+                        "prefunding_credit_note"
                       ],
                       "type": "string"
                     },
@@ -33162,7 +33162,7 @@
             "type": "object"
           },
           "reupload_modes": {
-            "description": "How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag is off only `replace` is listed.",
+            "description": "How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag, or the uploader's own `reupload_modes_feature_flag`, is off only `replace` is listed.",
             "items": {
               "enum": [
                 "replace",
@@ -43012,7 +43012,11 @@
                   "business_trip_eu",
                   "business_trip_non_eu",
                   "training",
-                  "sustainable_employability"
+                  "sustainable_employability",
+                  "neonatal_care_leave",
+                  "parental_bereavement_leave",
+                  "shared_parental_leave",
+                  "bereaved_partners_paternity_leave"
                 ],
                 "example": "sick_leave",
                 "title": "ResponseTimeoffType",
@@ -50952,7 +50956,11 @@
                   "business_trip_eu",
                   "business_trip_non_eu",
                   "training",
-                  "sustainable_employability"
+                  "sustainable_employability",
+                  "neonatal_care_leave",
+                  "parental_bereavement_leave",
+                  "shared_parental_leave",
+                  "bereaved_partners_paternity_leave"
                 ],
                 "example": "sick_leave",
                 "title": "ResponseTimeoffType",
@@ -60073,7 +60081,11 @@
           "business_trip_eu",
           "business_trip_non_eu",
           "training",
-          "sustainable_employability"
+          "sustainable_employability",
+          "neonatal_care_leave",
+          "parental_bereavement_leave",
+          "shared_parental_leave",
+          "bereaved_partners_paternity_leave"
         ],
         "example": "sick_leave",
         "title": "ResponseTimeoffType",
@@ -65249,15 +65261,15 @@
               "supplemental_service_credit_note",
               "prefunding_credit_note",
               "reconciliation_credit_note",
-              "credit_note",
-              "payroll_service_invoice",
-              "eor_reserve_invoice",
-              "eor_reserve_credit_note",
-              "contractor_management_invoice",
               "remote_plan_invoice",
-              "peo_payroll_invoice",
               "cor_service_invoice",
-              "peo_service_invoice"
+              "credit_note",
+              "peo_payroll_invoice",
+              "payroll_service_invoice",
+              "peo_service_invoice",
+              "eor_reserve_invoice",
+              "contractor_management_invoice",
+              "eor_reserve_credit_note"
             ],
             "type": "string"
           },

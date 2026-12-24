@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-17T21:06:48.000Z
+updatedAt: 2026-12-23T15:41:50.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -188,8 +188,8 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                 "rps",
                 "secondary_reports",
                 "direct_reports",
-                "employment_countries",
                 "direct_and_indirect_reports",
+                "employment_countries",
                 "employment_departments",
                 "employment_company_structure_nodes",
                 "onboarding_reports",
@@ -768,7 +768,7 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
             "type": "object"
           },
           "reupload_modes": {
-            "description": "How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag is off only `replace` is listed.",
+            "description": "How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag, or the uploader's own `reupload_modes_feature_flag`, is off only `replace` is listed.",
             "items": {
               "enum": [
                 "replace",

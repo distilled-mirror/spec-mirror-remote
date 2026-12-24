@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T08:47:53.000Z
+updatedAt: 2026-12-23T14:48:03.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -158,7 +158,11 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           "business_trip_eu",
           "business_trip_non_eu",
           "training",
-          "sustainable_employability"
+          "sustainable_employability",
+          "neonatal_care_leave",
+          "parental_bereavement_leave",
+          "shared_parental_leave",
+          "bereaved_partners_paternity_leave"
         ],
         "example": "sick_leave",
         "title": "ResponseTimeoffType",
