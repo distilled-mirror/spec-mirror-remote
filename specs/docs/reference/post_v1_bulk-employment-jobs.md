@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-23T15:41:50.000Z
+updatedAt: 2026-12-24T08:39:22.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -183,9 +183,6 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
               "enum": [
                 "all",
                 "employment_entities",
-                "external",
-                "internal",
-                "rps",
                 "secondary_reports",
                 "direct_reports",
                 "direct_and_indirect_reports",
@@ -193,7 +190,10 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
                 "employment_departments",
                 "employment_company_structure_nodes",
                 "onboarding_reports",
-                "assigned_billing_legal_entities"
+                "assigned_billing_legal_entities",
+                "external",
+                "internal",
+                "rps"
               ],
               "example": "all",
               "nullable": false,
