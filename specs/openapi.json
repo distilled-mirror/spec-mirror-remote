@@ -852,21 +852,21 @@
             "required": false,
             "schema": {
               "enum": [
-                "reconciliation_invoice",
-                "eor_reserve_invoice",
-                "credit_note",
-                "supplemental_service_invoice",
-                "eor_reserve_credit_note",
-                "prefunding_invoice",
-                "prefunding_credit_note",
-                "peo_payroll_invoice",
+                "payroll_service_invoice",
+                "supplemental_service_credit_note",
                 "reconciliation_credit_note",
+                "peo_service_invoice",
+                "supplemental_service_invoice",
+                "credit_note",
+                "prefunding_credit_note",
+                "contractor_management_invoice",
+                "eor_reserve_credit_note",
+                "eor_reserve_invoice",
+                "reconciliation_invoice",
                 "remote_plan_invoice",
                 "cor_service_invoice",
-                "peo_service_invoice",
-                "supplemental_service_credit_note",
-                "contractor_management_invoice",
-                "payroll_service_invoice"
+                "peo_payroll_invoice",
+                "prefunding_invoice"
               ],
               "type": "string"
             }
@@ -4657,7 +4657,7 @@
           },
           {
             "description": "Filters contractor invoice schedules by employment id matching the value.",
-            "example": "301daaa7-c5a2-4f14-8cab-2a2361a56cc2",
+            "example": "8cb33de6-96a8-43f9-884a-0f33c17b96a2",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -4963,7 +4963,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "05c18f03-de81-4f7b-9b64-aedeb535397a",
+            "example": "36610ce3-25da-4675-a80b-2bacfeef01cc",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5057,7 +5057,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "c690d9e5-38ea-4aef-95e3-0df88ad01d56",
+            "example": "719b72ce-a31a-4234-8016-bcd694715872",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5142,7 +5142,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "f3da3c03-5a96-4b18-8352-ccafd9a05d0d",
+            "example": "d9c440f8-65a1-43b3-afc0-2739f28740ea",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5292,7 +5292,7 @@
           },
           {
             "description": "Filters contractor invoices by invoice schedule ID matching the value.",
-            "example": "5df67f54-3f0c-43bb-8b0e-91635371ae59",
+            "example": "e1b52615-2642-4fa9-9c91-1ef4eae37ac0",
             "in": "query",
             "name": "contractor_invoice_schedule_id",
             "required": false,
@@ -5302,7 +5302,7 @@
           },
           {
             "description": "Filters contractor invoices by the employment ID matching the value. Returns 404 when the employment does not exist or belongs to another company.",
-            "example": "542bce0c-f1db-4afe-9d96-f3f897b1778c",
+            "example": "247f5627-ee1b-4b56-b721-ee47e9abb49b",
             "in": "query",
             "name": "employment_id",
             "required": false,
@@ -5511,7 +5511,7 @@
         "parameters": [
           {
             "description": "Resource unique identifier",
-            "example": "2b72a81e-f8b3-47a3-8d91-8363a81e157b",
+            "example": "038ca4bc-ea11-4960-8ce8-0a2c05422424",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5587,7 +5587,7 @@
         "parameters": [
           {
             "description": "Contractor invoice identifier",
-            "example": "45791649-7e9d-4716-a41f-3a6340c0d71c",
+            "example": "d17a4fa9-f4ab-47c2-8748-154247e1b52d",
             "in": "path",
             "name": "id",
             "required": true,
@@ -14205,7 +14205,7 @@
         "parameters": [
           {
             "description": "Employment identifier",
-            "example": "4541da93-981f-4194-994b-edef5be8e82e",
+            "example": "5b446299-8986-4943-8115-399618a72c35",
             "in": "path",
             "name": "employment_id",
             "required": true,
@@ -32426,21 +32426,21 @@
                     },
                     "billing_document_type": {
                       "enum": [
-                        "reconciliation_invoice",
-                        "eor_reserve_invoice",
-                        "credit_note",
-                        "supplemental_service_invoice",
-                        "eor_reserve_credit_note",
-                        "prefunding_invoice",
-                        "prefunding_credit_note",
-                        "peo_payroll_invoice",
+                        "payroll_service_invoice",
+                        "supplemental_service_credit_note",
                         "reconciliation_credit_note",
+                        "peo_service_invoice",
+                        "supplemental_service_invoice",
+                        "credit_note",
+                        "prefunding_credit_note",
+                        "contractor_management_invoice",
+                        "eor_reserve_credit_note",
+                        "eor_reserve_invoice",
+                        "reconciliation_invoice",
                         "remote_plan_invoice",
                         "cor_service_invoice",
-                        "peo_service_invoice",
-                        "supplemental_service_credit_note",
-                        "contractor_management_invoice",
-                        "payroll_service_invoice"
+                        "peo_payroll_invoice",
+                        "prefunding_invoice"
                       ],
                       "type": "string"
                     },
@@ -65729,15 +65729,15 @@
               "supplemental_service_credit_note",
               "prefunding_credit_note",
               "reconciliation_credit_note",
-              "eor_reserve_invoice",
+              "payroll_service_invoice",
+              "peo_service_invoice",
               "credit_note",
+              "contractor_management_invoice",
               "eor_reserve_credit_note",
-              "peo_payroll_invoice",
+              "eor_reserve_invoice",
               "remote_plan_invoice",
               "cor_service_invoice",
-              "peo_service_invoice",
-              "contractor_management_invoice",
-              "payroll_service_invoice"
+              "peo_payroll_invoice"
             ],
             "type": "string"
           },

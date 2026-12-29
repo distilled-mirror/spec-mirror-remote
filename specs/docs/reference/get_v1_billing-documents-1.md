@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-28T02:56:39.000Z
+updatedAt: 2026-12-29T01:17:34.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -163,21 +163,21 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                     },
                     "billing_document_type": {
                       "enum": [
-                        "reconciliation_invoice",
-                        "eor_reserve_invoice",
-                        "credit_note",
-                        "supplemental_service_invoice",
-                        "eor_reserve_credit_note",
-                        "prefunding_invoice",
-                        "prefunding_credit_note",
-                        "peo_payroll_invoice",
+                        "payroll_service_invoice",
+                        "supplemental_service_credit_note",
                         "reconciliation_credit_note",
+                        "peo_service_invoice",
+                        "supplemental_service_invoice",
+                        "credit_note",
+                        "prefunding_credit_note",
+                        "contractor_management_invoice",
+                        "eor_reserve_credit_note",
+                        "eor_reserve_invoice",
+                        "reconciliation_invoice",
                         "remote_plan_invoice",
                         "cor_service_invoice",
-                        "peo_service_invoice",
-                        "supplemental_service_credit_note",
-                        "contractor_management_invoice",
-                        "payroll_service_invoice"
+                        "peo_payroll_invoice",
+                        "prefunding_invoice"
                       ],
                       "type": "string"
                     },
@@ -625,21 +625,21 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
             "required": false,
             "schema": {
               "enum": [
-                "reconciliation_invoice",
-                "eor_reserve_invoice",
-                "credit_note",
-                "supplemental_service_invoice",
-                "eor_reserve_credit_note",
-                "prefunding_invoice",
-                "prefunding_credit_note",
-                "peo_payroll_invoice",
+                "payroll_service_invoice",
+                "supplemental_service_credit_note",
                 "reconciliation_credit_note",
+                "peo_service_invoice",
+                "supplemental_service_invoice",
+                "credit_note",
+                "prefunding_credit_note",
+                "contractor_management_invoice",
+                "eor_reserve_credit_note",
+                "eor_reserve_invoice",
+                "reconciliation_invoice",
                 "remote_plan_invoice",
                 "cor_service_invoice",
-                "peo_service_invoice",
-                "supplemental_service_credit_note",
-                "contractor_management_invoice",
-                "payroll_service_invoice"
+                "peo_payroll_invoice",
+                "prefunding_invoice"
               ],
               "type": "string"
             }
@@ -804,15 +804,15 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
                       "supplemental_service_credit_note",
                       "prefunding_credit_note",
                       "reconciliation_credit_note",
-                      "eor_reserve_invoice",
+                      "payroll_service_invoice",
+                      "peo_service_invoice",
                       "credit_note",
+                      "contractor_management_invoice",
                       "eor_reserve_credit_note",
-                      "peo_payroll_invoice",
+                      "eor_reserve_invoice",
                       "remote_plan_invoice",
                       "cor_service_invoice",
-                      "peo_service_invoice",
-                      "contractor_management_invoice",
-                      "payroll_service_invoice"
+                      "peo_payroll_invoice"
                     ],
                     "type": "string"
                   },
