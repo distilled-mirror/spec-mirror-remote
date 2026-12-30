@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-17T18:54:26.000Z
+updatedAt: 2026-12-29T19:48:08.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -923,6 +923,23 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
           "message": "Invalid request parameters"
         },
         "title": "UnprocessableEntityResponse",
+        "type": "object"
+      },
+      "ServiceUnavailableResponse": {
+        "description": "Returned with HTTP 503 when a dependent service or required lookup is temporarily unavailable. Retry the request later.",
+        "example": {
+          "message": "A required service is temporarily unavailable. Try again later."
+        },
+        "properties": {
+          "message": {
+            "description": "A human-readable description of the temporary failure.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "ServiceUnavailableResponse",
         "type": "object"
       },
       "EmploymentSeniorityDate": {
@@ -2174,6 +2191,16 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
               }
             },
             "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
           }
         },
         "security": [
