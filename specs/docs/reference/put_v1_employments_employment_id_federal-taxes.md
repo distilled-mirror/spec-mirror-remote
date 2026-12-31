@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T08:46:32.000Z
+updatedAt: 2026-12-30T13:47:59.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -666,6 +666,30 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
               "type": "string"
             },
             "x-resource-type": "employment"
+          },
+          {
+            "description": "Version of the form schema",
+            "example": 1,
+            "in": "query",
+            "name": "json_schema_version",
+            "required": false,
+            "schema": {
+              "default": "latest",
+              "oneOf": [
+                {
+                  "description": "Specific version number",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "description": "Use latest version",
+                  "enum": [
+                    "latest"
+                  ],
+                  "type": "string"
+                }
+              ]
+            }
           }
         ],
         "requestBody": {

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T08:46:18.000Z
+updatedAt: 2026-12-30T13:47:46.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -575,7 +575,32 @@ Any one of the scopes in a token type's row is enough. `all:write` works too.
         "deprecated": false,
         "description": "Submits the authenticated employee's US federal tax (W-4) details.\n\nAvailable for US Global Payroll employees once they reach the\npost-enrollment state. Calls made before then return a 404.\n\nReturns 403 when Remote has frozen the employee's data.\nContact Remote support if you think the freeze is an error.\n\nThis endpoint requires country-specific data. Query the\n[Show form schema](#tag/Countries/operation/get_show_form_country) endpoint with `global_payroll_federal_taxes`\nas the form name to discover the schema for a given country.\n\n## Authentication\n\nThis endpoint accepts any one of the following token types:\n\n- **Employee-scoped access token** (`OAuth2Assertion`) — obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion).\n- **Company-scoped access token** (`OAuth2AuthorizationCode`) — obtained by the employee through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners).\n\n## Scopes\n\nAny one of the scopes in a token type's row is enough. `all:write` works too.\n\n| Token type | Category | Read only Scope | Write only Scope (read access implicit) |\n|---|---|---|---|\n| Employee-scoped access token | Manage employments (`employments`) | - | Manage personal details (`personal_detail:write`) |\n| Company-scoped access token | Manage employments (`employments`) | - | - |",
         "operationId": "put_v1_employee_federal-taxes",
-        "parameters": [],
+        "parameters": [
+          {
+            "description": "Version of the form schema",
+            "example": 1,
+            "in": "query",
+            "name": "json_schema_version",
+            "required": false,
+            "schema": {
+              "default": "latest",
+              "oneOf": [
+                {
+                  "description": "Specific version number",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "description": "Use latest version",
+                  "enum": [
+                    "latest"
+                  ],
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {

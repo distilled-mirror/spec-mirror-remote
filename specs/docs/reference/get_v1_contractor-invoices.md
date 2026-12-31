@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-30T01:13:38.000Z
+updatedAt: 2026-12-30T21:40:32.000Z
 agentTools:
   projectIndex: https://developer.remote.com/llms.txt
 ---
@@ -1006,7 +1006,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           },
           {
             "description": "Filters contractor invoices by invoice schedule ID matching the value.",
-            "example": "b22773d6-3446-46eb-9719-9bf150b1e7c9",
+            "example": "5d82a40a-9af4-4b80-83b2-ba9ffa025d4d",
             "in": "query",
             "name": "contractor_invoice_schedule_id",
             "required": false,
@@ -1016,7 +1016,7 @@ Any one of the scopes in a token type's row is enough. `all:read` and `all:write
           },
           {
             "description": "Filters contractor invoices by the employment ID matching the value. Returns 404 when the employment does not exist or belongs to another company.",
-            "example": "469094ff-081a-42b4-8d2b-a70c16fe17c8",
+            "example": "6cf14e91-1181-4b2a-812c-3d64d380fd5e",
             "in": "query",
             "name": "employment_id",
             "required": false,
